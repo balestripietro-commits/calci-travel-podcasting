@@ -8,7 +8,7 @@
   try { heard = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) { /* senza memoria locale */ }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(Array.from(heard))); } catch (e) { /* ignora */ } }
 
-  var LANDING = "https://balestripietro-commits.github.io/landing-page-travel-podcasting/";
+  var LANDING = "https://travelpodcasting.it/";
   var T = {
     it: { coll: "Le tue tappe", of: "di", heard: "Tappa {n} ascoltata", todo: "Tappa {n} da ascoltare", done: "Hai ascoltato tutto il percorso", share: "Condividi il percorso", close: "Chiudi", shareTitle: "Ho ascoltato tutto il percorso di Vicopisano", copied: "Link copiato", copy: "Copia il link", logo: "Travel Podcasting: scopri il progetto (si apre in una nuova scheda)" },
     en: { coll: "Your stops", of: "of", heard: "Stop {n} listened", todo: "Stop {n} not yet listened", done: "You have listened to the whole route", share: "Share the route", close: "Close", shareTitle: "I listened to the whole Vicopisano route", copied: "Link copied", copy: "Copy the link", logo: "Travel Podcasting: discover the project (opens in a new tab)" },

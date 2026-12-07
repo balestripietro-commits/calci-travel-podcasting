@@ -11,7 +11,7 @@
   var SITE = window.TP_SITE || {};
   var COMUNE = SITE.name || "";
   var NARRATORE = SITE.narrator || "";
-  var PRIVACY = "https://balestripietro-commits.github.io/landing-page-travel-podcasting/privacy.html";
+  var PRIVACY = "https://travelpodcasting.it/privacy.html";
 
   var T = {
     it: { speed: "Velocità di riproduzione", legend: "Le forme delle tappe", torre: "Torri e fortezze", arco: "Chiese e conventi", blocco: "Palazzi", foglia: "Piazze, strade e natura", lente: "Altri luoghi", narr: "Racconta {n}", ai: "voce generata con l'intelligenza artificiale", made: "Percorso realizzato con il Comune di {c}.", aiFull: "La voce di {n} è generata con l'intelligenza artificiale.", by: "Travel Podcasting è un progetto di", role: "libero professionista", privacy: "Privacy e cookie" },
@@ -121,7 +121,7 @@
     var parts = [];
     if (COMUNE) parts.push(esc(fill(l.made, { c: COMUNE }).replace(/[.。]$/, "")));
     if (NARRATORE) parts.push(esc(fill(l.aiFull, { n: NARRATORE }).replace(/[.。]$/, "")));
-    parts.push('<a href="https://balestripietro-commits.github.io/landing-page-travel-podcasting/" target="_blank" rel="noopener">Travel Podcasting</a>');
+    parts.push('<a href="https://travelpodcasting.it/" target="_blank" rel="noopener">Travel Podcasting</a>');
     parts.push('<a href="' + PRIVACY + '" target="_blank" rel="noopener">' + esc(l.privacy) + "</a>");
     f.innerHTML = "<p>" + parts.join(" · ") + "</p>";
   }

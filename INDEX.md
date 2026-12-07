@@ -42,4 +42,4 @@
 - Leaflet 1.9.4 (`assets/leaflet/`) e font Google (Material Symbols Rounded, Roboto Flex: `fonts-google.css`, `assets/fonts/`) serviti dal sito: nessuna richiesta a unpkg o Google. Restano esterne solo le tessere OpenStreetMap.
 - Audio ricodificato: 64 kbps mono la voce, 96 kbps mono intermezzo e finale.
 - Animazione di apertura solo alla prima visita (`localStorage`), al massimo 6 secondi.
-- Sito indicizzabile: meta description, canonical e Open Graph in `index.html`. Informativa unica: https://balestripietro-commits.github.io/landing-page-travel-podcasting/privacy.html
+- Sito indicizzabile: meta description, canonical e Open Graph in `index.html`. Informativa unica: https://travelpodcasting.it/privacy.html
