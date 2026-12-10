@@ -10430,3 +10430,23 @@ body.is-transition-audio .play-ring { display: none !important; }
 html, body, * { -webkit-tap-highlight-color: transparent; }
 button, a, summary, label, select, input, [role="button"], [tabindex] { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 button:focus:not(:focus-visible), a:focus:not(:focus-visible), [tabindex]:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline: none; }
+
+/* Player a schermo intero su mobile: la foto prende la larghezza dall'altezza (height: 100% e
+   aspect-ratio: 1) e la colonna unica della griglia, senza minmax(0, ...), si allargava fino a lei,
+   facendo sbordare a destra foto, titolo, durata e testo. Qui la colonna resta larga quanto lo schermo. */
+@media (max-width: 1023px) {
+  .player-overlay.TPPlayerSheet .player-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .player-overlay.TPPlayerSheet .player-artwork,
+  .player-overlay.TPPlayerSheet .player-side {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .player-overlay.TPPlayerSheet .player-artwork-stack {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}

@@ -49,8 +49,13 @@
   var NAMES = {
     it: "Dimensione del testo: {l}", en: "Text size: {l}", de: "Textgröße: {l}", fr: "Taille du texte : {l}", es: "Tamaño del texto: {l}", pt: "Tamanho do texto: {l}", ru: "Размер текста: {l}", zh: "文字大小：{l}", ar: "حجم النص: {l}"
   };
-  var saved = store("tp-text");
-  var level = saved !== null ? Math.max(0, Math.min(2, Number(saved) || 0)) : (store("tp-easy") === "1" ? 1 : (store("tp-easy") === "0" ? 0 : (window.matchMedia("(max-width: 640px)").matches ? 1 : 0)));
+  /* Alla prima visita parte sempre il testo normale (livello 0). Si salva solo una scelta fatta
+     dalla persona nel menu, con una chiave nuova: le chiavi vecchie ("tp-text", "tp-easy") potevano
+     contenere un livello scritto in automatico dalle versioni precedenti e si cancellano. */
+  var TEXT_KEY = "tp-testo";
+  try { localStorage.removeItem("tp-text"); localStorage.removeItem("tp-easy"); } catch (e) {}
+  var saved = store(TEXT_KEY);
+  var level = /^[0-2]$/.test(saved || "") ? Number(saved) : 0;
   function applyEasy() {
     var root = document.documentElement;
     root.classList.toggle("easy-read", level > 0);
@@ -82,7 +87,7 @@
     b.id = "text-size-picker"; b.className = "text-size-picker";
     b.innerHTML = '<span class="tsp-label" aria-hidden="true">A</span><i class="tsp-chevron" aria-hidden="true"></i>' +
       '<select><option value="0"></option><option value="1"></option><option value="2"></option></select>';
-    b.querySelector("select").addEventListener("change", function (e) { level = Number(e.target.value) || 0; store("tp-text", String(level)); applyEasy(); });
+    b.querySelector("select").addEventListener("change", function (e) { level = Number(e.target.value) || 0; store(TEXT_KEY, String(level)); applyEasy(); });
     box.insertBefore(b, box.firstChild);
     applyEasy();
   }
