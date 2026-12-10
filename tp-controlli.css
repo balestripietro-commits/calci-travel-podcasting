@@ -145,3 +145,26 @@ body.player-open .tp-site-footer { display: none; }
   .player-overlay.TPPlayerSheet:not(.is-mobile-map-player):not(.is-map-panel) .player-sheet { grid-template-rows: auto minmax(0, 1fr) auto 0px !important; padding-bottom: max(14px, env(safe-area-inset-bottom)) !important; }
   .player-overlay.TPPlayerSheet:not(.is-mobile-map-player):not(.is-map-panel) .player-artwork { height: 100% !important; max-height: 100% !important; width: auto !important; max-width: 100% !important; min-height: 0 !important; aspect-ratio: 1 / 1 !important; justify-self: center !important; align-self: center !important; }
 }
+
+/* Player a schermo intero su telefono (prova A, scelta il 10/12/2026): la foto ha sempre la stessa
+   altezza in ogni tappa (circa un terzo dello schermo) e il riquadro del testo arriva fino in fondo.
+   Prima la foto prendeva lo spazio rimasto (minmax(0, 1fr)) e cambiava da tappa a tappa. */
+@media (max-width: 1023px) {
+  .player-overlay.TPPlayerSheet {
+    --tp-player-art: clamp(180px, 34vh, 340px);
+    --tp-player-art: clamp(180px, 34dvh, 340px);
+  }
+  .player-overlay.TPPlayerSheet:not(.is-mobile-map-player):not(.is-map-panel) .player-sheet {
+    grid-template-rows: auto var(--tp-player-art) minmax(0, 1fr) 0px !important;
+  }
+  .player-overlay.TPPlayerSheet:not(.is-mobile-map-player):not(.is-map-panel) .player-artwork {
+    height: var(--tp-player-art) !important;
+    min-height: 0 !important;
+    max-height: var(--tp-player-art) !important;
+  }
+  /* Il testo parte sotto i comandi (posizione calcolata in app.js) e scende fino al bordo. */
+  .player-overlay.TPPlayerSheet:not(.is-mobile-map-player):not(.is-map-panel) .player-transcript-dock {
+    height: auto !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  }
+}
