@@ -4,6 +4,7 @@ import path from "node:path";
 const outputDirectory = path.resolve(process.env.NETLIFY_PUBLISH_DIR || "dist");
 const rootFiles = [
   "index.html",
+  "404.html",
   "app.js",
   "style.css",
   "design-system.css",
@@ -20,7 +21,7 @@ const rootFiles = [
   "fonts-google.css",
 ];
 const runtimeDirectories = ["audio"];
-const runtimeAssetDirectories = ["assets/leaflet", "assets/mascotte-mouth", "assets/stops", "assets/fonts", "assets/lock"];
+const runtimeAssetDirectories = ["assets/leaflet", "assets/mascotte-mouth", "assets/stops", "assets/fonts", "assets/lock", "assets/icone"];
 const runtimeAssetFiles = ["assets/stemma-calci.png", "assets/og-calci.jpg"];
 const stopArtworkPattern = /^tappa_\d+_.+\.webp$/i;
 
