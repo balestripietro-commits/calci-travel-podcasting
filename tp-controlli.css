@@ -168,3 +168,23 @@ body.player-open .tp-site-footer { display: none; }
     bottom: max(14px, env(safe-area-inset-bottom)) !important;
   }
 }
+
+/* Crediti foto della tappa (dati in creditiFoto). */
+.detail-photo-credit {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.62);
+  overflow-wrap: anywhere;
+}
+.detail-photo-credit[hidden] { display: none; }
+.detail-photo-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.detail-photo-credit a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}

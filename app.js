@@ -630,6 +630,9 @@ const WHITE_ARTWORK =
   encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200"><rect width="1200" height="1200" fill="#f7f5ef"/><rect x="24" y="24" width="1152" height="1152" rx="48" fill="none" stroke="#dce4e7" stroke-width="18"/></svg>'
   );
+// Crediti delle foto delle tappe: stessi campi di Vicopisano (autore, fonte, url,
+// licenza, licenzaUrl, modificata). Vuoto finché non ci sono foto con licenza da citare.
+const creditiFoto = {};
 // Foto delle tappe sospese: tutte le tappe usano il riquadro neutro.
 // Per riattivarle, rimettere i percorsi in questa mappa.
 const STOP_ARTWORKS = {
@@ -4118,6 +4121,7 @@ function updateTransitionArtwork() {
   updateMiniPlayerTitleOverflow();
   detailArtworkImage.src = TRANSITION_ARTWORK_PATH;
   detailArtworkImage.alt = "Stemma di Calci";
+  renderPhotoCredit(null);
   detailMascotImage.src = MASCOT_FRAME_PATHS[currentMascotFrame] || MASCOT_REST_FRAME;
   detailMascotImage.alt = "Padre Gherardo, guida dell’itinerario";
   detailNumber.textContent = "";
@@ -7036,6 +7040,35 @@ function closePlayerOverlay({ returnToGuideHome = false, returnToMap = false } =
   playerCloseTransitionTimer = window.setTimeout(finishClose, 340);
 }
 
+const PHOTO_CREDITS = typeof creditiFoto !== "undefined" ? creditiFoto : {};
+const detailPhotoCredit = document.getElementById("detail-photo-credit");
+
+function renderPhotoCredit(tappa) {
+  if (!detailPhotoCredit) return;
+  const credit = tappa ? PHOTO_CREDITS[tappa.numero] : null;
+  detailPhotoCredit.replaceChildren();
+  if (!credit || !credit.autore) {
+    detailPhotoCredit.hidden = true;
+    return;
+  }
+  const isItalian = currentLanguage === "IT";
+  const link = (text, href) => {
+    if (!href) return document.createTextNode(text);
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = text;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  };
+  const parts = [document.createTextNode((isItalian ? "Foto: " : "Photo: ")), link(credit.autore, credit.url)];
+  if (credit.fonte) parts.push(document.createTextNode(" · " + credit.fonte));
+  if (credit.licenza) parts.push(document.createTextNode(" · "), link(credit.licenza, credit.licenzaUrl));
+  if (credit.modificata) parts.push(document.createTextNode(isItalian ? " · ritagliata" : " · cropped"));
+  detailPhotoCredit.append(...parts);
+  detailPhotoCredit.hidden = false;
+}
+
 function updateMiniPlayer(tappa, selectedOption) {
   setTransitionAudioMode(false);
   playerTranscriptDock.hidden = false;
@@ -7053,6 +7086,7 @@ function updateMiniPlayer(tappa, selectedOption) {
   detailArtworkImage.src = artworkSrc;
   detailArtworkImage.alt = `Immagine tappa ${tappa.numero}`;
   detailArtworkImage.dataset.shape = getPhotoShape(tappa.titolo);
+  renderPhotoCredit(tappa);
 
   if (detailMascotImage) {
     detailMascotImage.src = MASCOT_FRAME_PATHS[currentMascotFrame] || MASCOT_REST_FRAME;
