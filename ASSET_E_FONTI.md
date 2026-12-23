@@ -8,7 +8,7 @@
 | `assets/stops/tappa-05-palazzo-comunale.png` | Foto incorporata nel DOCX | Tappa 5; credito e diritti da verificare. |
 | `assets/stops/tappa-06-gioco-del-mulino.png` | Foto incorporata nel DOCX; segnalata dall’utente come immagine errata per Piazza Garibaldi | Conservata come sorgente ma esclusa dal sito finché non arriva una foto corretta; credito e diritti da verificare. |
 | Tappe 2, 3 e 7 | Nessuna immagine idonea selezionata | Riquadro neutro; non usare gli screenshot di Google Street View né il segnaposto illustrato del Monte Serra. |
-| `mascotte_calci.webp`, `assets/mascotte-mouth/mascotte_*.webp` | Mascotte Brunelleschi disponibile nel progetto; frame temporanei riusati da Vicopisano | Sostituzione approvata provvisoriamente da Pietro; usare percorsi stabili descritti in `SOSTITUZIONE_ASSET.md` per Padre Gherardo. |
+| `mascotte_calci.webp`, `assets/mascotte-mouth/mascotte_*.webp` | Mascotte Brunelleschi disponibile nel progetto; frame temporanei riusati da Vicopisano | Sostituzione approvata provvisoriamente da Pietro; usare percorsi stabili descritti in `SOSTITUZIONE_ASSET.md` per Bruno. |
 | `audio/it/*.mp3` | MP3 mono 96 kbps dai master WAV ElevenLabs in `GTM/Trattative/Calci/Produzione/Audio/ITALIANO` (dicembre 2026) | Runtime italiano. Il master WAV rimane su Drive. Tappa 7 include la traccia finale accodata; l’originale finale resta separato. |
 | `audio/transcripts/`, `audio/subtitles/` | Copione approvato, allineato all’audio con tempi per parola (Parakeet TDT 0.6B v3) | Testo definitivo italiano temporizzato. |
 | `audio/cues/` | Rhubarb 1.14, recognizer fonetico, forme GHX | Cue delle sette tappe, intermezzo e finale; controllare sincronizzazione dopo la sostituzione delle maschere o dell’audio. |

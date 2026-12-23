@@ -672,7 +672,7 @@ const stopTitles = {
 const uiStrings = {
   IT: {
     prototype: "",
-    introLead: "Sono Padre Gherardo.",
+    introLead: "Sono Bruno.",
     intro:
       "Dalla Certosa alle vie di Calci, ti accompagnerò tra pievi, stemmi e racconti, tappa dopo tappa.",
     instructionsTitle: "Istruzioni",
@@ -4123,7 +4123,7 @@ function updateTransitionArtwork() {
   detailArtworkImage.alt = "Stemma di Calci";
   renderPhotoCredit(null);
   detailMascotImage.src = MASCOT_FRAME_PATHS[currentMascotFrame] || MASCOT_REST_FRAME;
-  detailMascotImage.alt = "Padre Gherardo, guida dell’itinerario";
+  detailMascotImage.alt = "Bruno, guida dell’itinerario";
   detailNumber.textContent = "";
   detailTitleText.textContent = "In cammino verso la prossima tappa";
   detailTitle.title = detailTitleText.textContent;
@@ -7090,7 +7090,7 @@ function updateMiniPlayer(tappa, selectedOption) {
 
   if (detailMascotImage) {
     detailMascotImage.src = MASCOT_FRAME_PATHS[currentMascotFrame] || MASCOT_REST_FRAME;
-    detailMascotImage.alt = `Padre Gherardo, guida dell’itinerario per tappa ${tappa.numero}`;
+    detailMascotImage.alt = `Bruno, guida dell’itinerario per tappa ${tappa.numero}`;
   }
 
   updateMiniPlayerPlayback();

@@ -7,7 +7,7 @@
 - Pubblico previsto: confronto con Pietro e amministrazione comunale. Online su [GitHub Pages](https://travelpodcasting.it/calci/) (deploy automatico a ogni push su `main`); il 03/11/2026 pubblicato il commit `773fce6` con tracciato pedonale e foto, verificato nel browser. Netlify non configurato.
 - Lingua: italiano attivo; le altre lingue restano visibili ma non selezionabili.
 - Testi: reali sulle sette tappe; lorem ipsum in presentazione e sezioni editoriali generiche.
-- Voce narrativa: Padre Gherardo, dai materiali di progetto. Mascotte Brunelleschi temporanea per ora, in attesa dei nuovi frame.
+- Voce narrativa: Bruno, dai materiali di progetto. Mascotte Brunelleschi temporanea per ora, in attesa dei nuovi frame.
 
 ## Repository, workspace e pubblicazione
 
@@ -31,7 +31,7 @@
 | Audio | Sette file runtime; intermezzo tra tappe; traccia finale accodata all’audio della tappa 7, con originale finale separato. | Implementato |
 | Sottotitoli/trascrizioni | Whisper large-v3-turbo con timestamp parola; JSON sincronizzati e SRT. Bozze da revisionare. | Generati |
 | Cue labiali | Rhubarb 1.14 fonetico, GHX, per sette tappe, intermezzo e finale. | Generati |
-| Mascotte | Riutilizzare temporaneamente Brunelleschi. Sostituzione drop-in con Padre Gherardo mantenendo i percorsi. | Provvisoria |
+| Mascotte | Riutilizzare temporaneamente Brunelleschi. Sostituzione drop-in con Bruno mantenendo i percorsi. | Provvisoria |
 | Immagini | Usare solo le foto locali idonee; riquadro neutro per le altre. | 03/11/2026: foto 1–7 di progetto inserite; foto 6 dal web, diritti da verificare |
 | Pubblicazione | Anteprima solo locale; nessun sito esterno pubblicato. | Rispettato |
 
@@ -57,11 +57,11 @@ Foto: 2, 5 e 7 di Iacopo. Per 1, 3, 4 e 6 autore e autorizzazione sono da verifi
 - Elaborazione: MP3 runtime, JSON di trascrizione con segmenti e parole, SRT italiani e cue labiali Rhubarb.
 - Controlli eseguiti: `node --check app.js`; build `npm run build`; parsing HTML e JSON; tutti i 7 marker rilevati nel browser; audio tappa 1 riprodotto; sottotitoli sincronizzati visibili; lingue diverse da IT non attivabili; viewport 390×844 senza overflow orizzontale.
 - Limiti: trascrizioni e cue automatici non revisionati con ascolto completo; non eseguita suite E2E con Playwright; foto 4–6 e coordinate richiedono approvazione.
-- Prima del rilascio: revisione editoriale/audio, verifica crediti e diritti, conferma tappe/coordinate con il Comune, controllo con Padre Gherardo e maschere finali.
+- Prima del rilascio: revisione editoriale/audio, verifica crediti e diritti, conferma tappe/coordinate con il Comune, controllo con Bruno e maschere finali.
 
 ## Nuovi audio con Bruno (23/12/2026)
 
-Sostituiti tutti gli audio italiani (sette tappe, intermezzo, finale) con quelli del copione approvato dal Comune: narratore Bruno, voce ElevenLabs Felice, master WAV su Drive in `GTM/Trattative/Calci/Produzione/Audio/ITALIANO`. Rigenerati trascrizioni, SRT, cue labiali e durate. Il nome «Padre Gherardo» resta nei testi fissi del sito (introduzione, meta, testo alternativo della mascotte, immagine di condivisione) in attesa di decisione.
+Sostituiti tutti gli audio italiani (sette tappe, intermezzo, finale) con quelli del copione approvato dal Comune: narratore Bruno, voce ElevenLabs Felice, master WAV su Drive in `GTM/Trattative/Calci/Produzione/Audio/ITALIANO`. Rigenerati trascrizioni, SRT, cue labiali e durate. Il nome Bruno sostituisce «Padre Gherardo» anche nei testi fissi del sito e nell’immagine di condivisione.
 
 ## Allineamento all'identità Travel Podcasting (18/11/2026)
 

@@ -2,9 +2,9 @@
 
 Mantenere i nomi e i percorsi sotto indicati permette di cambiare i file senza toccare il codice.
 
-## Maschere di Padre Gherardo
+## Maschere di Bruno
 
-Percorso `assets/mascotte-mouth/`: `mascotte_A.webp`, `mascotte_B.webp`, `mascotte_C.webp`, `mascotte_D.webp`, `mascotte_E.webp`, `mascotte_F.webp`, `mascotte_G.webp`, `mascotte_H.webp`, `mascotte_X.webp`. L’immagine statica è `mascotte_calci.webp`. Al momento maschere e posa sono quelle temporanee usate dal sito di Vicopisano. Alla consegna di Padre Gherardo, sostituire i nove frame e la posa mantenendo i percorsi; rigenerare i cue se cambia anche l’audio.
+Percorso `assets/mascotte-mouth/`: `mascotte_A.webp`, `mascotte_B.webp`, `mascotte_C.webp`, `mascotte_D.webp`, `mascotte_E.webp`, `mascotte_F.webp`, `mascotte_G.webp`, `mascotte_H.webp`, `mascotte_X.webp`. L’immagine statica è `mascotte_calci.webp`. Al momento maschere e posa sono quelle temporanee usate dal sito di Vicopisano. Alla consegna di Bruno, sostituire i nove frame e la posa mantenendo i percorsi; rigenerare i cue se cambia anche l’audio.
 
 ## Fotografie
 

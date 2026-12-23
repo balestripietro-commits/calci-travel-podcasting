@@ -2,7 +2,7 @@
   "title": "Travel Podcasting Calci",
   "source": "/Users/pietrobalestri/Library/CloudStorage/GoogleDrive-balestripietro@gmail.com/My Drive/Imprendiamo/Travel podcasting/Delivering/Calci/Travel Podcasting Calci.docx",
   "sourceDate": "25/08/2026",
-  "narrativeGuide": "Padre Gherardo",
+  "narrativeGuide": "Bruno",
   "language": "it",
   "stops": [
     {
@@ -120,14 +120,14 @@
   "town": "Comune di Calci",
   "heroTitle": "Sette tappe<br>per attraversare<br><em>Calci.</em>",
   "kicker": "VALGRAZIOSA · TOSCANA",
-  "intro": "Una passeggiata tra i luoghi e le storie della valle, guidati dalla curiosità di Padre Gherardo.",
+  "intro": "Una passeggiata tra i luoghi e le storie della valle, guidati dalla curiosità di Bruno.",
   "routeDescription": "Dalla Certosa si scende verso il paese: l’acqua, le pievi, i borghi e le tradizioni compongono una storia da scoprire camminando.",
   "mapLabel": "Calci · Valgraziosa",
-  "guideName": "Padre Gherardo",
+  "guideName": "Bruno",
   "mascotCaption": "MASCOTTE PROVVISORIA · BRUNELLESCHI",
   "emblem": "assets/stemma-calci.png",
   "mascot": "mascotte_calci.webp",
   "theme": "calci",
-  "mascotStatus": "Brunelleschi frames reused from Vicopisano as temporary stand-in; replace with Padre Gherardo frame set when supplied.",
+  "mascotStatus": "Brunelleschi frames reused from Vicopisano as temporary stand-in; replace with Bruno frame set when supplied.",
   "audioStatus": "Italian audio with narrator Bruno (ElevenLabs, voice Felice), script approved by the Comune, December 2026; transcripts aligned to the approved script, Rhubarb cues regenerated."
 }
