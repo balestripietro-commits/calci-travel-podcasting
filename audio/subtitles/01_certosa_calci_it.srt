@@ -1,191 +1,247 @@
 1
-00:00:00,000 --> 00:00:01,940
+00:00:00,000 --> 00:00:02,260
 Benvenuti alla Certosa di Calci.
 
 2
-00:00:02,180 --> 00:00:05,640
-Io sono Padre Gherardo e, come forse avrete intuito
+00:00:02,590 --> 00:00:05,450
+Io sono Bruno e, come forse avrete intuito
 
 3
-00:00:05,640 --> 00:00:07,820
+00:00:05,450 --> 00:00:07,850
 dall'abito, sono un monaco certosino.
 
 4
-00:00:08,060 --> 00:00:09,440
-Questa è casa mia.
+00:00:08,260 --> 00:00:10,420
+Questa, da sempre, è casa mia.
 
 5
-00:00:09,740 --> 00:00:12,120
-Una casa piuttosto grande, a dire il vero.
+00:00:10,820 --> 00:00:13,093
+Prima di raccontarvi cosa c'è all'interno,
 
 6
-00:00:12,460 --> 00:00:16,480
-Chiostri, celle, corridoi, giardini e soprattutto
+00:00:13,170 --> 00:00:15,420
+date un'occhiata al complesso davanti a voi.
 
 7
-00:00:16,480 --> 00:00:19,380
-tanto, tantissimo silenzio.
+00:00:15,750 --> 00:00:18,060
+La Certosa ha quasi due volti.
 
 8
-00:00:19,860 --> 00:00:23,200
-Noi certosini, con il silenzio, abbiamo sempre avuto
+00:00:18,380 --> 00:00:20,680
+La facciata più bassa era quella dei luoghi
 
 9
-00:00:23,200 --> 00:00:24,300
-un ottimo rapporto.
+00:00:20,680 --> 00:00:22,680
+aperti anche a chi viveva nella valle:
 
 10
-00:00:24,440 --> 00:00:27,340
-Con quello che c'è fuori da queste mura, un po'
+00:00:22,890 --> 00:00:25,680
+la farmacia, il parlatorio, la cappella.
 
 11
-00:00:27,500 --> 00:00:27,700
-meno.
+00:00:26,030 --> 00:00:28,450
+Oltre la corte si alza invece la facciata
 
 12
-00:00:28,140 --> 00:00:31,700
-Eppure Calci, in un certo senso, l'ho sempre conosciuta.
+00:00:28,450 --> 00:00:31,040
+della chiesa, rivestita di marmo bianco.
 
 13
-00:00:31,860 --> 00:00:33,540
-Per anni ne ho letto la storia.
+00:00:31,410 --> 00:00:33,800
+Da qui si capisce già che la Certosa
 
 14
-00:00:33,720 --> 00:00:36,840
-Ho studiato i suoi borghi, le sue chiese, i torrenti
+00:00:33,800 --> 00:00:36,110
+non era separata completamente da Calci:
 
 15
-00:00:36,840 --> 00:00:39,400
-che attraversano la valle, le persone che l'hanno
+00:00:36,430 --> 00:00:38,743
+c'erano spazi per il silenzio dei monaci
 
 16
-00:00:39,400 --> 00:00:39,940
-abitata.
+00:00:38,860 --> 00:00:41,720
+e altri in cui il monastero incontrava il paese.
 
 17
-00:00:40,060 --> 00:00:42,300
-E da quassù l'ho anche sentita.
+00:00:42,060 --> 00:00:44,460
+La Certosa fu fondata nel Trecento.
 
 18
-00:00:42,620 --> 00:00:45,920
-Le campane, l'acqua che scende dalla montagna, le
+00:00:44,700 --> 00:00:47,287
+Da allora è cresciuta, si è trasformata,
 
 19
-00:00:45,920 --> 00:00:49,720
-voci che arrivano dal paese e, nei giorni più movimentati,
+00:00:47,450 --> 00:00:49,640
+ha accolto generazioni di monaci.
 
 20
-00:00:49,920 --> 00:00:52,400
-perfino qualche rumore che avrebbe fatto storcere
+00:00:49,970 --> 00:00:52,493
+Dietro questa facciata ci sono chiostri,
 
 21
-00:00:52,400 --> 00:00:53,780
-il naso ai miei confratelli.
+00:00:52,550 --> 00:00:54,750
+cappelle, celle, un refettorio.
 
 22
-00:00:53,780 --> 00:00:58,020
-Insomma, Calci l'ho letta, studiata, ascoltata.
+00:00:55,030 --> 00:00:57,190
+Luoghi costruiti per una vita scandita
 
 23
-00:00:58,320 --> 00:01:00,000
-Mi mancava soltanto una cosa.
+00:00:57,190 --> 00:01:00,150
+dalla preghiera, dal lavoro e dal silenzio.
 
 24
-00:01:00,280 --> 00:01:01,420
-Vederla davvero.
+00:01:00,450 --> 00:01:04,080
+Sul silenzio, vi assicuro, siamo piuttosto preparati.
 
 25
-00:01:01,620 --> 00:01:04,220
-Così, oggi, ho preso una decisione.
+00:01:04,350 --> 00:01:07,410
+Nel chiostro grande si affacciavano quindici celle.
 
 26
-00:01:04,460 --> 00:01:05,020
-Esco.
+00:01:07,690 --> 00:01:10,160
+Una si può visitare: se entrate,
 
 27
-00:01:05,540 --> 00:01:06,160
-Finalmente.
+00:01:10,230 --> 00:01:12,680
+potrete vedere da vicino com'era organizzata
 
 28
-00:01:06,420 --> 00:01:09,700
-E visto che ormai siete qui, tanto vale che veniate
+00:01:12,680 --> 00:01:14,560
+quella parte della vita certosina.
 
 29
-00:01:09,700 --> 00:01:10,040
-con me.
+00:01:14,860 --> 00:01:16,690
+Il refettorio racconta invece
 
 30
-00:01:10,240 --> 00:01:11,260
-Ma vi avverto.
+00:01:16,690 --> 00:01:18,250
+il momento della vita comune.
 
 31
-00:01:11,500 --> 00:01:14,220
-Non aspettatevi che vi porti semplicemente davanti
+00:01:18,550 --> 00:01:21,460
+Sono ambienti diversi, e visitarli aiuta
 
 32
-00:01:14,220 --> 00:01:17,120
-a sette monumenti raccontandovi quando sono stati
+00:01:21,460 --> 00:01:23,990
+a capire meglio una giornata qui dentro di quanto
 
 33
-00:01:17,120 --> 00:01:17,740
-costruiti.
+00:01:23,990 --> 00:01:26,460
+possa fare una semplice occhiata alla facciata.
 
 34
-00:01:17,940 --> 00:01:20,920
-Le date, credetemi, le conosco già.
+00:01:26,790 --> 00:01:30,890
+Oggi la Certosa ospita due musei, di cui vado molto fiero.
 
 35
-00:01:21,120 --> 00:01:24,080
-Quello che voglio capire è se la Calci che ho incontrato
+00:01:31,190 --> 00:01:33,883
+Nel Museo Nazionale della Certosa Monumentale
 
 36
-00:01:24,080 --> 00:01:27,260
-per tanti anni nei libri sia davvero quella che troveremo
+00:01:33,960 --> 00:01:36,200
+potete visitare gli ambienti della nostra vita
 
 37
-00:01:27,260 --> 00:01:27,820
-là fuori.
+00:01:36,200 --> 00:01:39,250
+di monaci e ammirare le opere che abbiamo custodito.
 
 38
-00:01:28,120 --> 00:01:30,020
-Vorrei attraversarla insieme a voi.
+00:01:39,520 --> 00:01:41,090
+C'è anche la Bibbia di Calci:
 
 39
-00:01:30,340 --> 00:01:30,940
-Seguitemi.
+00:01:41,350 --> 00:01:44,540
+quattro volumi miniati nel 1168.
 
 40
-00:01:31,400 --> 00:01:34,280
-Lasciamo la Certosa alle nostre spalle e cominciamo
+00:01:44,870 --> 00:01:46,960
+Pensate a quante mani sono servite
 
 41
-00:01:34,280 --> 00:01:35,560
-a scendere verso il paese.
+00:01:46,960 --> 00:01:49,060
+per scrivere e decorare quelle pagine.
 
 42
-00:01:35,940 --> 00:01:38,920
-Da qui in poi, lasciamoci guidare un po' dalla curiosità.
+00:01:49,370 --> 00:01:52,860
+Il Museo di Storia Naturale dell'Università di Pisa occupa
 
 43
-00:01:39,220 --> 00:01:42,060
-Calci non è un paese che si racconta tutto in una
+00:01:52,860 --> 00:01:55,930
+invece parte degli antichi spazi di lavoro del monastero.
 
 44
-00:01:42,060 --> 00:01:42,420
-volta.
+00:01:56,200 --> 00:01:59,940
+Vi aspettano fossili, minerali, animali, la Galleria
 
 45
-00:01:42,680 --> 00:01:46,840
-Bisogna attraversarlo, fermarsi, osservare e mettere
+00:01:59,940 --> 00:02:02,850
+dei Cetacei e un grande acquario d'acqua dolce.
 
 46
-00:01:46,840 --> 00:01:47,780
-insieme i pezzi.
+00:02:03,130 --> 00:02:05,780
+Pensate: la galleria dove oggi sono esposti
 
 47
-00:01:47,900 --> 00:01:51,140
-E, per una volta, invece di cercarli sulle pagine
+00:02:05,780 --> 00:02:08,790
+gli scheletri delle balene era un fienile aperto,
 
 48
-00:01:51,140 --> 00:01:53,920
-di un libro, direi che possiamo farlo camminando.
+00:02:08,900 --> 00:02:10,990
+usato per far essiccare il raccolto.
+
+49
+00:02:11,260 --> 00:02:13,260
+È una trasformazione che mi sorprende
+
+50
+00:02:13,260 --> 00:02:14,830
+ogni volta che la racconto.
+
+51
+00:02:15,130 --> 00:02:18,260
+Se non ci siete ancora entrati, vi consiglio di tornarci:
+
+52
+00:02:18,470 --> 00:02:20,580
+sarebbe un peccato lasciare Calci senza
+
+53
+00:02:20,580 --> 00:02:22,710
+aver visto cosa c'è oltre queste mura.
+
+54
+00:02:22,990 --> 00:02:25,250
+Io qui, però, ho già visto tutto.
+
+55
+00:02:25,510 --> 00:02:26,820
+O almeno… tutto quello
+
+56
+00:02:26,820 --> 00:02:28,790
+che si può vedere dentro queste mura.
+
+57
+00:02:29,100 --> 00:02:31,210
+Calci la conosco attraverso i libri:
+
+58
+00:02:31,420 --> 00:02:34,380
+ne ho studiato i luoghi, le storie, le persone.
+
+59
+00:02:34,630 --> 00:02:37,810
+Ma non l'ho mai vista da vicino, camminandoci in mezzo.
+
+60
+00:02:38,060 --> 00:02:40,820
+Oggi voglio fare un passo oltre queste mura.
+
+61
+00:02:41,040 --> 00:02:43,687
+Ho deciso di uscire e, già che ci siete,
+
+62
+00:02:43,790 --> 00:02:44,913
+potreste venire con me.

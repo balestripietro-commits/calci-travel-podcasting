@@ -40,7 +40,7 @@
 | # | Nome breve | Coordinate | Stato da conservare |
 |---|---|---|---|
 | 1 | Certosa Monumentale di Calci | 43.721944, 10.522778 | Indicative nel documento; da validare |
-| 2 | Via Roma | 43.725401, 10.515545 | Definitive nel documento; Comune da validare |
+| 2 | Via Roma | 43.724042, 10.517819 | Dal copione approvato, a metà di Via Roma (spostata il 23/12/2026) |
 | 3 | Ponte sulla Zambra | 43.725596, 10.513961 | Definitive nel documento; percorso verso la Pieve da controllare |
 | 4 | Pieve dei Santi Giovanni ed Ermolao | 43.726188, 10.512938 | Definitive nel documento; Comune da validare |
 | 5 | Palazzo Comunale | 43.725750, 10.515601 | Definitive nel documento; Comune da validare |
@@ -49,7 +49,7 @@
 
 Tracciato rigenerato il 03/11/2026 con `npm run tracciato` (OSRM foot su OSM): 1.480 m, segue Via Roma tra Certosa e centro; nessun avviso (marker entro 15 m dalla strada). Controllo visivo desktop a zoom 16 e 18 eseguito; prova sul posto e conferma del Comune ancora da fare. Report in `data/tracciato-report.md`. Non presentare i punti 1 e 7 come confermati.
 
-Foto: 1–5 e 7 di progetto, senza credito in pagina. La 6 (Gioco del Mulino) viene dal web: fonte e diritti da verificare; da sostituire con una foto nostra o del Comune prima della pubblicazione.
+Foto: 2, 5 e 7 di Iacopo. Per 1, 3, 4 e 6 autore e autorizzazione sono da verificare (la 6 viene dal web); i crediti vanno in `creditiFoto` di `app.js`. Le foto 1, 2 e 4 sono state sostituite il 23/12/2026 con quelle del copione approvato.
 
 ## Audio, trascrizioni e QA
 
@@ -58,6 +58,10 @@ Foto: 1–5 e 7 di progetto, senza credito in pagina. La 6 (Gioco del Mulino) vi
 - Controlli eseguiti: `node --check app.js`; build `npm run build`; parsing HTML e JSON; tutti i 7 marker rilevati nel browser; audio tappa 1 riprodotto; sottotitoli sincronizzati visibili; lingue diverse da IT non attivabili; viewport 390×844 senza overflow orizzontale.
 - Limiti: trascrizioni e cue automatici non revisionati con ascolto completo; non eseguita suite E2E con Playwright; foto 4–6 e coordinate richiedono approvazione.
 - Prima del rilascio: revisione editoriale/audio, verifica crediti e diritti, conferma tappe/coordinate con il Comune, controllo con Padre Gherardo e maschere finali.
+
+## Nuovi audio con Bruno (23/12/2026)
+
+Sostituiti tutti gli audio italiani (sette tappe, intermezzo, finale) con quelli del copione approvato dal Comune: narratore Bruno, voce ElevenLabs Felice, master WAV su Drive in `GTM/Trattative/Calci/Produzione/Audio/ITALIANO`. Rigenerati trascrizioni, SRT, cue labiali e durate. Il nome «Padre Gherardo» resta nei testi fissi del sito (introduzione, meta, testo alternativo della mascotte, immagine di condivisione) in attesa di decisione.
 
 ## Allineamento all'identità Travel Podcasting (18/11/2026)
 

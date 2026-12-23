@@ -1,378 +1,248 @@
 {
   "schemaVersion": 1,
-  "status": "automatic-draft",
+  "status": "aligned-to-approved-script",
   "language": "it-IT",
   "stop": 5,
   "sourceAudio": "audio/it/05_palazzo_comunale.mp3",
-  "duration": 181.368,
+  "duration": 123.0,
   "alignment": {
-    "engine": "Whisper large-v3-turbo",
+    "engine": "NVIDIA Parakeet TDT 0.6B v3, tempi per token allineati al copione approvato",
     "wordTimestamps": true,
-    "reviewRequired": true
+    "reviewRequired": false
   },
-  "canonicalScript": "Eccoci di nuovo nel cuore di Calci. Vi ricordate quei tre piedi? Quelli che vi ho fatto cercare sul pulpito della Pieve. Bene. Adesso avvicinatevi al Palazzo Comunale e guardate con attenzione, sopra la finestra, lo stemma di Calci. Eccoli di nuovo. Tre piedi umani, tutti rigorosamente calzati. Quando Calci divenne Comune autonomo, nel 1867, serviva anche un simbolo che lo rappresentasse. E l’anno successivo il Consiglio comunale scelse proprio quei tre piedi che abbiamo incontrato alla Pieve. Una scelta piuttosto particolare. Talmente particolare che da Firenze suggerirono perfino di sostituirli con qualcosa di più convenzionale: un olivo, il torrente Zambra, un castello... Ma i calcesani tennero i loro tre piedi. E, devo ammetterlo, fecero bene. Perché adesso possiamo finalmente affrontare una questione che ci accompagna dall’inizio del nostro viaggio. Perché Calci si chiama Calci? Questa domanda l’ho incontrata più volte nei miei studi. Qui, permettetemi, dovrei essere nel mio campo. Sono pur sempre un monaco. E soprattutto... conosco il latino. Una delle teorie più diffuse fa derivare il nome da calceus: il calzare dei Romani. Secondo questa tradizione, qui sarebbero state prodotte calzature destinate persino ai legionari romani di Pisa. Calceus, calzare. Tre piedi sullo stemma. Sembrerebbe tutto risolto. E invece no. Perché un’altra interpretazione parte da un termine molto simile, calceum, e dall’antico nome con cui questa valle compare nei documenti: locus Calcis. In questo caso Calci indicherebbe il piede, il tallone del monte. E adesso guardate per un momento dove siamo. Una valle adagiata proprio ai piedi dei monti. Ammetterete che anche questa spiegazione non è affatto male. E non abbiamo ancora finito. Esiste persino un’altra teoria, che ci porterebbe fuori dall’Italia: quella di un antico insediamento di Calcidesi, popolazioni provenienti dalla città greca di Calcide. Calzari romani. Il piede del monte. I Greci. Tre possibilità. E sapete qual è la risposta giusta? ... Non lo so. Sì. L’ho detto. Padre Gherardo, certosino, conoscitore del latino e uomo di una certa esperienza... non lo sa. Ma forse è proprio questo il bello della storia. Il passato non sempre ci lascia una risposta ordinata, pronta ad aspettarci alla fine del percorso. A volte ci lascia solo dei frammenti da interpretare. E sta a noi metterli insieme, confrontarli... e accettare che qualche domanda possa rimanere aperta. Prima di andare, però, guardate ancora una volta lo stemma. Sotto quei tre piedi compare una frase: Viret semperque virebit. Ah, qui finalmente posso tornare utile. Significa: “Verdeggia, e sempre verdeggerà.” Ricordatevi queste parole. Per adesso non aggiungo altro. Ma prima della fine del nostro viaggio torneremo a guardarle con occhi molto diversi. —",
-  "reviewNote": "Trascrizione automatica da controllare contro l’audio; correggere parole, punteggiatura e tempi prima della pubblicazione.",
+  "canonicalScript": "Siamo davanti al Palazzo Comunale. Alzate lo sguardo verso lo stemma sulla facciata. I tre piedi calzati di cui vi ho parlato alla Pieve sono qui. Quando si dovette scegliere un simbolo per il Comune, i calcesani ripresero proprio quell’immagine. La proposta suscitò anche obiezioni: Bonaini e Passerini, consultati sulla scelta dello stemma, non ne erano convinti. Alla fine, però, i tre calzari rimasero. È una scelta che suscita subito una domanda: che rapporto hanno quei calzari con il nome Calci? Qui il latino dovrebbe venirmi in aiuto. Calceus significa “calzare” e, secondo una delle interpretazioni tramandate, il nome del paese sarebbe legato a calzature prodotte per i soldati romani. Il Comune ricorda anche un’altra ipotesi, che guarda ai Calcidesi, arrivati dalla città greca di Calcide. Tre calzari nello stemma e una parola latina che significa “calzare”: lo so, sembrerebbe una soluzione perfetta. Quando l’ho letta per la prima volta, ho pensato anch’io di aver trovato la risposta. Poi ho incontrato le altre interpretazioni. Mi piacerebbe aprire uno dei miei libri e trovarci una risposta definitiva, ma le origini di un nome antico non sono sempre così semplici. Possiamo raccontare queste interpretazioni per quello che sono: modi diversi in cui, nel tempo, si è provato a spiegare Calci. E dunque, qual è la risposta giusta? Non lo so. Sì, lo ammetto: Padre Bruno, monaco certosino e conoscitore del latino, non sa darvi una risposta precisa. C’è poi una frase latina legata al Comune che voglio condividere con voi: “Viret semperque virebit”. Significa “Verdeggia, e sempre verdeggerà”. Tenetela a mente. Quando guarderemo il Monte Serra, quelle parole avranno un peso diverso. Per adesso restiamo qui, in Piazza Garibaldi. Abbiamo guardato il Palazzo; ora facciamo qualche passo indietro e guardiamo la piazza.",
+  "reviewNote": "Testo del copione approvato con Bruno, dicembre 2026.",
   "segments": [
     {
-      "start": 0.0,
-      "end": 2.0,
-      "text": "Eccoci di nuovo nel cuore di Calci."
+      "start": 0,
+      "end": 2.08,
+      "text": "Siamo davanti al Palazzo Comunale."
     },
     {
-      "start": 2.34,
-      "end": 3.88,
-      "text": "Vi ricordate quei tre piedi?"
+      "start": 2.37,
+      "end": 5.02,
+      "text": "Alzate lo sguardo verso lo stemma sulla facciata."
     },
     {
-      "start": 4.04,
-      "end": 6.22,
-      "text": "Quelli che vi ho fatto cercare sul pulpito della"
+      "start": 5.3,
+      "end": 7.37,
+      "text": "I tre piedi calzati di cui vi ho parlato"
     },
     {
-      "start": 6.22,
-      "end": 6.56,
-      "text": "Pieve?"
+      "start": 7.37,
+      "end": 8.78,
+      "text": "alla Pieve sono qui."
     },
     {
-      "start": 6.88,
-      "end": 10.64,
-      "text": "Bene, adesso avvicinatevi al Palazzo Comunale e guardate"
+      "start": 9.18,
+      "end": 11.847,
+      "text": "Quando si dovette scegliere un simbolo per il Comune,"
     },
     {
-      "start": 10.64,
-      "end": 14.1,
-      "text": "con attenzione, sopra la finestra, lo stemma di Calci."
+      "start": 12.01,
+      "end": 14.77,
+      "text": "i calcesani ripresero proprio quell'immagine."
     },
     {
-      "start": 14.42,
-      "end": 18.12,
-      "text": "Eccoli di nuovo, tre piedi umani, tutti rigorosamente"
+      "start": 15.16,
+      "end": 17.4,
+      "text": "La proposta suscitò anche obiezioni:"
     },
     {
-      "start": 18.12,
-      "end": 18.72,
-      "text": "calzati."
+      "start": 17.67,
+      "end": 20.1,
+      "text": "Bonaini e Passerini, consultati sulla"
     },
     {
-      "start": 19.04,
-      "end": 23.62,
-      "text": "Quando Calci divenne comune autonomo, nel 1867, serviva"
+      "start": 20.1,
+      "end": 22.65,
+      "text": "scelta dello stemma, non ne erano convinti."
     },
     {
-      "start": 23.62,
-      "end": 26.16,
-      "text": "anche un simbolo che lo rappresentasse e l'anno"
+      "start": 23.01,
+      "end": 25.86,
+      "text": "Alla fine, però, i tre calzari rimasero."
     },
     {
-      "start": 26.16,
-      "end": 29.22,
-      "text": "successivo il consiglio comunale scelse proprio quei"
+      "start": 26.23,
+      "end": 28.84,
+      "text": "È una scelta che suscita subito una domanda:"
     },
     {
-      "start": 29.22,
-      "end": 31.26,
-      "text": "tre piedi che abbiamo incontrato alla Pieve."
+      "start": 29.13,
+      "end": 32.16,
+      "text": "che rapporto hanno quei calzari con il nome Calci?"
     },
     {
-      "start": 31.5,
-      "end": 34.74,
-      "text": "Una scelta piuttosto particolare, talmente particolare"
+      "start": 32.61,
+      "end": 35.05,
+      "text": "Qui il latino dovrebbe venirmi in aiuto."
     },
     {
-      "start": 34.74,
-      "end": 38.2,
-      "text": "che, da Firenze, suggerirono perfino di sostituirli"
+      "start": 35.37,
+      "end": 38.54,
+      "text": "Calceus significa “calzare” e, secondo"
     },
     {
-      "start": 38.2,
-      "end": 39.94,
-      "text": "con qualcosa di più convenzionale."
+      "start": 38.54,
+      "end": 40.823,
+      "text": "una delle interpretazioni tramandate,"
     },
     {
-      "start": 40.08,
-      "end": 43.1,
-      "text": "Un olivo, il torrente Zambra, un castello."
+      "start": 41.0,
+      "end": 42.917,
+      "text": "il nome del paese sarebbe legato"
     },
     {
-      "start": 43.24,
-      "end": 45.9,
-      "text": "Ma i calcesani tennero i loro tre piedi."
+      "start": 42.94,
+      "end": 45.38,
+      "text": "a calzature prodotte per i soldati romani."
     },
     {
-      "start": 46.06,
-      "end": 48.34,
-      "text": "E, devo ammetterlo, fecero bene."
+      "start": 45.8,
+      "end": 48.207,
+      "text": "Il Comune ricorda anche un'altra ipotesi,"
     },
     {
-      "start": 48.46,
-      "end": 51.14,
-      "text": "Perché adesso possiamo finalmente affrontare una"
+      "start": 48.35,
+      "end": 49.847,
+      "text": "che guarda ai Calcidesi,"
     },
     {
-      "start": 51.14,
-      "end": 53.68,
-      "text": "questione che ci accompagna dall'inizio del nostro"
+      "start": 49.95,
+      "end": 52.25,
+      "text": "arrivati dalla città greca di Calcide."
     },
     {
-      "start": 53.68,
-      "end": 54.14,
-      "text": "viaggio."
+      "start": 52.59,
+      "end": 55.01,
+      "text": "Tre calzari nello stemma e una parola"
     },
     {
-      "start": 54.38,
-      "end": 56.5,
-      "text": "Perché Calci si chiama Calci?"
+      "start": 55.01,
+      "end": 57.1,
+      "text": "latina che significa “calzare”:"
     },
     {
-      "start": 56.62,
-      "end": 59.5,
-      "text": "Questa domanda l'ho incontrata più volte nei miei"
+      "start": 57.43,
+      "end": 60.3,
+      "text": "lo so, sembrerebbe una soluzione perfetta."
     },
     {
-      "start": 59.5,
-      "end": 59.8,
-      "text": "studi."
+      "start": 60.6,
+      "end": 62.333,
+      "text": "Quando l'ho letta per la prima volta,"
     },
     {
-      "start": 59.9,
-      "end": 62.76,
-      "text": "Qui, permettetemi, dovrei essere nel mio campo."
+      "start": 62.39,
+      "end": 64.9,
+      "text": "ho pensato anch'io di aver trovato la risposta."
     },
     {
-      "start": 62.96,
-      "end": 64.24,
-      "text": "Sono pur sempre un monaco."
+      "start": 65.26,
+      "end": 67.85,
+      "text": "Poi ho incontrato le altre interpretazioni."
     },
     {
-      "start": 64.38,
-      "end": 66.56,
-      "text": "E soprattutto conosco il latino."
+      "start": 68.19,
+      "end": 70.297,
+      "text": "Mi piacerebbe aprire uno dei miei libri"
     },
     {
-      "start": 66.8,
-      "end": 69.64,
-      "text": "Una delle teorie più diffuse fa derivare il nome"
+      "start": 70.34,
+      "end": 73.55,
+      "text": "e trovarci una risposta definitiva, ma le origini"
     },
     {
-      "start": 69.64,
-      "end": 72.48,
-      "text": "da Calceus, il calzare dei romani."
+      "start": 73.55,
+      "end": 76.53,
+      "text": "di un nome antico non sono sempre così semplici."
     },
     {
-      "start": 72.74,
-      "end": 75.84,
-      "text": "Secondo questa tradizione, qui sarebbero state prodotte"
-    },
-    {
-      "start": 75.84,
-      "end": 78.86,
-      "text": "calzature destinate persino ai legionari romani di"
-    },
-    {
-      "start": 78.86,
+      "start": 76.87,
       "end": 79.16,
-      "text": "Pisa."
+      "text": "Possiamo raccontare queste interpretazioni"
     },
     {
-      "start": 79.68,
-      "end": 82.8,
-      "text": "Calceus, calzare, tre piedi sullo stemma."
+      "start": 79.16,
+      "end": 82.953,
+      "text": "per quello che sono: modi diversi in cui, nel tempo,"
     },
     {
-      "start": 83.1,
-      "end": 84.44,
-      "text": "Sembrerebbe tutto risolto."
+      "start": 83.01,
+      "end": 84.8,
+      "text": "si è provato a spiegare Calci."
     },
     {
-      "start": 84.44,
-      "end": 85.46,
-      "text": "E invece no."
+      "start": 85.13,
+      "end": 87.66,
+      "text": "E dunque, qual è la risposta giusta?"
     },
     {
-      "start": 85.66,
-      "end": 88.5,
-      "text": "Perché un'altra interpretazione parte da un termine"
-    },
-    {
-      "start": 88.5,
-      "end": 91.92,
-      "text": "molto simile, calceum, e dall'antico nome con cui"
-    },
-    {
-      "start": 91.92,
-      "end": 95.28,
-      "text": "questa valle compare nei documenti, locus calcis."
-    },
-    {
-      "start": 95.52,
-      "end": 99.5,
-      "text": "In questo caso, Calci indicherebbe il piede, il tallone"
-    },
-    {
-      "start": 99.5,
-      "end": 100.08,
-      "text": "del monte."
-    },
-    {
-      "start": 100.26,
-      "end": 103.2,
-      "text": "E adesso guardate per un momento dove siamo."
-    },
-    {
-      "start": 103.44,
-      "end": 106.36,
-      "text": "Una valle adagiata proprio ai piedi dei monti."
-    },
-    {
-      "start": 106.62,
-      "end": 109.42,
-      "text": "Ammetterete che anche questa spiegazione non è affatto"
-    },
-    {
-      "start": 109.42,
-      "end": 109.72,
-      "text": "male."
-    },
-    {
-      "start": 110.02,
-      "end": 111.94,
-      "text": "E non abbiamo ancora finito."
-    },
-    {
-      "start": 112.18,
-      "end": 115.02,
-      "text": "Esiste persino un'altra teoria che ci porterebbe"
-    },
-    {
-      "start": 115.02,
-      "end": 116.1,
-      "text": "fuori dall'Italia."
-    },
-    {
-      "start": 116.26,
-      "end": 119.62,
-      "text": "Quella di un antico insediamento di calcidesi, popolazioni"
-    },
-    {
-      "start": 119.62,
-      "end": 121.84,
-      "text": "provenienti dalla città greca di Calcide."
-    },
-    {
-      "start": 122.18,
-      "end": 125.64,
-      "text": "Calzari romani, il piede del monte, i greci."
-    },
-    {
-      "start": 126.02,
-      "end": 126.92,
-      "text": "Tre possibilità."
-    },
-    {
-      "start": 127.14,
-      "end": 129.08,
-      "text": "E sapete qual è la risposta giusta?"
-    },
-    {
-      "start": 129.38,
-      "end": 130.26,
+      "start": 89.29,
+      "end": 90.01,
       "text": "Non lo so."
     },
     {
-      "start": 130.64,
-      "end": 131.86,
-      "text": "Sì, l'ho detto."
+      "start": 90.41,
+      "end": 92.87,
+      "text": "Sì, lo ammetto: Padre Bruno,"
     },
     {
-      "start": 132.12,
-      "end": 135.34,
-      "text": "Padre Gherardo, certosino, conoscitore del latino"
+      "start": 92.96,
+      "end": 95.57,
+      "text": "monaco certosino e conoscitore del latino,"
     },
     {
-      "start": 135.34,
-      "end": 138.0,
-      "text": "e uomo di una certa esperienza, non lo sa."
+      "start": 95.64,
+      "end": 97.83,
+      "text": "non sa darvi una risposta precisa."
     },
     {
-      "start": 138.14,
-      "end": 140.96,
-      "text": "Ma forse è proprio questo il bello della storia."
+      "start": 98.19,
+      "end": 100.583,
+      "text": "C'è poi una frase latina legata al Comune"
     },
     {
-      "start": 141.12,
-      "end": 144.26,
-      "text": "Il passato non sempre ci lascia una risposta ordinata,"
+      "start": 100.64,
+      "end": 105.03,
+      "text": "che voglio condividere con voi: “Viret semperque virebit”."
     },
     {
-      "start": 144.54,
-      "end": 146.64,
-      "text": "pronta ad aspettarci alla fine del percorso."
+      "start": 105.37,
+      "end": 108.68,
+      "text": "Significa “Verdeggia, e sempre verdeggerà”."
     },
     {
-      "start": 146.86,
-      "end": 150.22,
-      "text": "A volte ci lascia soltanto dei frammenti da interpretare."
+      "start": 109.06,
+      "end": 110.1,
+      "text": "Tenetela a mente."
     },
     {
-      "start": 150.34,
-      "end": 154.22,
-      "text": "E sta a noi metterli insieme, confrontarli e accettare"
+      "start": 110.39,
+      "end": 112.15,
+      "text": "Quando guarderemo il Monte Serra,"
     },
     {
-      "start": 154.22,
-      "end": 156.6,
-      "text": "che qualche domanda possa rimanere aperta."
+      "start": 112.22,
+      "end": 114.48,
+      "text": "quelle parole avranno un peso diverso."
     },
     {
-      "start": 156.82,
-      "end": 159.4,
-      "text": "Prima di andare, però, guardate ancora una volta"
+      "start": 114.87,
+      "end": 117.6,
+      "text": "Per adesso restiamo qui, in Piazza Garibaldi."
     },
     {
-      "start": 159.4,
-      "end": 160.04,
-      "text": "lo stemma."
+      "start": 117.91,
+      "end": 119.39,
+      "text": "Abbiamo guardato il Palazzo;"
     },
     {
-      "start": 160.2,
-      "end": 162.58,
-      "text": "Sotto quei tre piedi compare una frase."
-    },
-    {
-      "start": 163.12,
-      "end": 164.92,
-      "text": "Viret semperque virebit."
-    },
-    {
-      "start": 165.22,
-      "end": 167.94,
-      "text": "Ah, qui finalmente posso tornare utile."
-    },
-    {
-      "start": 168.16,
-      "end": 171.42,
-      "text": "Significa verdeggia e sempre verdeggerà."
-    },
-    {
-      "start": 171.68,
-      "end": 173.1,
-      "text": "Ricordatevi queste parole."
-    },
-    {
-      "start": 173.36,
-      "end": 175.06,
-      "text": "Per adesso non aggiungo altro."
-    },
-    {
-      "start": 175.24,
-      "end": 178.2,
-      "text": "Ma prima della fine del nostro viaggio, torneremo"
-    },
-    {
-      "start": 178.2,
-      "end": 180.92,
-      "text": "a guardarle con occhi molto diversi."
+      "start": 119.61,
+      "end": 122.867,
+      "text": "ora facciamo qualche passo indietro e guardiamo la piazza."
     }
   ],
-  "text": "Eccoci di nuovo nel cuore di Calci. Vi ricordate quei tre piedi? Quelli che vi ho fatto cercare sul pulpito della Pieve? Bene, adesso avvicinatevi al Palazzo Comunale e guardate con attenzione, sopra la finestra, lo stemma di Calci. Eccoli di nuovo, tre piedi umani, tutti rigorosamente calzati. Quando Calci divenne comune autonomo, nel 1867, serviva anche un simbolo che lo rappresentasse e l'anno successivo il consiglio comunale scelse proprio quei tre piedi che abbiamo incontrato alla Pieve. Una scelta piuttosto particolare, talmente particolare che, da Firenze, suggerirono perfino di sostituirli con qualcosa di più convenzionale. Un olivo, il torrente Zambra, un castello. Ma i calcesani tennero i loro tre piedi. E, devo ammetterlo, fecero bene. Perché adesso possiamo finalmente affrontare una questione che ci accompagna dall'inizio del nostro viaggio. Perché Calci si chiama Calci? Questa domanda l'ho incontrata più volte nei miei studi. Qui, permettetemi, dovrei essere nel mio campo. Sono pur sempre un monaco. E soprattutto conosco il latino. Una delle teorie più diffuse fa derivare il nome da Calceus, il calzare dei romani. Secondo questa tradizione, qui sarebbero state prodotte calzature destinate persino ai legionari romani di Pisa. Calceus, calzare, tre piedi sullo stemma. Sembrerebbe tutto risolto. E invece no. Perché un'altra interpretazione parte da un termine molto simile, calceum, e dall'antico nome con cui questa valle compare nei documenti, locus calcis. In questo caso, Calci indicherebbe il piede, il tallone del monte. E adesso guardate per un momento dove siamo. Una valle adagiata proprio ai piedi dei monti. Ammetterete che anche questa spiegazione non è affatto male. E non abbiamo ancora finito. Esiste persino un'altra teoria che ci porterebbe fuori dall'Italia. Quella di un antico insediamento di calcidesi, popolazioni provenienti dalla città greca di Calcide. Calzari romani, il piede del monte, i greci. Tre possibilità. E sapete qual è la risposta giusta? Non lo so. Sì, l'ho detto. Padre Gherardo, certosino, conoscitore del latino e uomo di una certa esperienza, non lo sa. Ma forse è proprio questo il bello della storia. Il passato non sempre ci lascia una risposta ordinata, pronta ad aspettarci alla fine del percorso. A volte ci lascia soltanto dei frammenti da interpretare. E sta a noi metterli insieme, confrontarli e accettare che qualche domanda possa rimanere aperta. Prima di andare, però, guardate ancora una volta lo stemma. Sotto quei tre piedi compare una frase. Viret semperque virebit. Ah, qui finalmente posso tornare utile. Significa verdeggia e sempre verdeggerà. Ricordatevi queste parole. Per adesso non aggiungo altro. Ma prima della fine del nostro viaggio, torneremo a guardarle con occhi molto diversi."
+  "text": "Siamo davanti al Palazzo Comunale. Alzate lo sguardo verso lo stemma sulla facciata. I tre piedi calzati di cui vi ho parlato alla Pieve sono qui. Quando si dovette scegliere un simbolo per il Comune, i calcesani ripresero proprio quell'immagine. La proposta suscitò anche obiezioni: Bonaini e Passerini, consultati sulla scelta dello stemma, non ne erano convinti. Alla fine, però, i tre calzari rimasero. È una scelta che suscita subito una domanda: che rapporto hanno quei calzari con il nome Calci? Qui il latino dovrebbe venirmi in aiuto. Calceus significa “calzare” e, secondo una delle interpretazioni tramandate, il nome del paese sarebbe legato a calzature prodotte per i soldati romani. Il Comune ricorda anche un'altra ipotesi, che guarda ai Calcidesi, arrivati dalla città greca di Calcide. Tre calzari nello stemma e una parola latina che significa “calzare”: lo so, sembrerebbe una soluzione perfetta. Quando l'ho letta per la prima volta, ho pensato anch'io di aver trovato la risposta. Poi ho incontrato le altre interpretazioni. Mi piacerebbe aprire uno dei miei libri e trovarci una risposta definitiva, ma le origini di un nome antico non sono sempre così semplici. Possiamo raccontare queste interpretazioni per quello che sono: modi diversi in cui, nel tempo, si è provato a spiegare Calci. E dunque, qual è la risposta giusta? Non lo so. Sì, lo ammetto: Padre Bruno, monaco certosino e conoscitore del latino, non sa darvi una risposta precisa. C'è poi una frase latina legata al Comune che voglio condividere con voi: “Viret semperque virebit”. Significa “Verdeggia, e sempre verdeggerà”. Tenetela a mente. Quando guarderemo il Monte Serra, quelle parole avranno un peso diverso. Per adesso restiamo qui, in Piazza Garibaldi. Abbiamo guardato il Palazzo; ora facciamo qualche passo indietro e guardiamo la piazza."
 }

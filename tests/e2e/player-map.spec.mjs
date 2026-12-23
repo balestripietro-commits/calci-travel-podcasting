@@ -862,7 +862,8 @@ test("mascot lip sync preloads cues and applies the visual lead", async ({ page 
   await stopButton(page, 1).click();
   await expectAudioPlaying(page);
   await page.locator("audio").evaluate((audio) => {
-    audio.currentTime = 0.44;
+    // Cue "C" lungo del nuovo audio della tappa 1: 57.50-57.90 s.
+    audio.currentTime = 57.55;
     audio.dispatchEvent(new Event("seeking"));
     audio.dispatchEvent(new Event("seeked"));
   });
@@ -1741,7 +1742,7 @@ test("real narration seeks in both mobile full-player views", async ({ page }, t
   const playingTime = await audio.evaluate((element) => element.currentTime);
   await page.locator("#player-next-button").click();
   await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeGreaterThan(playingTime + 9);
-  await page.touchscreen.tap(listeningBox.x + listeningBox.width * 0.5, listeningBox.y + listeningBox.height / 2);
+  await page.touchscreen.tap(listeningBox.x + listeningBox.width * 0.6, listeningBox.y + listeningBox.height / 2);
   await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeGreaterThan(await audio.evaluate((element) => element.duration) * 0.55);
 });
 

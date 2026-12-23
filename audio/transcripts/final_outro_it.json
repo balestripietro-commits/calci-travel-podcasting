@@ -1,48 +1,43 @@
 {
   "schemaVersion": 1,
-  "status": "automatic-draft",
+  "status": "aligned-to-approved-script",
   "language": "it-IT",
   "stop": null,
   "sourceAudio": "audio/it/final_outro.mp3",
-  "duration": 15.647,
+  "duration": 12.56,
   "alignment": {
-    "engine": "Whisper large-v3-turbo",
+    "engine": "NVIDIA Parakeet TDT 0.6B v3, tempi per token allineati al copione approvato",
     "wordTimestamps": true,
-    "reviewRequired": true
+    "reviewRequired": false
   },
-  "canonicalScript": null,
-  "reviewNote": "Traccia finale originale; nel sito è accodata alla tappa 7.",
+  "canonicalScript": "Questa traccia conclude l’itinerario audio realizzato dal Comune di Calci. Grazie per aver camminato insieme a Bruno. Per conoscere altri percorsi e luoghi da visitare, rivolgetevi all’Ufficio Turismo del Comune.",
+  "reviewNote": "Traccia finale; nel sito è accodata alla tappa 7.",
   "segments": [
     {
-      "start": 0.0,
-      "end": 3.28,
-      "text": "Questa traccia conclude l'itinerario audio realizzato"
+      "start": 0.03,
+      "end": 2.3,
+      "text": "Questa traccia conclude l'itinerario"
     },
     {
-      "start": 3.28,
-      "end": 4.38,
-      "text": "dal Comune di Calci."
+      "start": 2.3,
+      "end": 4.52,
+      "text": "audio realizzato dal Comune di Calci."
     },
     {
-      "start": 4.56,
-      "end": 7.4,
-      "text": "Grazie per aver camminato insieme a Padre Gherardo."
+      "start": 4.77,
+      "end": 7.12,
+      "text": "Grazie per aver camminato insieme a Bruno."
     },
     {
-      "start": 7.58,
-      "end": 10.86,
-      "text": "Se volete continuare a scoprire il territorio, rivolgetevi"
+      "start": 7.37,
+      "end": 10.087,
+      "text": "Per conoscere altri percorsi e luoghi da visitare,"
     },
     {
-      "start": 10.86,
-      "end": 13.36,
-      "text": "all'Ufficio Turismo del Comune per conoscere gli"
-    },
-    {
-      "start": 13.36,
-      "end": 15.44,
-      "text": "altri percorsi e luoghi da visitare."
+      "start": 10.15,
+      "end": 12.453,
+      "text": "rivolgetevi all'Ufficio Turismo del Comune."
     }
   ],
-  "text": "Questa traccia conclude l'itinerario audio realizzato dal Comune di Calci. Grazie per aver camminato insieme a Padre Gherardo. Se volete continuare a scoprire il territorio, rivolgetevi all'Ufficio Turismo del Comune per conoscere gli altri percorsi e luoghi da visitare."
+  "text": "Questa traccia conclude l'itinerario audio realizzato dal Comune di Calci. Grazie per aver camminato insieme a Bruno. Per conoscere altri percorsi e luoghi da visitare, rivolgetevi all'Ufficio Turismo del Comune."
 }

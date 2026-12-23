@@ -1,348 +1,283 @@
 {
   "schemaVersion": 1,
-  "status": "automatic-draft",
+  "status": "aligned-to-approved-script",
   "language": "it-IT",
   "stop": 3,
   "sourceAudio": "audio/it/03_ponte_zambra.mp3",
-  "duration": 169.482,
+  "duration": 133.96,
   "alignment": {
-    "engine": "Whisper large-v3-turbo",
+    "engine": "NVIDIA Parakeet TDT 0.6B v3, tempi per token allineati al copione approvato",
     "wordTimestamps": true,
-    "reviewRequired": true
+    "reviewRequired": false
   },
-  "canonicalScript": "Eccoci sul ponte. Vi avevo chiesto di guardare sotto di voi. Fatelo. Quella che vedete scorrere è la Zambra. Anzi, per essere precisi, dovrei dire una delle Zambre: questa valle è attraversata da più corsi d’acqua che per secoli hanno condizionato la posizione dei borghi e la vita di chi li abitava. Oggi magari vi sembra soltanto un torrente. Ma se fossimo stati qui qualche secolo fa, probabilmente lo avreste guardato con occhi molto diversi. Perché quest’acqua... lavorava. E lavorava parecchio. Fin dal Medioevo i calcesani impararono a intercettarla e a guidarla attraverso canali in muratura. Uno di questi sistemi era chiamato Aldio: l’acqua veniva portata fino alle grandi ruote idrauliche, le metteva in movimento e poi proseguiva il suo cammino verso valle. E una ruota che gira significa energia. Energia per macinare il grano. Energia per lavorare le olive. Energia per far funzionare mulini, frantoi e altri opifici. Insomma, molto prima delle prese elettriche, dei motori e delle nostre comodità moderne, qui bastavano una discesa, una ruota... e dell’acqua che sapesse dove andare. E i calcesani, evidentemente, sapevano benissimo dove mandarla. Pensate che la prima notizia di un molino a Calci risale addirittura al 1057. Ma il dato che preferisco viene da molti secoli dopo. Alla metà dell’Ottocento, in questa valle erano presenti 124 molini e 34 frantoi. Centocinquantotto attività legate, direttamente o indirettamente, a una valle che aveva imparato a sfruttare ogni salto e ogni corso d’acqua. Centocinquantotto. Guardatevi intorno. Non sembra, vero? E infatti a questo punto qualcuno potrebbe chiedersi: dove sono finiti tutti? Con il tempo arrivarono sistemi di produzione più moderni, la concorrenza dei molini industriali e infine l’energia elettrica, che raggiunse Calci nel 1914. Poco alla volta le vecchie ruote smisero di girare; molti opifici furono trasformati, altri scomparvero e alcuni edifici divennero semplicemente case. Ed è forse questa la cosa più curiosa. Oggi potete attraversare Calci senza vedere cento mulini. Ma il paese che state attraversando è cresciuto anche grazie a loro. Le ruote quasi non si sentono più. L’acqua, invece, è ancora qui. Scorre sotto i vostri piedi esattamente come prima. E se continuate a seguirmi, scoprirete che i calcesani quella storia di acqua, mugnai e macine... non l’hanno dimenticata affatto. Ma per quello, dovrete avere ancora un po’ di pazienza. Ora continuiamo. La prossima tappa ci porta davanti a un edificio che ha una caratteristica capace di mettere alla prova perfino l’orgoglio di un certosino: è più antico della mia amata Certosa. —",
-  "reviewNote": "Trascrizione automatica da controllare contro l’audio; correggere parole, punteggiatura e tempi prima della pubblicazione.",
+  "canonicalScript": "Fermiamoci sul ponte. Guardate l’acqua sotto di noi. Questa è una delle Zambre, i torrenti che attraversano il territorio di Calci. I due corsi principali sono la Zambra di Castelmaggiore e la Zambra di Montemagno. Più a valle le loro acque si uniscono e raggiungono l’Arno. Nei libri che ho letto su Calci, l’acqua tornava continuamente. E non perché si limitasse ad attraversare la valle: per secoli lavorava. E lavorava parecchio. I calcesani la raccoglievano e la guidavano in canali costruiti apposta. Uno di questi era chiamato Aldio: portava l’acqua alle ruote dei mulini e dei frantoi. L’acqua scendeva, la ruota girava, le macine trasformavano il grano in farina. Altrove si lavoravano le olive. Poi l’acqua riprendeva il suo corso e poteva mettere in moto un’altra ruota, più a valle. Provate un secondo a pensare a questa strada quando quei luoghi erano ancora al lavoro. Al rumore del torrente si aggiungevano quello delle ruote, delle macine, delle persone che entravano e uscivano dagli opifici. A metà Ottocento, in appena cinque chilometri, il sistema dell’Aldio alimentava 124 opifici idraulici. Capite perché Calci era conosciuta come il paese dei cento mulini? E oggi? Dove sono finiti tutti quei mulini? Perché, guardandoci intorno, non ne vediamo cento? Molti edifici sono cambiati; altri non esistono più. Qualcuno, però, conserva ancora le tracce di quel lavoro. Il Mulino Gangalandi, verso Castelmaggiore, è documentato almeno dal 1521 e rimase in attività fino al 1949. All’interno si conservano macine e ingranaggi. Non fa parte della nostra passeggiata, ma si può visitare su prenotazione. Tra una liturgia delle ore e l’altra, prima o poi, vorrei andarci anch’io. E se vi state chiedendo che fine abbia fatto, per i calcesani, quella storia di mugnai e macine… tenete la domanda. Più avanti vi porterò in una piazza dove non l’hanno dimenticata affatto. Vedrete. Adesso raggiungiamo la Pieve. Ne ho letto moltissimo e, lo ammetto, sono curioso di vederla da vicino.",
+  "reviewNote": "Testo del copione approvato con Bruno, dicembre 2026.",
   "segments": [
     {
-      "start": 0.0,
-      "end": 2.08,
-      "text": "Finalmente siete arrivati sul ponte."
+      "start": 0.04,
+      "end": 1.41,
+      "text": "Fermiamoci sul ponte."
     },
     {
-      "start": 2.38,
-      "end": 4.48,
-      "text": "Vi avevo chiesto di guardare sotto di voi."
+      "start": 1.74,
+      "end": 3.35,
+      "text": "Guardate l'acqua sotto di noi."
     },
     {
-      "start": 4.78,
-      "end": 5.28,
-      "text": "Fatelo."
+      "start": 3.68,
+      "end": 6.23,
+      "text": "Questa è una delle Zambre, i torrenti"
     },
     {
-      "start": 5.54,
-      "end": 7.84,
-      "text": "Quella che vedete scorrere è la Zambra."
+      "start": 6.23,
+      "end": 8.35,
+      "text": "che attraversano il territorio di Calci."
     },
     {
-      "start": 8.06,
-      "end": 11.72,
-      "text": "Anzi, per essere precisi, dovrei dire una delle zambre."
+      "start": 8.71,
+      "end": 10.98,
+      "text": "I due corsi principali sono la Zambra"
     },
     {
-      "start": 12.0,
-      "end": 14.78,
-      "text": "Questa valle è attraversata da più corsi d'acqua"
+      "start": 10.98,
+      "end": 13.62,
+      "text": "di Castelmaggiore e la Zambra di Montemagno."
     },
     {
-      "start": 14.78,
-      "end": 17.42,
-      "text": "che per secoli hanno condizionato la posizione dei"
+      "start": 13.93,
+      "end": 15.5,
+      "text": "Più a valle le loro acque"
     },
     {
-      "start": 17.42,
-      "end": 19.28,
-      "text": "borghi e la vita di chi li abitava."
+      "start": 15.5,
+      "end": 17.43,
+      "text": "si uniscono e raggiungono l'Arno."
     },
     {
-      "start": 19.52,
-      "end": 22.58,
-      "text": "Oggi magari vi sembra soltanto un torrente, ma se"
+      "start": 17.88,
+      "end": 19.673,
+      "text": "Nei libri che ho letto su Calci,"
     },
     {
-      "start": 22.58,
-      "end": 25.42,
-      "text": "fossimo stati qui qualche secolo fa, probabilmente"
+      "start": 19.75,
+      "end": 21.95,
+      "text": "l'acqua tornava continuamente."
     },
     {
-      "start": 25.42,
-      "end": 27.9,
-      "text": "lo avreste guardato con occhi molto diversi."
+      "start": 22.25,
+      "end": 24.46,
+      "text": "E non perché si limitasse ad attraversare"
     },
     {
-      "start": 27.9,
-      "end": 30.34,
-      "text": "Perché quest'acqua lavorava."
+      "start": 24.46,
+      "end": 26.95,
+      "text": "la valle: per secoli lavorava."
     },
     {
-      "start": 30.48,
-      "end": 31.9,
+      "start": 27.16,
+      "end": 28.63,
       "text": "E lavorava parecchio."
     },
     {
-      "start": 32.1,
-      "end": 35.56,
-      "text": "Fin dal Medioevo i calcesani impararono a intercettarla"
+      "start": 28.96,
+      "end": 30.73,
+      "text": "I calcesani la raccoglievano"
     },
     {
-      "start": 35.56,
-      "end": 37.88,
-      "text": "e a guidarla attraverso canali in muratura."
+      "start": 30.76,
+      "end": 33.24,
+      "text": "e la guidavano in canali costruiti apposta."
     },
     {
-      "start": 38.12,
-      "end": 40.68,
-      "text": "Uno di questi sistemi era chiamato aldio."
+      "start": 33.55,
+      "end": 35.74,
+      "text": "Uno di questi era chiamato Aldio:"
     },
     {
-      "start": 40.82,
-      "end": 44.22,
-      "text": "L'acqua veniva portata fino alle grandi ruote idrauliche,"
+      "start": 36.0,
+      "end": 39.0,
+      "text": "portava l'acqua alle ruote dei mulini e dei frantoi."
     },
     {
-      "start": 44.42,
-      "end": 47.44,
-      "text": "le metteva in movimento e poi proseguiva il suo cammino"
+      "start": 39.39,
+      "end": 41.697,
+      "text": "L'acqua scendeva, la ruota girava,"
     },
     {
-      "start": 47.44,
-      "end": 48.08,
-      "text": "verso valle."
+      "start": 41.84,
+      "end": 44.38,
+      "text": "le macine trasformavano il grano in farina."
     },
     {
-      "start": 48.24,
-      "end": 50.88,
-      "text": "E una ruota che gira significa energia."
+      "start": 44.73,
+      "end": 46.68,
+      "text": "Altrove si lavoravano le olive."
     },
     {
-      "start": 51.2,
-      "end": 53.16,
-      "text": "Energia per macinare il grano."
+      "start": 47.06,
+      "end": 49.58,
+      "text": "Poi l'acqua riprendeva il suo corso e poteva"
     },
     {
-      "start": 53.34,
-      "end": 55.12,
-      "text": "Energia per lavorare le olive."
+      "start": 49.58,
+      "end": 52.19,
+      "text": "mettere in moto un'altra ruota, più a valle."
     },
     {
-      "start": 55.44,
-      "end": 58.76,
-      "text": "Energia per far funzionare mulini, frantoi e altri"
+      "start": 52.58,
+      "end": 54.977,
+      "text": "Provate un secondo a pensare a questa strada"
     },
     {
-      "start": 58.76,
-      "end": 59.36,
-      "text": "opifici."
+      "start": 55.02,
+      "end": 57.2,
+      "text": "quando quei luoghi erano ancora al lavoro."
     },
     {
-      "start": 59.58,
-      "end": 62.48,
-      "text": "Insomma, molto prima delle prese elettriche, dei"
+      "start": 57.59,
+      "end": 59.77,
+      "text": "Al rumore del torrente si aggiungevano"
     },
     {
-      "start": 62.48,
-      "end": 65.68,
-      "text": "motori e delle nostre comodità moderne, qui bastavano"
+      "start": 59.77,
+      "end": 61.757,
+      "text": "quello delle ruote, delle macine,"
     },
     {
-      "start": 65.68,
-      "end": 68.86,
-      "text": "una discesa, una ruota e dell'acqua che sapesse"
+      "start": 61.84,
+      "end": 64.91,
+      "text": "delle persone che entravano e uscivano dagli opifici."
     },
     {
-      "start": 68.86,
-      "end": 69.46,
-      "text": "dove andare."
+      "start": 65.28,
+      "end": 68.237,
+      "text": "A metà Ottocento, in appena cinque chilometri,"
     },
     {
-      "start": 69.68,
-      "end": 73.28,
-      "text": "E i calcesani, evidentemente, sapevano benissimo"
+      "start": 68.34,
+      "end": 72.65,
+      "text": "il sistema dell'Aldio alimentava 124 opifici idraulici."
     },
     {
-      "start": 73.28,
-      "end": 74.1,
-      "text": "dove mandarla."
+      "start": 72.96,
+      "end": 74.96,
+      "text": "Capite perché Calci era conosciuta"
     },
     {
-      "start": 74.28,
-      "end": 76.94,
-      "text": "Pensate che la prima notizia di un mulino a Calci"
+      "start": 74.96,
+      "end": 76.95,
+      "text": "come il paese dei cento mulini?"
     },
     {
-      "start": 76.94,
-      "end": 79.24,
-      "text": "risale addirittura al 1057."
+      "start": 77.41,
+      "end": 78.02,
+      "text": "E oggi?"
     },
     {
-      "start": 79.74,
-      "end": 82.86,
-      "text": "Ma il dato che preferisco viene da molti secoli dopo."
+      "start": 78.25,
+      "end": 80.28,
+      "text": "Dove sono finiti tutti quei mulini?"
     },
     {
-      "start": 83.2,
-      "end": 85.92,
-      "text": "Alla metà dell'Ottocento, in questa valle, erano"
+      "start": 80.56,
+      "end": 83.62,
+      "text": "Perché, guardandoci intorno, non ne vediamo cento?"
     },
     {
-      "start": 85.92,
-      "end": 89.58,
-      "text": "presenti 124 molini e 34 frantoi."
+      "start": 83.88,
+      "end": 87.37,
+      "text": "Molti edifici sono cambiati; altri non esistono più."
     },
     {
-      "start": 90.36,
-      "end": 93.96,
-      "text": "158 attività legate, direttamente o indirettamente,"
+      "start": 87.72,
+      "end": 91.03,
+      "text": "Qualcuno, però, conserva ancora le tracce di quel lavoro."
     },
     {
-      "start": 94.12,
-      "end": 97.22,
-      "text": "a una valle che aveva imparato a sfruttare ogni salto"
+      "start": 91.37,
+      "end": 94.157,
+      "text": "Il Mulino Gangalandi, verso Castelmaggiore,"
     },
     {
-      "start": 97.22,
-      "end": 98.52,
-      "text": "e ogni corso d'acqua."
+      "start": 94.3,
+      "end": 97.29,
+      "text": "è documentato almeno dal 1521"
     },
     {
-      "start": 99.62,
-      "end": 100.22,
-      "text": "158."
+      "start": 97.46,
+      "end": 100.79,
+      "text": "e rimase in attività fino al 1949."
     },
     {
-      "start": 100.7,
-      "end": 101.74,
-      "text": "Guardatevi intorno."
+      "start": 101.11,
+      "end": 104.18,
+      "text": "All'interno si conservano macine e ingranaggi."
     },
     {
-      "start": 102.0,
-      "end": 102.96,
-      "text": "Non sembra, vero?"
+      "start": 104.39,
+      "end": 106.477,
+      "text": "Non fa parte della nostra passeggiata,"
     },
     {
-      "start": 103.1,
-      "end": 105.92,
-      "text": "E infatti a questo punto qualcuno potrebbe chiedersi"
+      "start": 106.6,
+      "end": 108.68,
+      "text": "ma si può visitare su prenotazione."
     },
     {
-      "start": 105.92,
-      "end": 107.36,
-      "text": "dove sono finiti tutti."
+      "start": 109.04,
+      "end": 111.147,
+      "text": "Tra una liturgia delle ore e l'altra,"
     },
     {
-      "start": 107.68,
-      "end": 110.5,
-      "text": "Con il tempo arrivarono sistemi di produzione più"
+      "start": 111.25,
+      "end": 113.49,
+      "text": "prima o poi, vorrei andarci anch'io."
     },
     {
-      "start": 110.5,
-      "end": 113.46,
-      "text": "moderni, la concorrenza dei mulini industriali e"
+      "start": 113.86,
+      "end": 116.447,
+      "text": "E se vi state chiedendo che fine abbia fatto,"
     },
     {
-      "start": 113.46,
-      "end": 116.3,
-      "text": "infine l'energia elettrica, che raggiunse Calci"
+      "start": 116.51,
+      "end": 118.14,
+      "text": "per i calcesani, quella storia"
     },
     {
-      "start": 116.3,
-      "end": 117.62,
-      "text": "nel 1914."
+      "start": 118.14,
+      "end": 121.5,
+      "text": "di mugnai e macine… tenete la domanda."
     },
     {
-      "start": 118.36,
-      "end": 121.3,
-      "text": "Poco alla volta le vecchie ruote smisero di girare."
+      "start": 121.73,
+      "end": 123.81,
+      "text": "Più avanti vi porterò in una piazza"
     },
     {
-      "start": 121.58,
-      "end": 124.88,
-      "text": "Molti opifici furono trasformati, altri scomparvero"
+      "start": 123.81,
+      "end": 125.94,
+      "text": "dove non l'hanno dimenticata affatto."
     },
     {
-      "start": 124.88,
-      "end": 127.8,
-      "text": "e alcuni edifici divennero semplicemente case."
+      "start": 126.18,
+      "end": 126.82,
+      "text": "Vedrete."
     },
     {
-      "start": 128.02,
-      "end": 130.2,
-      "text": "Ed è forse questa la cosa più curiosa."
+      "start": 127.2,
+      "end": 128.967,
+      "text": "Adesso raggiungiamo la Pieve."
     },
     {
-      "start": 130.4,
-      "end": 134.16,
-      "text": "Oggi potete attraversare Calci senza vedere 100 mulini,"
+      "start": 129.13,
+      "end": 131.757,
+      "text": "Ne ho letto moltissimo e, lo ammetto,"
     },
     {
-      "start": 134.26,
-      "end": 137.38,
-      "text": "ma il paese che state attraversando è cresciuto anche"
-    },
-    {
-      "start": 137.38,
-      "end": 138.18,
-      "text": "grazie a loro."
-    },
-    {
-      "start": 138.36,
-      "end": 140.26,
-      "text": "Le ruote quasi non si sentono più."
-    },
-    {
-      "start": 140.54,
-      "end": 142.42,
-      "text": "L'acqua invece è ancora qui."
-    },
-    {
-      "start": 142.74,
-      "end": 145.74,
-      "text": "Scorre sotto i vostri piedi esattamente come prima."
-    },
-    {
-      "start": 145.9,
-      "end": 149.2,
-      "text": "E se continuate a seguirmi scoprirete che i calcesani"
-    },
-    {
-      "start": 149.2,
-      "end": 152.86,
-      "text": "quella storia di acqua, mugnai e macine non l'hanno"
-    },
-    {
-      "start": 152.86,
-      "end": 154.0,
-      "text": "dimenticata affatto."
-    },
-    {
-      "start": 154.14,
-      "end": 157.2,
-      "text": "Ma per quello dovrete avere ancora un po' di pazienza."
-    },
-    {
-      "start": 157.42,
-      "end": 158.36,
-      "text": "Ora continuiamo."
-    },
-    {
-      "start": 158.52,
-      "end": 161.22,
-      "text": "La prossima tappa ci porta davanti a un edificio"
-    },
-    {
-      "start": 161.22,
-      "end": 163.52,
-      "text": "che ha una caratteristica capace di mettere alla"
-    },
-    {
-      "start": 163.52,
-      "end": 165.9,
-      "text": "prova perfino l'orgoglio di un certosino."
-    },
-    {
-      "start": 166.04,
-      "end": 168.74,
-      "text": "È più antico della mia amata Certosa."
+      "start": 131.86,
+      "end": 133.827,
+      "text": "sono curioso di vederla da vicino."
     }
   ],
-  "text": "Finalmente siete arrivati sul ponte. Vi avevo chiesto di guardare sotto di voi. Fatelo. Quella che vedete scorrere è la Zambra. Anzi, per essere precisi, dovrei dire una delle zambre. Questa valle è attraversata da più corsi d'acqua che per secoli hanno condizionato la posizione dei borghi e la vita di chi li abitava. Oggi magari vi sembra soltanto un torrente, ma se fossimo stati qui qualche secolo fa, probabilmente lo avreste guardato con occhi molto diversi. Perché quest'acqua lavorava. E lavorava parecchio. Fin dal Medioevo i calcesani impararono a intercettarla e a guidarla attraverso canali in muratura. Uno di questi sistemi era chiamato aldio. L'acqua veniva portata fino alle grandi ruote idrauliche, le metteva in movimento e poi proseguiva il suo cammino verso valle. E una ruota che gira significa energia. Energia per macinare il grano. Energia per lavorare le olive. Energia per far funzionare mulini, frantoi e altri opifici. Insomma, molto prima delle prese elettriche, dei motori e delle nostre comodità moderne, qui bastavano una discesa, una ruota e dell'acqua che sapesse dove andare. E i calcesani, evidentemente, sapevano benissimo dove mandarla. Pensate che la prima notizia di un mulino a Calci risale addirittura al 1057. Ma il dato che preferisco viene da molti secoli dopo. Alla metà dell'Ottocento, in questa valle, erano presenti 124 molini e 34 frantoi. 158 attività legate, direttamente o indirettamente, a una valle che aveva imparato a sfruttare ogni salto e ogni corso d'acqua. 158. Guardatevi intorno. Non sembra, vero? E infatti a questo punto qualcuno potrebbe chiedersi dove sono finiti tutti. Con il tempo arrivarono sistemi di produzione più moderni, la concorrenza dei mulini industriali e infine l'energia elettrica, che raggiunse Calci nel 1914. Poco alla volta le vecchie ruote smisero di girare. Molti opifici furono trasformati, altri scomparvero e alcuni edifici divennero semplicemente case. Ed è forse questa la cosa più curiosa. Oggi potete attraversare Calci senza vedere 100 mulini, ma il paese che state attraversando è cresciuto anche grazie a loro. Le ruote quasi non si sentono più. L'acqua invece è ancora qui. Scorre sotto i vostri piedi esattamente come prima. E se continuate a seguirmi scoprirete che i calcesani quella storia di acqua, mugnai e macine non l'hanno dimenticata affatto. Ma per quello dovrete avere ancora un po' di pazienza. Ora continuiamo. La prossima tappa ci porta davanti a un edificio che ha una caratteristica capace di mettere alla prova perfino l'orgoglio di un certosino. È più antico della mia amata Certosa."
+  "text": "Fermiamoci sul ponte. Guardate l'acqua sotto di noi. Questa è una delle Zambre, i torrenti che attraversano il territorio di Calci. I due corsi principali sono la Zambra di Castelmaggiore e la Zambra di Montemagno. Più a valle le loro acque si uniscono e raggiungono l'Arno. Nei libri che ho letto su Calci, l'acqua tornava continuamente. E non perché si limitasse ad attraversare la valle: per secoli lavorava. E lavorava parecchio. I calcesani la raccoglievano e la guidavano in canali costruiti apposta. Uno di questi era chiamato Aldio: portava l'acqua alle ruote dei mulini e dei frantoi. L'acqua scendeva, la ruota girava, le macine trasformavano il grano in farina. Altrove si lavoravano le olive. Poi l'acqua riprendeva il suo corso e poteva mettere in moto un'altra ruota, più a valle. Provate un secondo a pensare a questa strada quando quei luoghi erano ancora al lavoro. Al rumore del torrente si aggiungevano quello delle ruote, delle macine, delle persone che entravano e uscivano dagli opifici. A metà Ottocento, in appena cinque chilometri, il sistema dell'Aldio alimentava 124 opifici idraulici. Capite perché Calci era conosciuta come il paese dei cento mulini? E oggi? Dove sono finiti tutti quei mulini? Perché, guardandoci intorno, non ne vediamo cento? Molti edifici sono cambiati; altri non esistono più. Qualcuno, però, conserva ancora le tracce di quel lavoro. Il Mulino Gangalandi, verso Castelmaggiore, è documentato almeno dal 1521 e rimase in attività fino al 1949. All'interno si conservano macine e ingranaggi. Non fa parte della nostra passeggiata, ma si può visitare su prenotazione. Tra una liturgia delle ore e l'altra, prima o poi, vorrei andarci anch'io. E se vi state chiedendo che fine abbia fatto, per i calcesani, quella storia di mugnai e macine… tenete la domanda. Più avanti vi porterò in una piazza dove non l'hanno dimenticata affatto. Vedrete. Adesso raggiungiamo la Pieve. Ne ho letto moltissimo e, lo ammetto, sono curioso di vederla da vicino."
 }

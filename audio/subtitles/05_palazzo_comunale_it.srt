@@ -1,287 +1,183 @@
 1
-00:00:00,000 --> 00:00:02,000
-Eccoci di nuovo nel cuore di Calci.
+00:00:00,000 --> 00:00:02,080
+Siamo davanti al Palazzo Comunale.
 
 2
-00:00:02,340 --> 00:00:03,880
-Vi ricordate quei tre piedi?
+00:00:02,370 --> 00:00:05,020
+Alzate lo sguardo verso lo stemma sulla facciata.
 
 3
-00:00:04,040 --> 00:00:06,220
-Quelli che vi ho fatto cercare sul pulpito della
+00:00:05,300 --> 00:00:07,370
+I tre piedi calzati di cui vi ho parlato
 
 4
-00:00:06,220 --> 00:00:06,560
-Pieve?
+00:00:07,370 --> 00:00:08,780
+alla Pieve sono qui.
 
 5
-00:00:06,880 --> 00:00:10,640
-Bene, adesso avvicinatevi al Palazzo Comunale e guardate
+00:00:09,180 --> 00:00:11,847
+Quando si dovette scegliere un simbolo per il Comune,
 
 6
-00:00:10,640 --> 00:00:14,100
-con attenzione, sopra la finestra, lo stemma di Calci.
+00:00:12,010 --> 00:00:14,770
+i calcesani ripresero proprio quell'immagine.
 
 7
-00:00:14,420 --> 00:00:18,120
-Eccoli di nuovo, tre piedi umani, tutti rigorosamente
+00:00:15,160 --> 00:00:17,400
+La proposta suscitò anche obiezioni:
 
 8
-00:00:18,120 --> 00:00:18,720
-calzati.
+00:00:17,670 --> 00:00:20,100
+Bonaini e Passerini, consultati sulla
 
 9
-00:00:19,040 --> 00:00:23,620
-Quando Calci divenne comune autonomo, nel 1867, serviva
+00:00:20,100 --> 00:00:22,650
+scelta dello stemma, non ne erano convinti.
 
 10
-00:00:23,620 --> 00:00:26,160
-anche un simbolo che lo rappresentasse e l'anno
+00:00:23,010 --> 00:00:25,860
+Alla fine, però, i tre calzari rimasero.
 
 11
-00:00:26,160 --> 00:00:29,220
-successivo il consiglio comunale scelse proprio quei
+00:00:26,230 --> 00:00:28,840
+È una scelta che suscita subito una domanda:
 
 12
-00:00:29,220 --> 00:00:31,260
-tre piedi che abbiamo incontrato alla Pieve.
+00:00:29,130 --> 00:00:32,160
+che rapporto hanno quei calzari con il nome Calci?
 
 13
-00:00:31,500 --> 00:00:34,740
-Una scelta piuttosto particolare, talmente particolare
+00:00:32,610 --> 00:00:35,050
+Qui il latino dovrebbe venirmi in aiuto.
 
 14
-00:00:34,740 --> 00:00:38,200
-che, da Firenze, suggerirono perfino di sostituirli
+00:00:35,370 --> 00:00:38,540
+Calceus significa “calzare” e, secondo
 
 15
-00:00:38,200 --> 00:00:39,940
-con qualcosa di più convenzionale.
+00:00:38,540 --> 00:00:40,823
+una delle interpretazioni tramandate,
 
 16
-00:00:40,080 --> 00:00:43,100
-Un olivo, il torrente Zambra, un castello.
+00:00:41,000 --> 00:00:42,917
+il nome del paese sarebbe legato
 
 17
-00:00:43,240 --> 00:00:45,900
-Ma i calcesani tennero i loro tre piedi.
+00:00:42,940 --> 00:00:45,380
+a calzature prodotte per i soldati romani.
 
 18
-00:00:46,060 --> 00:00:48,340
-E, devo ammetterlo, fecero bene.
+00:00:45,800 --> 00:00:48,207
+Il Comune ricorda anche un'altra ipotesi,
 
 19
-00:00:48,460 --> 00:00:51,140
-Perché adesso possiamo finalmente affrontare una
+00:00:48,350 --> 00:00:49,847
+che guarda ai Calcidesi,
 
 20
-00:00:51,140 --> 00:00:53,680
-questione che ci accompagna dall'inizio del nostro
+00:00:49,950 --> 00:00:52,250
+arrivati dalla città greca di Calcide.
 
 21
-00:00:53,680 --> 00:00:54,140
-viaggio.
+00:00:52,590 --> 00:00:55,010
+Tre calzari nello stemma e una parola
 
 22
-00:00:54,380 --> 00:00:56,500
-Perché Calci si chiama Calci?
+00:00:55,010 --> 00:00:57,100
+latina che significa “calzare”:
 
 23
-00:00:56,620 --> 00:00:59,500
-Questa domanda l'ho incontrata più volte nei miei
+00:00:57,430 --> 00:01:00,300
+lo so, sembrerebbe una soluzione perfetta.
 
 24
-00:00:59,500 --> 00:00:59,800
-studi.
+00:01:00,600 --> 00:01:02,333
+Quando l'ho letta per la prima volta,
 
 25
-00:00:59,900 --> 00:01:02,760
-Qui, permettetemi, dovrei essere nel mio campo.
+00:01:02,390 --> 00:01:04,900
+ho pensato anch'io di aver trovato la risposta.
 
 26
-00:01:02,960 --> 00:01:04,240
-Sono pur sempre un monaco.
+00:01:05,260 --> 00:01:07,850
+Poi ho incontrato le altre interpretazioni.
 
 27
-00:01:04,380 --> 00:01:06,560
-E soprattutto conosco il latino.
+00:01:08,190 --> 00:01:10,297
+Mi piacerebbe aprire uno dei miei libri
 
 28
-00:01:06,800 --> 00:01:09,640
-Una delle teorie più diffuse fa derivare il nome
+00:01:10,340 --> 00:01:13,550
+e trovarci una risposta definitiva, ma le origini
 
 29
-00:01:09,640 --> 00:01:12,480
-da Calceus, il calzare dei romani.
+00:01:13,550 --> 00:01:16,530
+di un nome antico non sono sempre così semplici.
 
 30
-00:01:12,740 --> 00:01:15,840
-Secondo questa tradizione, qui sarebbero state prodotte
+00:01:16,870 --> 00:01:19,160
+Possiamo raccontare queste interpretazioni
 
 31
-00:01:15,840 --> 00:01:18,860
-calzature destinate persino ai legionari romani di
+00:01:19,160 --> 00:01:22,953
+per quello che sono: modi diversi in cui, nel tempo,
 
 32
-00:01:18,860 --> 00:01:19,160
-Pisa.
+00:01:23,010 --> 00:01:24,800
+si è provato a spiegare Calci.
 
 33
-00:01:19,680 --> 00:01:22,800
-Calceus, calzare, tre piedi sullo stemma.
+00:01:25,130 --> 00:01:27,660
+E dunque, qual è la risposta giusta?
 
 34
-00:01:23,100 --> 00:01:24,440
-Sembrerebbe tutto risolto.
-
-35
-00:01:24,440 --> 00:01:25,460
-E invece no.
-
-36
-00:01:25,660 --> 00:01:28,500
-Perché un'altra interpretazione parte da un termine
-
-37
-00:01:28,500 --> 00:01:31,920
-molto simile, calceum, e dall'antico nome con cui
-
-38
-00:01:31,920 --> 00:01:35,280
-questa valle compare nei documenti, locus calcis.
-
-39
-00:01:35,520 --> 00:01:39,500
-In questo caso, Calci indicherebbe il piede, il tallone
-
-40
-00:01:39,500 --> 00:01:40,080
-del monte.
-
-41
-00:01:40,260 --> 00:01:43,200
-E adesso guardate per un momento dove siamo.
-
-42
-00:01:43,440 --> 00:01:46,360
-Una valle adagiata proprio ai piedi dei monti.
-
-43
-00:01:46,620 --> 00:01:49,420
-Ammetterete che anche questa spiegazione non è affatto
-
-44
-00:01:49,420 --> 00:01:49,720
-male.
-
-45
-00:01:50,020 --> 00:01:51,940
-E non abbiamo ancora finito.
-
-46
-00:01:52,180 --> 00:01:55,020
-Esiste persino un'altra teoria che ci porterebbe
-
-47
-00:01:55,020 --> 00:01:56,100
-fuori dall'Italia.
-
-48
-00:01:56,260 --> 00:01:59,620
-Quella di un antico insediamento di calcidesi, popolazioni
-
-49
-00:01:59,620 --> 00:02:01,840
-provenienti dalla città greca di Calcide.
-
-50
-00:02:02,180 --> 00:02:05,640
-Calzari romani, il piede del monte, i greci.
-
-51
-00:02:06,020 --> 00:02:06,920
-Tre possibilità.
-
-52
-00:02:07,140 --> 00:02:09,080
-E sapete qual è la risposta giusta?
-
-53
-00:02:09,380 --> 00:02:10,260
+00:01:29,290 --> 00:01:30,010
 Non lo so.
 
-54
-00:02:10,640 --> 00:02:11,860
-Sì, l'ho detto.
+35
+00:01:30,410 --> 00:01:32,870
+Sì, lo ammetto: Padre Bruno,
 
-55
-00:02:12,120 --> 00:02:15,340
-Padre Gherardo, certosino, conoscitore del latino
+36
+00:01:32,960 --> 00:01:35,570
+monaco certosino e conoscitore del latino,
 
-56
-00:02:15,340 --> 00:02:18,000
-e uomo di una certa esperienza, non lo sa.
+37
+00:01:35,640 --> 00:01:37,830
+non sa darvi una risposta precisa.
 
-57
-00:02:18,140 --> 00:02:20,960
-Ma forse è proprio questo il bello della storia.
+38
+00:01:38,190 --> 00:01:40,583
+C'è poi una frase latina legata al Comune
 
-58
-00:02:21,120 --> 00:02:24,260
-Il passato non sempre ci lascia una risposta ordinata,
+39
+00:01:40,640 --> 00:01:45,030
+che voglio condividere con voi: “Viret semperque virebit”.
 
-59
-00:02:24,540 --> 00:02:26,640
-pronta ad aspettarci alla fine del percorso.
+40
+00:01:45,370 --> 00:01:48,680
+Significa “Verdeggia, e sempre verdeggerà”.
 
-60
-00:02:26,860 --> 00:02:30,220
-A volte ci lascia soltanto dei frammenti da interpretare.
+41
+00:01:49,060 --> 00:01:50,100
+Tenetela a mente.
 
-61
-00:02:30,340 --> 00:02:34,220
-E sta a noi metterli insieme, confrontarli e accettare
+42
+00:01:50,390 --> 00:01:52,150
+Quando guarderemo il Monte Serra,
 
-62
-00:02:34,220 --> 00:02:36,600
-che qualche domanda possa rimanere aperta.
+43
+00:01:52,220 --> 00:01:54,480
+quelle parole avranno un peso diverso.
 
-63
-00:02:36,820 --> 00:02:39,400
-Prima di andare, però, guardate ancora una volta
+44
+00:01:54,870 --> 00:01:57,600
+Per adesso restiamo qui, in Piazza Garibaldi.
 
-64
-00:02:39,400 --> 00:02:40,040
-lo stemma.
+45
+00:01:57,910 --> 00:01:59,390
+Abbiamo guardato il Palazzo;
 
-65
-00:02:40,200 --> 00:02:42,580
-Sotto quei tre piedi compare una frase.
-
-66
-00:02:43,120 --> 00:02:44,920
-Viret semperque virebit.
-
-67
-00:02:45,220 --> 00:02:47,940
-Ah, qui finalmente posso tornare utile.
-
-68
-00:02:48,160 --> 00:02:51,420
-Significa verdeggia e sempre verdeggerà.
-
-69
-00:02:51,680 --> 00:02:53,100
-Ricordatevi queste parole.
-
-70
-00:02:53,360 --> 00:02:55,060
-Per adesso non aggiungo altro.
-
-71
-00:02:55,240 --> 00:02:58,200
-Ma prima della fine del nostro viaggio, torneremo
-
-72
-00:02:58,200 --> 00:03:00,920
-a guardarle con occhi molto diversi.
+46
+00:01:59,610 --> 00:02:02,867
+ora facciamo qualche passo indietro e guardiamo la piazza.

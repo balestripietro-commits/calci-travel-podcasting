@@ -1,287 +1,267 @@
 1
-00:00:00,000 --> 00:00:01,280
-Eccoci arrivati alla fine.
+00:00:00,000 --> 00:00:02,000
+Il nostro percorso finisce qui.
 
 2
-00:00:01,500 --> 00:00:04,700
-Per quest'ultima tappa non ho monumenti da raccontarvi.
+00:00:02,410 --> 00:00:05,510
+Per quest'ultima tappa non ho un monumento da indicarvi.
 
 3
-00:00:05,000 --> 00:00:08,240
-Niente stemmi, niente pulpiti, niente macine.
+00:00:05,830 --> 00:00:08,450
+Vi chiedo soltanto di alzare lo sguardo.
 
 4
-00:00:08,560 --> 00:00:10,800
-Questa volta vi chiedo soltanto una cosa.
+00:00:08,990 --> 00:00:11,373
+Quello davanti a voi è il Monte Serra,
 
 5
-00:00:11,140 --> 00:00:12,240
-Alzate lo sguardo.
-
-6
-00:00:12,500 --> 00:00:17,040
-Quello davanti a voi è il Monte Serra, 917 metri,
-
-7
-00:00:17,340 --> 00:00:19,280
+00:00:11,530 --> 00:00:13,830
 la cima più alta dei Monti Pisani.
 
+6
+00:00:14,220 --> 00:00:17,090
+Dalla Certosa l'ho sempre avuto davanti agli occhi.
+
+7
+00:00:17,470 --> 00:00:19,803
+Oggi, dopo aver attraversato Calci,
+
 8
-00:00:19,500 --> 00:00:22,360
-Io, dalla Certosa, l'ho avuto davanti agli occhi
+00:00:19,920 --> 00:00:21,830
+riesco a riconoscere un po' meglio
 
 9
-00:00:22,360 --> 00:00:23,280
-per tutta la vita.
+00:00:21,830 --> 00:00:24,690
+ciò che c'è fra queste strade e i suoi versanti:
 
 10
-00:00:23,460 --> 00:00:26,580
-Ma c'è una storia, molto più recente di tutte quelle
+00:00:25,070 --> 00:00:27,183
+i torrenti che scendono verso la valle,
 
 11
-00:00:26,580 --> 00:00:29,020
-che vi ho raccontato finora, che conosco bene.
+00:00:27,320 --> 00:00:29,970
+gli oliveti, i borghi, i sentieri.
 
 12
-00:00:29,440 --> 00:00:33,900
-La sera del 24 settembre 2018, sul Monte Pisano scoppiò
+00:00:30,520 --> 00:00:33,537
+La nostra passeggiata è rimasta nel centro del paese,
 
 13
-00:00:33,900 --> 00:00:34,640
-un incendio.
+00:00:33,720 --> 00:00:36,080
+ma Calci prosegue molto oltre.
 
 14
-00:00:34,760 --> 00:00:37,780
-Le fiamme si estesero rapidamente sui versanti sopra
+00:00:36,490 --> 00:00:39,543
+A Tre Colli si trova la chiesa di San Bartolomeo,
 
 15
-00:00:37,780 --> 00:00:39,840
-Calci, Vicopisano e Buti.
+00:00:39,660 --> 00:00:42,183
+oggi Santuario della Madonna delle Grazie,
 
 16
-00:00:40,080 --> 00:00:42,960
-Quando tutto finì, il fuoco aveva attraversato più
+00:00:42,320 --> 00:00:44,720
+con la sua facciata romanica e le vetrate.
 
 17
-00:00:42,960 --> 00:00:45,740
-di mille ettari di boschi e terreni agricoli.
+00:00:45,110 --> 00:00:48,530
+A San Bernardo, la chiesa dei Santi Iacopo e Verano
 
 18
-00:00:45,980 --> 00:00:48,860
-Una parte enorme di quella superficie si trovava
+00:00:48,640 --> 00:00:52,010
+conserva la memoria di un antico luogo di vita eremitica.
 
 19
-00:00:48,860 --> 00:00:50,760
-proprio nel territorio di Calci.
+00:00:52,360 --> 00:00:54,870
+Sono luoghi da scoprire in un'altra uscita.
 
 20
-00:00:50,920 --> 00:00:54,420
-Per chi vive qui, però, quei numeri raccontano soltanto
+00:00:55,270 --> 00:00:56,920
+Sul Serra ci sono anche molti
 
 21
-00:00:54,420 --> 00:00:56,780
-una piccola parte di quello che è successo.
+00:00:56,920 --> 00:00:59,180
+sentieri e itinerari da esplorare.
 
 22
-00:00:56,860 --> 00:00:59,880
-Perché questo monte non è semplicemente lo sfondo
+00:00:59,540 --> 00:01:01,470
+Prima, però, voglio tornare al motto
 
 23
-00:00:59,880 --> 00:01:00,460
-del paese.
+00:01:01,470 --> 00:01:03,490
+del Comune di cui vi ho parlato davanti
 
 24
-00:01:00,760 --> 00:01:03,300
-Lo abbiamo incontrato praticamente in ogni tappa
+00:01:03,490 --> 00:01:07,490
+al Palazzo Comunale: Viret semperque virebit.
 
 25
-00:01:03,300 --> 00:01:04,260
-del nostro viaggio.
+00:01:07,840 --> 00:01:10,360
+“Verdeggia, e sempre verdeggerà.”
 
 26
-00:01:04,500 --> 00:01:07,780
-Le sue acque hanno alimentato la Zambra, i suoi boschi
+00:01:10,760 --> 00:01:14,360
+La sera del 24 settembre 2018 un grande
 
 27
-00:01:07,780 --> 00:01:11,160
-hanno fornito legname a Pisa, sulle sue pendici sono
+00:01:14,360 --> 00:01:17,470
+incendio attraversò i versanti del Monte Pisano.
 
 28
-00:01:11,160 --> 00:01:13,780
-cresciuti borghi, oliveti e sentieri.
+00:01:17,900 --> 00:01:20,487
+Il fuoco percorse più di mille ettari
 
 29
-00:01:14,020 --> 00:01:17,240
-Per questo, vedere bruciare il monte significò vedere
+00:01:20,630 --> 00:01:22,750
+e cambiò il paesaggio sopra Calci.
 
 30
-00:01:17,240 --> 00:01:20,100
-bruciare una parte del paesaggio e dell'identità
+00:01:23,420 --> 00:01:25,910
+Quei numeri, però, dicono soltanto una parte
 
 31
-00:01:20,100 --> 00:01:20,680
-di Calci.
+00:01:25,910 --> 00:01:28,160
+di ciò che significò per chi abita qui.
 
 32
-00:01:20,820 --> 00:01:23,760
-I segni di quella notte non sono scomparsi in un
+00:01:28,750 --> 00:01:31,640
+Il monte non è soltanto lo sfondo del paese:
 
 33
-00:01:23,760 --> 00:01:24,080
-giorno.
+00:01:32,010 --> 00:01:34,020
+dalle sue pendici scende l'acqua
 
 34
-00:01:24,280 --> 00:01:27,720
-Il recupero è iniziato subito e, anno dopo anno,
+00:01:34,020 --> 00:01:35,800
+di cui abbiamo parlato sul ponte;
 
 35
-00:01:27,980 --> 00:01:30,400
-il paesaggio ha continuato a trasformarsi.
+00:01:36,340 --> 00:01:38,823
+sui suoi versanti sono cresciuti boschi,
 
 36
-00:01:30,580 --> 00:01:33,420
-E adesso torniamo indietro allo stemma visto poco
+00:01:38,900 --> 00:01:42,470
+oliveti e luoghi che fanno parte della vita della valle.
 
 37
-00:01:33,420 --> 00:01:33,640
-fa.
+00:01:43,050 --> 00:01:45,370
+Il paesaggio portò a lungo i segni
 
 38
-00:01:33,940 --> 00:01:36,920
-Davanti al Palazzo Comunale vi avevo chiesto di ricordare
+00:01:45,370 --> 00:01:48,230
+del fuoco e, in parte, li porta ancora.
 
 39
-00:01:36,920 --> 00:01:37,460
-una frase.
+00:01:48,740 --> 00:01:51,390
+Per questo il motto, qui, non mi sembra
 
 40
-00:01:37,680 --> 00:01:38,540
-Ve la ricordate?
+00:01:51,390 --> 00:01:53,500
+una frase da pronunciare alla leggera.
 
 41
-00:01:38,960 --> 00:01:41,040
-Viret semperque virebit.
+00:01:54,010 --> 00:01:56,430
+Mi fa pensare alle persone che hanno continuato
 
 42
-00:01:41,520 --> 00:01:43,700
-Verdeggia e sempre verdeggerà.
+00:01:56,430 --> 00:01:59,580
+a prendersi cura del monte e al verde che,
 
 43
-00:01:43,900 --> 00:01:45,100
-È il motto di Calci.
+00:01:59,580 --> 00:02:02,510
+stagione dopo stagione, è tornato a crescere.
 
 44
-00:01:45,340 --> 00:01:48,220
-Non significa che questa valle non possa essere ferita.
+00:02:02,990 --> 00:02:04,667
+Quando siamo partiti vi ho detto
 
 45
-00:01:48,440 --> 00:01:50,360
-La storia ci ha dimostrato il contrario.
+00:02:04,690 --> 00:02:07,570
+che dentro la Certosa avevo già visto tutto.
 
 46
-00:01:50,720 --> 00:01:54,060
-Forse significa che una ferita non è necessariamente
+00:02:08,080 --> 00:02:10,460
+Fuori, Calci la conoscevo soprattutto
 
 47
-00:01:54,060 --> 00:01:55,340
-la fine della storia.
+00:02:10,460 --> 00:02:12,720
+attraverso le storie che avevo studiato.
 
 48
-00:01:55,520 --> 00:01:59,000
-Il verde ritorna, il paesaggio cambia, le persone
+00:02:13,310 --> 00:02:16,137
+Oggi ho visto quei luoghi uno dopo l'altro,
 
 49
-00:01:59,000 --> 00:02:01,440
-ricordano e il paese continua.
+00:02:16,260 --> 00:02:17,720
+camminando insieme a voi.
 
 50
-00:02:01,820 --> 00:02:04,520
-Quando siamo partiti vi avevo detto che Calci la
+00:02:18,240 --> 00:02:20,630
+Leggere la storia di un posto è una cosa;
 
 51
-00:02:04,520 --> 00:02:05,240
-conoscevo già.
+00:02:20,940 --> 00:02:23,800
+attraversarlo è tutt'altra esperienza.
 
 52
-00:02:05,540 --> 00:02:06,440
-L'avevo studiata.
+00:02:24,390 --> 00:02:28,040
+Io adesso, però, devo rientrare nella mia amata Certosa.
 
 53
-00:02:06,720 --> 00:02:09,660
-Oggi però, per la prima volta, l'ho attraversata.
+00:02:28,380 --> 00:02:30,260
+Sono pur sempre un certosino,
 
 54
-00:02:09,780 --> 00:02:12,280
-E devo ammettere che è stato un bene avervi con me.
+00:02:30,410 --> 00:02:32,920
+e per oggi mi sono allontanato abbastanza.
 
 55
-00:02:12,600 --> 00:02:14,820
-Leggere la storia di un luogo è una cosa.
+00:02:33,380 --> 00:02:35,220
+Voi potete restare ancora un po'.
 
 56
-00:02:15,080 --> 00:02:18,020
-Camminarci dentro è tutt'altra esperienza.
+00:02:35,590 --> 00:02:38,017
+Se avete tempo, fermatevi per un pasto,
 
 57
-00:02:18,220 --> 00:02:21,540
-Io a questo punto dovrei probabilmente tornare verso
+00:02:38,180 --> 00:02:39,660
+provate i prodotti locali,
 
 58
-00:02:21,540 --> 00:02:22,740
-la mia amata Certosa.
+00:02:39,870 --> 00:02:42,280
+portate a casa l'olio di questa valle.
 
 59
-00:02:22,880 --> 00:02:25,520
-Voi invece non siete obbligati a seguirmi.
+00:02:42,620 --> 00:02:44,650
+Oppure scegliete uno dei percorsi
 
 60
-00:02:25,640 --> 00:02:29,280
-Calci ha ancora Montemagno, Nicosia, i Sentieri,
+00:02:44,650 --> 00:02:46,080
+che salgono verso il monte.
 
 61
-00:02:29,520 --> 00:02:32,060
-gli Oliveti e naturalmente questo monte.
+00:02:46,470 --> 00:02:48,373
+Io, la prossima volta che uscirò,
 
 62
-00:02:32,280 --> 00:02:35,540
-Se avete ancora voglia di camminare, chiedete informazioni
+00:02:48,490 --> 00:02:50,710
+avrò già qualche idea su dove andare.
 
 63
-00:02:35,540 --> 00:02:38,160
-all'Ufficio Turismo del Comune e scegliete da dove
+00:02:51,030 --> 00:02:53,120
+Questa traccia conclude l'itinerario
 
 64
-00:02:38,160 --> 00:02:38,820
-continuare.
+00:02:53,120 --> 00:02:55,520
+audio realizzato dal Comune di Calci.
 
 65
-00:02:39,280 --> 00:02:41,520
-Io per oggi ho già fatto parecchia strada.
+00:02:55,770 --> 00:02:58,120
+Grazie per aver camminato insieme a Bruno.
 
 66
-00:02:41,880 --> 00:02:44,420
-Dopotutto sono sempre un certosino.
+00:02:58,370 --> 00:03:01,087
+Per conoscere altri percorsi e luoghi da visitare,
 
 67
-00:02:44,952 --> 00:02:48,232
-Questa traccia conclude l'itinerario audio realizzato
-
-68
-00:02:48,232 --> 00:02:49,332
-dal Comune di Calci.
-
-69
-00:02:49,512 --> 00:02:52,352
-Grazie per aver camminato insieme a Padre Gherardo.
-
-70
-00:02:52,532 --> 00:02:55,812
-Se volete continuare a scoprire il territorio, rivolgetevi
-
-71
-00:02:55,812 --> 00:02:58,312
-all'Ufficio Turismo del Comune per conoscere gli
-
-72
-00:02:58,312 --> 00:03:00,392
-altri percorsi e luoghi da visitare.
+00:03:01,150 --> 00:03:03,447
+rivolgetevi all'Ufficio Turismo del Comune.
