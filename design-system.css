@@ -8,7 +8,7 @@
   --tp-map-control-surface: rgba(18, 76, 67, 0.96);
   --tp-map-panel-surface: rgba(13, 58, 51, 0.94);
   --tp-map-route: #216f62;
-  --tp-color-primary-dark: #0d554b;
+  --tp-color-primary-dark: #0a3d61;
   --tp-map-route-shadow: rgba(25, 77, 68, 0.42);
   --tp-map-card-top: rgba(33, 95, 82, 0.92);
   --tp-scrim-tint-soft: rgba(20, 49, 44, 0.18);
@@ -19,14 +19,14 @@
   --tp-accent-glow: rgba(24, 164, 90, 0.22);
   --tp-shadow-tint: rgba(24, 97, 84, 0.18);
   --tp-shadow-tint-soft: rgba(27, 79, 71, 0.12);
-  --tp-transcript-surface: #0f5149;
+  --tp-transcript-surface: #0a3d61;
   --tp-logo-frame: #ffffff;
   --tp-selection-label-surface: #173f39;
   --tp-player-surface-deep: #0b3531;
   --tp-player-surface-sheet-deep: #092f2c;
   --tp-player-surface-sheet-darkest: #06221f;
 
-  --tp-color-primary: #245c52;
+  --tp-color-primary: #0d4f7b;
   --tp-color-on-primary: #ffffff;
   --tp-color-primary-container: #d8eee6;
   --tp-color-on-primary-container: #0d352f;
@@ -72,9 +72,9 @@
   --tp-shape-stop-selected-leading: 32px 0 0 14px;
 
   --tp-elevation-0: none;
-  --tp-elevation-1: 0 2px 8px rgba(23, 63, 57, 0.08);
-  --tp-elevation-2: 0 8px 24px rgba(23, 63, 57, 0.12);
-  --tp-elevation-3: 0 18px 44px rgba(23, 63, 57, 0.18);
+  --tp-elevation-1: 0 2px 8px rgba(10, 51, 80, 0.08);
+  --tp-elevation-2: 0 8px 24px rgba(10, 51, 80, 0.12);
+  --tp-elevation-3: 0 18px 44px rgba(10, 51, 80, 0.18);
   --tp-elevation-4: 0 28px 72px rgba(10, 30, 27, 0.28);
 
   --tp-motion-instant: 100ms;
@@ -572,7 +572,7 @@ body.tp-page {
   border-radius: var(--tp-radius-xl);
   padding: var(--tp-space-3);
   color: var(--tp-color-on-primary);
-  background: linear-gradient(135deg, var(--tp-color-primary), #0e6f5d);
+  background: linear-gradient(135deg, var(--tp-color-primary), #0a3d61);
   box-shadow: var(--tp-elevation-4);
 }
 
@@ -609,7 +609,7 @@ body.tp-page {
   border-radius: var(--tp-radius-xxl);
   padding: var(--tp-space-6);
   color: var(--tp-color-on-primary);
-  background: radial-gradient(circle at 40% 0%, #117864, #006b5a 48%, #075448 100%);
+  background: radial-gradient(circle at 40% 0%, #1478b8, #0d4f7b 48%, #0a3d61 100%);
   box-shadow: var(--tp-elevation-4);
 }
 

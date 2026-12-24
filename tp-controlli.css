@@ -71,7 +71,7 @@
   padding: 0 26px 0 12px;
   border-radius: 999px;
   background: var(--tp-color-surface-container-low, #fff);
-  color: var(--tp-color-primary, #245c52);
+  color: var(--tp-color-primary, #0d4f7b);
   border: 1.5px solid currentColor;
   font: 800 .95rem/1 var(--tp-font-ui, system-ui, sans-serif);
 }
@@ -97,7 +97,7 @@
   font-size: 16px;
 }
 .text-size-picker:focus-within { outline: 3px solid var(--tp-color-tertiary, #e8c36d); outline-offset: 3px; }
-.text-size-picker.is-on { background: var(--tp-color-primary, #245c52); color: #fff; border-color: var(--tp-color-primary, #245c52); }
+.text-size-picker.is-on { background: var(--tp-color-primary, #0d4f7b); color: #fff; border-color: var(--tp-color-primary, #0d4f7b); }
 
 /* ---------- legenda delle forme sotto la mappa ---------- */
 .tp-map-legend {
