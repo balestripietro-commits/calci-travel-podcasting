@@ -8,7 +8,7 @@ Anteprima locale in italiano del sito di Calci, basata sulla struttura e sulle i
 - Audio italiano delle tappe, intermezzo e audio finale accodato all’audio della tappa 7.
 - Le altre lingue restano visibili ma non attivabili; il sito apre sempre in italiano.
 - Palette Calci blu, crema e oro; numerazione viola Travel Podcasting.
-- Mascotte e maschere di Brunelleschi temporanee; modalità di sostituzione in `SOSTITUZIONE_ASSET.md`.
+- Mascotte: monaco certosino giovane (Padre Bruno), creata da Pietro il 24/12/2026; modalità di sostituzione in `SOSTITUZIONE_ASSET.md`.
 - Trascrizioni e sottotitoli con il testo del copione approvato (narratore Bruno); cue labiali rigenerati con Rhubarb il 23/12/2026.
 - Controllo del 23 dicembre 2026 sui nuovi audio: la bocca si apre circa 40 ms prima della voce (mediana su 259 attacchi di frase), quindi `MASCOT_LIP_SYNC_LEAD_SECONDS` resta 0.
 - Controllo del 29 ottobre 2026 sugli MP3 italiani: i tempi dei sottotitoli coincidono con le parole pronunciate (scarto mediano 0,02 s su tutte le tracce). I cue Rhubarb sono già centrati sul parlato (la bocca si apre circa 70 ms prima della voce e si chiude circa 60 ms dopo, su 185 attacchi di frase), quindi l'anticipo aggiuntivo del sito (`MASCOT_LIP_SYNC_LEAD_SECONDS`) è stato portato da 80 a 0 ms.

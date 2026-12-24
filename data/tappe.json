@@ -124,10 +124,10 @@
   "routeDescription": "Dalla Certosa si scende verso il paese: l’acqua, le pievi, i borghi e le tradizioni compongono una storia da scoprire camminando.",
   "mapLabel": "Calci · Valgraziosa",
   "guideName": "Padre Bruno",
-  "mascotCaption": "MASCOTTE PROVVISORIA · BRUNELLESCHI",
+  "mascotCaption": "PADRE BRUNO",
   "emblem": "assets/stemma-calci.png",
   "mascot": "mascotte_calci.webp",
   "theme": "calci",
-  "mascotStatus": "Brunelleschi frames reused from Vicopisano as temporary stand-in; replace with Padre Bruno frame set when supplied.",
+  "mascotStatus": "Young beardless Carthusian monk (Padre Bruno), created by Pietro, 24/12/2026.",
   "audioStatus": "Italian audio with narrator Bruno (ElevenLabs, voice Felice), script approved by the Comune, December 2026; transcripts aligned to the approved script, Rhubarb cues regenerated."
 }
