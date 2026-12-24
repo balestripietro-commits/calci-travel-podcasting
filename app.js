@@ -640,7 +640,7 @@ const STOP_ARTWORKS = {
   2: "tappa_2_via_roma.webp?v=20261223-foto",
   3: "tappa_3_ponte_zambra.webp?v=20261103-foto",
   4: "tappa_4_pieve.webp?v=20261223-foto",
-  5: "tappa_5_palazzo_comunale.webp?v=20261103-foto",
+  5: "tappa_5_palazzo_comunale.webp?v=20261224-ritocco",
   6: "tappa_6_gioco_del_mulino.webp?v=20261103-foto",
   7: "tappa_7_monte_serra.webp?v=20261103-foto",
 };
