@@ -1884,7 +1884,7 @@ test("mobile stop navigation preserves the current full-player view", async ({ p
   await expectNoRuntimeErrors(errors);
 });
 
-test("ending a track advances and autoplays, except on the last stop", async ({ page }) => {
+test("ending a track plays the interlude, and the last stop plays the closing track", async ({ page }) => {
   const errors = collectRuntimeErrors(page);
   await enterSite(page);
   await stopButton(page, 1).click();
@@ -1895,10 +1895,18 @@ test("ending a track advances and autoplays, except on the last stop", async ({ 
   await expectAudioPlaying(page);
   await page.locator("audio").evaluate((audio) => audio.dispatchEvent(new Event("ended")));
   await expect(page.locator('.stop-button[aria-current="true"] .stop-index')).toHaveText("2");
+  expect(await page.locator("audio").evaluate((audio) => audio.playbackRate)).toBe(1);
 
   await stopButton(page, 7).click();
   await expectAudioPlaying(page);
   await page.locator("audio").evaluate((audio) => audio.dispatchEvent(new Event("ended")));
+  await expect(page.locator("body")).toHaveClass(/is-transition-audio/);
+  await expect(page.locator("#mini-player-title .mini-player-title-track")).toHaveText("Fine del percorso");
+  await expect(page.locator("#mini-player-artwork")).toHaveAttribute("src", /logo_calci/);
+  await expectAudioPlaying(page);
+  expect(await page.locator("audio").evaluate((audio) => audio.currentSrc)).toContain("final_outro.mp3");
+  await page.locator("audio").evaluate((audio) => audio.dispatchEvent(new Event("ended")));
+  await expect(page.locator("body")).not.toHaveClass(/is-transition-audio/);
   await expect(page.locator('.stop-button[aria-current="true"] .stop-index')).toHaveText("7");
   await expectNoRuntimeErrors(errors);
 });

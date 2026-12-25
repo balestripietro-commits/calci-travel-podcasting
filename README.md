@@ -5,7 +5,7 @@ Anteprima locale in italiano del sito di Calci, basata sulla struttura e sulle i
 ## Stato
 
 - Sette tappe, coordinate, descrizioni e copioni italiani dai materiali di progetto caricati da Iacopo.
-- Audio italiano delle tappe, intermezzo e audio finale accodato all’audio della tappa 7.
+- Audio italiano delle tappe, intermezzo tra le tappe e traccia di chiusura dopo la tappa 7, con lo stemma di Calci.
 - Le altre lingue restano visibili ma non attivabili; il sito apre sempre in italiano.
 - Palette Calci blu, crema e oro; numerazione viola Travel Podcasting.
 - Mascotte: monaco certosino giovane (Padre Bruno), creata da Pietro il 24/12/2026; modalità di sostituzione in `SOSTITUZIONE_ASSET.md`.

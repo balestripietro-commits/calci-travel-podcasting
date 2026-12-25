@@ -456,7 +456,7 @@ const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 const DEFAULT_PLAYBACK_RATE = 1;
 // Da aggiornare ogni volta che cambiano audio, cue, trascrizioni o icone di blocco schermo:
 // senza una versione nuova, browser e Cloudflare possono servire per ore i file precedenti.
-const CONTENT_VERSION = "20261225-bruno";
+const CONTENT_VERSION = "20261225-chiusura";
 const withContentVersion = (filePath) => `${filePath}?v=${CONTENT_VERSION}`;
 const TRANSITION_AUDIO_PATH = "audio/it/transition_between_stops.mp3";
 const TRANSITION_ARTWORK_PATH = "logo_calci.png?v=20261029-etichette";
@@ -480,6 +480,47 @@ const TRANSITION_TRANSCRIPT = {
     }
   ]
 };
+// Tracce istituzionali con lo stemma di Calci: tra una tappa e l'altra, e alla fine del percorso.
+const TRANSITION_INTERLUDE = {
+  audioPath: TRANSITION_AUDIO_PATH,
+  mouthCuesPath: TRANSITION_MOUTH_CUES_PATH,
+  transcript: TRANSITION_TRANSCRIPT,
+  title: "In cammino verso la prossima tappa",
+};
+const CLOSING_INTERLUDE = {
+  audioPath: "audio/it/final_outro.mp3",
+  mouthCuesPath: "audio/cues/final_outro.json",
+  transcript: {
+    "segments": [
+      {
+        "start": 0.03,
+        "end": 2.3,
+        "text": "Questa traccia conclude l'itinerario"
+      },
+      {
+        "start": 2.3,
+        "end": 4.52,
+        "text": "audio realizzato dal Comune di Calci."
+      },
+      {
+        "start": 4.77,
+        "end": 7.12,
+        "text": "Grazie per aver camminato insieme a Bruno."
+      },
+      {
+        "start": 7.37,
+        "end": 10.087,
+        "text": "Per conoscere altri percorsi e luoghi da visitare,"
+      },
+      {
+        "start": 10.15,
+        "end": 12.453,
+        "text": "rivolgetevi all'Ufficio Turismo del Comune."
+      }
+    ]
+  },
+  title: "Fine del percorso",
+};
 // Rhubarb cues are already centred on the speech: on every Italian track the mouth
 // opens about 55 ms before the voice and closes about 65 ms after it (measured on
 // 559 phrase onsets), so no extra visual lead is added.
@@ -491,6 +532,7 @@ let audioPlayRequestToken = 0;
 let manuallyNavigatedFromAudio = null;
 let isTransitionAudioActive = false;
 let pendingTransitionStop = null;
+let activeInterlude = TRANSITION_INTERLUDE;
 let activeStopNumber = null;
 let currentLanguage = "IT";
 let overlayOpen = false;
@@ -4119,7 +4161,7 @@ function updateTransitionArtwork() {
 
   miniPlayerArtwork.src = TRANSITION_ARTWORK_PATH;
   miniPlayerArtwork.alt = "Logo del Comune di Calci";
-  miniPlayerTitleTrack.textContent = "In cammino verso la prossima tappa";
+  miniPlayerTitleTrack.textContent = activeInterlude.title;
   miniPlayerTitle.title = miniPlayerTitleTrack.textContent;
   miniPlayerTitle.setAttribute("aria-label", miniPlayerTitleTrack.textContent);
   updateMiniPlayerTitleOverflow();
@@ -4129,11 +4171,11 @@ function updateTransitionArtwork() {
   detailMascotImage.src = MASCOT_FRAME_PATHS[currentMascotFrame] || MASCOT_REST_FRAME;
   detailMascotImage.alt = "Padre Bruno, guida dell’itinerario";
   detailNumber.textContent = "";
-  detailTitleText.textContent = "In cammino verso la prossima tappa";
+  detailTitleText.textContent = activeInterlude.title;
   detailTitle.title = detailTitleText.textContent;
   detailDuration.textContent = "";
   detailDuration.hidden = true;
-  detailDescription.textContent = TRANSITION_TRANSCRIPT.segments.map(({ text }) => text).join(" ");
+  detailDescription.textContent = activeInterlude.transcript.segments.map(({ text }) => text).join(" ");
   playerTranscriptDock.hidden = false;
   setDetailArtworkMode("photo");
   schedulePlayerTitleOverflow();
@@ -4206,7 +4248,7 @@ function updateMediaSession(tappa, selectedOption) {
   }
 
   navigator.mediaSession.metadata = new MediaMetadata({
-    title: isTransitionAudioActive ? "In cammino verso la prossima tappa" : getStopTitle(tappa),
+    title: isTransitionAudioActive ? activeInterlude.title : getStopTitle(tappa),
     artist: "Travel Podcasting Calci",
     album: "Percorso di Calci",
     artwork: [
@@ -5060,16 +5102,7 @@ function bindAudioLifecycle(audio) {
     updateMiniPlayerPlayback();
 
     if (isTransitionAudioActive && audio.dataset.transitionAudio === "true") {
-      const nextStop = pendingTransitionStop;
-      setTransitionAudioMode(false);
-      if (nextStop) {
-        focusStop(nextStop, {
-          autoplay: false,
-          animateRoute: true,
-          openOverlay: overlayOpen,
-          skipFly: overlayOpen,
-        });
-      }
+      finishTransitionAudio();
     }
   });
 
@@ -5087,16 +5120,7 @@ function handleAudioEnded(audio) {
     }
 
     stopMascotLipSync();
-    const nextStop = pendingTransitionStop;
-    setTransitionAudioMode(false);
-    if (nextStop) {
-      focusStop(nextStop, {
-        autoplay: false,
-        animateRoute: true,
-        openOverlay: overlayOpen,
-        skipFly: overlayOpen,
-      });
-    }
+    finishTransitionAudio();
     return;
   }
 
@@ -5119,18 +5143,27 @@ function handleAudioEnded(audio) {
   const currentIndex = tappe.findIndex((tappa) => tappa.numero === activeStopNumber);
   const nextStop = currentIndex >= 0 ? tappe[currentIndex + 1] : null;
 
-  if (nextStop) {
-    startTransitionAudio(nextStop);
-    return;
-  }
-
-  audioHasEnded = true;
-  setAudioFeedbackByKey("");
-  updateMiniPlayerPlayback();
+  startTransitionAudio(nextStop);
 }
 
+// Dopo l'intermezzo si passa alla tappa successiva; dopo la chiusura si resta sull'ultima.
+function finishTransitionAudio() {
+  const nextStop = pendingTransitionStop;
+  const targetStop = nextStop || tappe.find((tappa) => tappa.numero === activeStopNumber);
+  setTransitionAudioMode(false);
+  if (targetStop) {
+    focusStop(targetStop, {
+      autoplay: false,
+      animateRoute: Boolean(nextStop),
+      openOverlay: overlayOpen,
+      skipFly: overlayOpen || !nextStop,
+    });
+  }
+}
+
+// Senza una tappa successiva parte la traccia di chiusura del percorso.
 function startTransitionAudio(nextStop) {
-  if (!nextStop || isTransitionAudioActive) {
+  if (isTransitionAudioActive) {
     return;
   }
 
@@ -5144,25 +5177,26 @@ function startTransitionAudio(nextStop) {
     return;
   }
 
+  activeInterlude = nextStop ? TRANSITION_INTERLUDE : CLOSING_INTERLUDE;
   const transitionAudio = document.createElement("audio");
   transitionAudio.controls = false;
   transitionAudio.preload = "auto";
-  transitionAudio.src = withContentVersion(TRANSITION_AUDIO_PATH);
-  transitionAudio.dataset.mouthCues = TRANSITION_MOUTH_CUES_PATH;
+  transitionAudio.src = withContentVersion(activeInterlude.audioPath);
+  transitionAudio.dataset.mouthCues = activeInterlude.mouthCuesPath;
   transitionAudio.dataset.transitionAudio = "true";
   transitionAudio.loop = false;
   transitionAudio.defaultPlaybackRate = 1;
   transitionAudio.playbackRate = 1;
   transitionAudio.volume = 1;
   transitionAudio.muted = false;
-  transitionAudio.setAttribute("aria-label", "In cammino verso la prossima tappa");
+  transitionAudio.setAttribute("aria-label", activeInterlude.title);
 
   pendingTransitionStop = nextStop;
   setTransitionAudioMode(true);
   audioSessionToken += 1;
   audioPlayRequestToken += 1;
   transitionAudio.dataset.audioSession = String(audioSessionToken);
-  currentPlaybackRate = PLAYBACK_RATES[0];
+  currentPlaybackRate = DEFAULT_PLAYBACK_RATE;
   stopMascotLipSync();
   audioWrapper.replaceChildren(transitionAudio);
   currentAudio = transitionAudio;
@@ -5170,7 +5204,7 @@ function startTransitionAudio(nextStop) {
   // Ignore any stop transcript fetch that was still resolving as the previous
   // audio ended, so its late response cannot replace the transition captions.
   mapCaptionLoadToken += 1;
-  activeMapTranscript = TRANSITION_TRANSCRIPT;
+  activeMapTranscript = activeInterlude.transcript;
   activeMapCaptionText = "";
   mobileTranscriptLastSegment = null;
   mobileTranscriptModeKey = "";
@@ -5193,7 +5227,7 @@ function startTransitionAudio(nextStop) {
   updateTransitionArtwork();
   bindAudioLifecycle(transitionAudio);
   updateMediaSession(
-    { numero: "", titolo: "In cammino verso la prossima tappa" },
+    { numero: "", titolo: activeInterlude.title },
     { codice: currentLanguage },
   );
   updateMiniPlayerPlayback();
@@ -5207,9 +5241,8 @@ function startTransitionAudio(nextStop) {
       }
       // Con lo schermo bloccato alcuni telefoni non lasciano partire un secondo audio da soli:
       // meglio saltare il messaggio di passaggio che restare in silenzio.
-      if (error?.name === "NotAllowedError" && nextStop) {
-        setTransitionAudioMode(false);
-        focusStop(nextStop, { autoplay: false, animateRoute: true, openOverlay: overlayOpen, skipFly: overlayOpen });
+      if (error?.name === "NotAllowedError") {
+        finishTransitionAudio();
         return;
       }
       setAudioFeedbackByKey(navigator.onLine ? "audioLoadError" : "offlineStatus");

@@ -12,9 +12,9 @@ File correnti: `tappa_1_certosa.webp` … `tappa_7_monte_serra.webp` nella radic
 
 ## Audio e allineamenti
 
-Il nome base dei file in `audio/it/` corrisponde a quelli in `audio/transcripts/`, `audio/subtitles/` e `audio/cues/`. `audio/it/final_outro.mp3` conserva l’originale della traccia finale; nel percorso è accodato alla tappa 7.
+Il nome base dei file in `audio/it/` corrisponde a quelli in `audio/transcripts/`, `audio/subtitles/` e `audio/cues/`. `audio/it/final_outro.mp3` è la traccia di chiusura: parte da sola dopo la tappa 7, come gli intermezzi. Il suo testo è anche in `CLOSING_INTERLUDE` in `app.js`.
 
-Per aggiornare una tappa, sostituire il relativo MP3 e rigenerare soltanto trascrizione JSON, SRT e Rhubarb JSON con lo stesso nome base. Per la tappa 7, allineare il master completo con l’audio finale accodato. Tutte le trascrizioni automatiche richiedono revisione umana prima della pubblicazione.
+Per aggiornare una tappa, sostituire il relativo MP3 e rigenerare soltanto trascrizione JSON, SRT e Rhubarb JSON con lo stesso nome base. Tutte le trascrizioni automatiche richiedono revisione umana prima della pubblicazione.
 
 ### Rigenerazione tecnica
 
@@ -30,7 +30,7 @@ Dal 25/12/2026 i cue italiani derivano dai fonemi del copione (Montreal Forced A
 rhubarb -r phonetic -f json --extendedShapes GHX "master.wav" -o "audio/cues/NOME_TRACCIA.json"
 ```
 
-Per la tappa 7, creare prima il master completo concatenando WAV della tappa e `audio/it/final_outro.mp3`; usare lo stesso master per Whisper e Rhubarb. I nomi dei JSON di trascrizione e degli SRT seguono `NOME_TRACCIA_it`.
+I nomi dei JSON di trascrizione e degli SRT seguono `NOME_TRACCIA_it`.
 
 
 Dopo ogni sostituzione di audio, cue, trascrizioni o icone in `assets/lock/`, aggiornare `CONTENT_VERSION` in `app.js` e `app.js?v=` in `index.html`: Cloudflare e i browser conservano i file per ore (4 ore al 25/12/2026) e chi ha già visitato il sito sentirebbe la versione precedente.

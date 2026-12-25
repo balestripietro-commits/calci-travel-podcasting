@@ -28,7 +28,7 @@
 | Italiano | Avvio sempre in italiano; chips delle altre lingue visibili, ma il click mostra lingua non disponibile. | Implementata |
 | Tappe | Sette nomi, coordinate, copioni e testi audio italiani dai materiali Drive caricati da Iacopo. | Implementati |
 | Intro/editoriali | Lorem ipsum; mantenere contenuto reale nei blocchi delle tappe. | Implementato |
-| Audio | Sette file runtime; intermezzo tra tappe; traccia finale accodata all’audio della tappa 7, con originale finale separato. | Implementato |
+| Audio | Sette file runtime; intermezzo tra tappe; traccia di chiusura separata dopo la tappa 7, con lo stemma di Calci (dal 25/12/2026). | Implementato |
 | Sottotitoli/trascrizioni | Whisper large-v3-turbo con timestamp parola; JSON sincronizzati e SRT. Bozze da revisionare. | Generati |
 | Cue labiali | Rhubarb 1.14 fonetico, GHX, per sette tappe, intermezzo e finale. | Generati |
 | Mascotte | Riutilizzare temporaneamente Brunelleschi. Sostituzione drop-in con Padre Bruno mantenendo i percorsi. | Provvisoria |
