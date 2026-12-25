@@ -11,7 +11,7 @@
 | `mascotte_calci.webp`, `assets/mascotte-mouth/mascotte_*.webp` | Monaco certosino giovane e senza barba (Padre Bruno), creato da Pietro con ChatGPT; frame delle bocche dal rig Rhubarb corretto il 25/12/2026 (posizione e scala della bocca) (originali in Drive: GTM/Trattative/Calci/Mascotte - Calci) | Approvata da Pietro il 24/12/2026; percorsi stabili in `SOSTITUZIONE_ASSET.md`. |
 | `audio/it/*.mp3` | MP3 mono 96 kbps dai master WAV ElevenLabs in `GTM/Trattative/Calci/Produzione/Audio/ITALIANO` (dicembre 2026) | Runtime italiano. Il master WAV rimane su Drive. Tappa 7 include la traccia finale accodata; l’originale finale resta separato. |
 | `audio/transcripts/`, `audio/subtitles/` | Copione approvato, allineato all’audio con tempi per parola (Parakeet TDT 0.6B v3) | Testo definitivo italiano temporizzato. |
-| `audio/cues/` | Rhubarb 1.14, recognizer fonetico, forme GHX | Cue delle sette tappe, intermezzo e finale; controllare sincronizzazione dopo la sostituzione delle maschere o dell’audio. |
+| `audio/cues/` | Fonemi del copione allineati all’audio (Montreal Forced Aligner), forme A-H e X di Rhubarb | Cue delle sette tappe, intermezzo e finale; controllare sincronizzazione dopo la sostituzione delle maschere o dell’audio. |
 
 ## Fonti consultate
 

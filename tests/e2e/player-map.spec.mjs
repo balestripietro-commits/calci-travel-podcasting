@@ -862,8 +862,8 @@ test("mascot lip sync preloads cues and applies the visual lead", async ({ page 
   await stopButton(page, 1).click();
   await expectAudioPlaying(page);
   await page.locator("audio").evaluate((audio) => {
-    // Cue "C" lungo del nuovo audio della tappa 1: 57.50-57.90 s.
-    audio.currentTime = 57.55;
+    // Cue "C" lungo del nuovo audio della tappa 1: 3.62-4.01 s.
+    audio.currentTime = 3.65;
     audio.dispatchEvent(new Event("seeking"));
     audio.dispatchEvent(new Event("seeked"));
   });

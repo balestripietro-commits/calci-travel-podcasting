@@ -626,7 +626,7 @@ button:active,
 }
 
 .intro-copy::before {
-  content: none;
+  content: "“";
   position: absolute;
   left: 0;
   top: -0.02em;
@@ -637,7 +637,7 @@ button:active,
 }
 
 .intro-quote::after {
-  content: none;
+  content: "”";
   display: inline-block;
   margin-left: 0.08em;
   position: relative;

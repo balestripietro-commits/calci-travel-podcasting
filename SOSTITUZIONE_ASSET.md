@@ -24,7 +24,7 @@ Da una WAV italiana revisionata, Whisper produce la bozza con parole temporizzat
 whisper "master.wav" --model large-v3-turbo --language Italian --task transcribe --word_timestamps True --output_format json --output_dir /tmp/calci-whisper
 ```
 
-I cue si rigenerano con Rhubarb 1.14 e tutte le forme labiali usate dal sito:
+Dal 25/12/2026 i cue italiani derivano dai fonemi del copione (Montreal Forced Aligner, italian_cv 2.0: `mfa align` frase per frase, poi fonemi convertiti nelle forme A-H e X). In alternativa, con precisione minore sull’italiano, i cue si generano con Rhubarb 1.14 e tutte le forme labiali usate dal sito:
 
 ```sh
 rhubarb -r phonetic -f json --extendedShapes GHX "master.wav" -o "audio/cues/NOME_TRACCIA.json"
