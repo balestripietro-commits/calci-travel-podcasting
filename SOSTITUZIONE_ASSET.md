@@ -32,3 +32,5 @@ rhubarb -r phonetic -f json --extendedShapes GHX "master.wav" -o "audio/cues/NOM
 
 Per la tappa 7, creare prima il master completo concatenando WAV della tappa e `audio/it/final_outro.mp3`; usare lo stesso master per Whisper e Rhubarb. I nomi dei JSON di trascrizione e degli SRT seguono `NOME_TRACCIA_it`.
 
+
+Dopo ogni sostituzione di audio, cue, trascrizioni o icone in `assets/lock/`, aggiornare `CONTENT_VERSION` in `app.js` e `app.js?v=` in `index.html`: Cloudflare e i browser conservano i file per ore (4 ore al 25/12/2026) e chi ha già visitato il sito sentirebbe la versione precedente.

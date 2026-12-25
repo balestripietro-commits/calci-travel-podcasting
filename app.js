@@ -454,6 +454,10 @@ const playerSheet = document.querySelector(".player-sheet");
 
 const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 const DEFAULT_PLAYBACK_RATE = 1;
+// Da aggiornare ogni volta che cambiano audio, cue, trascrizioni o icone di blocco schermo:
+// senza una versione nuova, browser e Cloudflare possono servire per ore i file precedenti.
+const CONTENT_VERSION = "20261225-bruno";
+const withContentVersion = (filePath) => `${filePath}?v=${CONTENT_VERSION}`;
 const TRANSITION_AUDIO_PATH = "audio/it/transition_between_stops.mp3";
 const TRANSITION_ARTWORK_PATH = "logo_calci.png?v=20261029-etichette";
 const TRANSITION_MOUTH_CUES_PATH = "audio/cues/transition_between_stops.json";
@@ -3957,7 +3961,7 @@ function loadMascotCues(cuePath) {
     return mascotCueCache.get(cuePath);
   }
 
-  const cuePromise = fetch(cuePath)
+  const cuePromise = fetch(withContentVersion(cuePath))
     .then((response) => (response.ok ? response.json() : null))
     .then((data) => (Array.isArray(data?.mouthCues) ? data.mouthCues : []))
     .catch(() => []);
@@ -4207,7 +4211,7 @@ function updateMediaSession(tappa, selectedOption) {
     album: "Percorso di Calci",
     artwork: [
       {
-        src: isTransitionAudioActive ? TRANSITION_ARTWORK_PATH : `assets/lock/tappa-${tappa.numero}.png`,
+        src: isTransitionAudioActive ? TRANSITION_ARTWORK_PATH : withContentVersion(`assets/lock/tappa-${tappa.numero}.png`),
         sizes: "512x512",
         type: isTransitionAudioActive ? "image/jpeg" : "image/png",
       },
@@ -4935,7 +4939,7 @@ function loadMapTranscript(tappa, selectedOption) {
   if (!mapTranscriptCache.has(source.source)) {
     mapTranscriptCache.set(
       source.source,
-      fetch(source.source)
+      fetch(withContentVersion(source.source))
         .then((response) => {
           if (!response.ok) {
             throw new Error(`Unable to load transcript: ${response.status}`);
@@ -5143,7 +5147,7 @@ function startTransitionAudio(nextStop) {
   const transitionAudio = document.createElement("audio");
   transitionAudio.controls = false;
   transitionAudio.preload = "auto";
-  transitionAudio.src = TRANSITION_AUDIO_PATH;
+  transitionAudio.src = withContentVersion(TRANSITION_AUDIO_PATH);
   transitionAudio.dataset.mouthCues = TRANSITION_MOUTH_CUES_PATH;
   transitionAudio.dataset.transitionAudio = "true";
   transitionAudio.loop = false;
@@ -6572,7 +6576,7 @@ function renderAudioContent(tappa) {
   audio.controls = false;
   // Buffer the selected narration up front so a stop change can start immediately.
   audio.preload = "auto";
-  audio.src = selectedOption.fileAudio;
+  audio.src = withContentVersion(selectedOption.fileAudio);
   audio.dataset.mouthCues = getMouthCuePath(selectedOption.fileAudio);
   audio.dataset.audioSession = String(audioSessionToken);
   loadMascotCues(audio.dataset.mouthCues);
