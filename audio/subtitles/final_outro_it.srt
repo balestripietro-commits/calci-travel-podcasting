@@ -1,19 +1,19 @@
 1
-00:00:00,030 --> 00:00:02,300
+00:00:00,030 --> 00:00:02,080
 Questa traccia conclude l'itinerario
 
 2
-00:00:02,300 --> 00:00:04,520
+00:00:02,080 --> 00:00:04,370
 audio realizzato dal Comune di Calci.
 
 3
-00:00:04,770 --> 00:00:07,120
-Grazie per aver camminato insieme a Bruno.
+00:00:04,700 --> 00:00:06,830
+Grazie per aver camminato insieme a me.
 
 4
-00:00:07,370 --> 00:00:10,087
+00:00:07,160 --> 00:00:09,870
 Per conoscere altri percorsi e luoghi da visitare,
 
 5
-00:00:10,150 --> 00:00:12,453
+00:00:09,980 --> 00:00:12,227
 rivolgetevi all'Ufficio Turismo del Comune.

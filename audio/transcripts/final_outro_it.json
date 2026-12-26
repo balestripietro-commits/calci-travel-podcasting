@@ -4,40 +4,40 @@
   "language": "it-IT",
   "stop": null,
   "sourceAudio": "audio/it/final_outro.mp3",
-  "duration": 12.56,
+  "duration": 12.32,
   "alignment": {
     "engine": "NVIDIA Parakeet TDT 0.6B v3, tempi per token allineati al copione approvato",
     "wordTimestamps": true,
     "reviewRequired": false
   },
-  "canonicalScript": "Questa traccia conclude l’itinerario audio realizzato dal Comune di Calci. Grazie per aver camminato insieme a Bruno. Per conoscere altri percorsi e luoghi da visitare, rivolgetevi all’Ufficio Turismo del Comune.",
+  "canonicalScript": "Questa traccia conclude l’itinerario audio realizzato dal Comune di Calci. Grazie per aver camminato insieme a me. Per conoscere altri percorsi e luoghi da visitare, rivolgetevi all’Ufficio Turismo del Comune.",
   "reviewNote": "Traccia finale; nel sito parte da sola dopo la tappa 7, come gli intermezzi.",
   "segments": [
     {
       "start": 0.03,
-      "end": 2.3,
+      "end": 2.08,
       "text": "Questa traccia conclude l'itinerario"
     },
     {
-      "start": 2.3,
-      "end": 4.52,
+      "start": 2.08,
+      "end": 4.37,
       "text": "audio realizzato dal Comune di Calci."
     },
     {
-      "start": 4.77,
-      "end": 7.12,
-      "text": "Grazie per aver camminato insieme a Bruno."
+      "start": 4.7,
+      "end": 6.83,
+      "text": "Grazie per aver camminato insieme a me."
     },
     {
-      "start": 7.37,
-      "end": 10.087,
+      "start": 7.16,
+      "end": 9.87,
       "text": "Per conoscere altri percorsi e luoghi da visitare,"
     },
     {
-      "start": 10.15,
-      "end": 12.453,
+      "start": 9.98,
+      "end": 12.227,
       "text": "rivolgetevi all'Ufficio Turismo del Comune."
     }
   ],
-  "text": "Questa traccia conclude l'itinerario audio realizzato dal Comune di Calci. Grazie per aver camminato insieme a Bruno. Per conoscere altri percorsi e luoghi da visitare, rivolgetevi all'Ufficio Turismo del Comune."
+  "text": "Questa traccia conclude l'itinerario audio realizzato dal Comune di Calci. Grazie per aver camminato insieme a me. Per conoscere altri percorsi e luoghi da visitare, rivolgetevi all'Ufficio Turismo del Comune."
 }

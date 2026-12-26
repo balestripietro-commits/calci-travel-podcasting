@@ -456,7 +456,7 @@ const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 const DEFAULT_PLAYBACK_RATE = 1;
 // Da aggiornare ogni volta che cambiano audio, cue, trascrizioni o icone di blocco schermo:
 // senza una versione nuova, browser e Cloudflare possono servire per ore i file precedenti.
-const CONTENT_VERSION = "20261225-chiusura";
+const CONTENT_VERSION = "20261226-chiusura";
 const withContentVersion = (filePath) => `${filePath}?v=${CONTENT_VERSION}`;
 const TRANSITION_AUDIO_PATH = "audio/it/transition_between_stops.mp3";
 const TRANSITION_ARTWORK_PATH = "logo_calci.png?v=20261029-etichette";
@@ -494,27 +494,27 @@ const CLOSING_INTERLUDE = {
     "segments": [
       {
         "start": 0.03,
-        "end": 2.3,
+        "end": 2.08,
         "text": "Questa traccia conclude l'itinerario"
       },
       {
-        "start": 2.3,
-        "end": 4.52,
+        "start": 2.08,
+        "end": 4.37,
         "text": "audio realizzato dal Comune di Calci."
       },
       {
-        "start": 4.77,
-        "end": 7.12,
-        "text": "Grazie per aver camminato insieme a Bruno."
+        "start": 4.7,
+        "end": 6.83,
+        "text": "Grazie per aver camminato insieme a me."
       },
       {
-        "start": 7.37,
-        "end": 10.087,
+        "start": 7.16,
+        "end": 9.87,
         "text": "Per conoscere altri percorsi e luoghi da visitare,"
       },
       {
-        "start": 10.15,
-        "end": 12.453,
+        "start": 9.98,
+        "end": 12.227,
         "text": "rivolgetevi all'Ufficio Turismo del Comune."
       }
     ]
