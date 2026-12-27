@@ -32,3 +32,12 @@ Per preparare i file statici: `npm run build`.
 - `SOSTITUZIONE_ASSET.md`: sostituzione di audio, immagini e maschere.
 
 Prototipo locale non pubblicato.
+
+## Mascotte 3D
+
+- Dal 27/12/2026 Padre Bruno è un modello 3D animato. `mascotte-3d.js` lo disegna sopra le immagini della mascotte (home, mappa, player) e ne segue gli stati leggendo le classi e gli attributi già scritti da `app.js`, che non cambia.
+- Gesti: attesa, saluto, parla, indica, cammina (intermezzi), esulta (fine traccia e tocchi).
+- Labiale: per le tracce italiane usa le curve in `assets/mascotte-3d/voce/<traccia>.json` (sette canali a 30 valori al secondo). Nascono da LAM Audio2Expression più i cue di `audio/cues/`, che garantiscono le chiusure di P, B e M. Dove la curva manca, usa i soli cue A-H e X.
+- Ripiego: senza WebGL 2, con movimento ridotto, risparmio dati o 2 GB di memoria o meno restano le nove immagini di `assets/mascotte-mouth/`, rifatte con lo stesso modello.
+- Il modello si carica dopo la pagina, a riposo del browser. Per spegnerlo basta togliere da `index.html` la riga `mascotte-3d.js`.
+- Se cambia un MP3 italiano va rigenerata anche la sua curva; se non si può, cancellare il JSON: la mascotte torna ai cue.

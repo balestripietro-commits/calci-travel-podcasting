@@ -638,7 +638,7 @@ let mapSelectionTooltip = null;
 let mapSelectionTooltipFadeTimer = null;
 let mapSelectionTooltipCloseTimer = null;
 
-const MASCOT_ASSET_VERSION = "20261225-mascot-bocca";
+const MASCOT_ASSET_VERSION = "20261227-3d";
 const MASCOT_FRAME_BASE_PATH = "assets/mascotte-mouth";
 const MASCOT_REST_FRAME = `${MASCOT_FRAME_BASE_PATH}/mascotte_B.webp?v=${MASCOT_ASSET_VERSION}`;
 const MASCOT_FRAME_PATHS = {

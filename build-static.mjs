@@ -18,10 +18,12 @@ const rootFiles = [
   "tp-dominio.js",
   "tp-sito.js",
   "tp-controlli.css",
+  "mascotte-3d.js",
+  "mascotte-3d.css",
   "fonts-google.css",
 ];
 const runtimeDirectories = ["audio"];
-const runtimeAssetDirectories = ["assets/leaflet", "assets/mascotte-mouth", "assets/stops", "assets/fonts", "assets/lock", "assets/icone"];
+const runtimeAssetDirectories = ["assets/leaflet", "assets/mascotte-mouth", "assets/mascotte-3d", "assets/stops", "assets/fonts", "assets/lock", "assets/icone"];
 const runtimeAssetFiles = ["assets/stemma-calci.png", "assets/og-calci.jpg"];
 const stopArtworkPattern = /^tappa_\d+_.+\.webp$/i;
 
