@@ -81,13 +81,13 @@ async function avvia() {
     else if (forme) bocca.push(nodo);
   });
 
-  scena.add(new T.HemisphereLight(0xfffaf2, 0xe2d6c6, 2.65));
+  scena.add(new T.HemisphereLight(0xfffaf2, 0xd8cab8, 2.25));
   const luce = (colore, forza, x, y, z) => {
     const l = new T.DirectionalLight(colore, forza);
     l.position.set(x, y, z);
     scena.add(l);
   };
-  luce(0xfff6ea, 1.5, -1.3, 1.7, 1.9);
+  luce(0xfff6ea, 1.8, -1.3, 1.7, 1.9);
   luce(0xeaf2ff, 0.45, 1.7, 1, 1.6);
   luce(0xfff0d8, 0.9, 0.6, 1.7, -1.8);
 
@@ -157,8 +157,11 @@ async function avvia() {
       top: `${p.img.offsetTop + h - lato * ALTO}px`,
     });
     p.lato = Math.min(720, Math.round(lato * dpr));
-    p.tela.width = Math.round(p.lato * LARGO);
-    p.tela.height = Math.round(p.lato * ALTO);
+    const larga = Math.round(p.lato * LARGO);
+    const alta = Math.round(p.lato * ALTO);
+    if (p.tela.width === larga && p.tela.height === alta) return; // riassegnarle svuoterebbe la tela
+    p.tela.width = larga;
+    p.tela.height = alta;
   }
 
   function disegna(p) {
@@ -275,7 +278,13 @@ async function avvia() {
   posti.forEach(disponi);
   passaA("attesa", 0);
   aggiorna(0);
+  /* Il disegno 2D resta finché il 3D non è davvero pronto: niente vuoti sui telefoni lenti. */
+  await renderer.compileAsync(scena, camera);
   posti.forEach((p) => p.lato && disegna(p));
+  const contesto = renderer.getContext();
+  contesto.readPixels(0, 0, 1, 1, contesto.RGBA, contesto.UNSIGNED_BYTE, new Uint8Array(4));
+  await new Promise((fatto) => requestAnimationFrame(() => requestAnimationFrame(fatto)));
+  if (fermo) return;
   document.documentElement.classList.add("mascotte-3d");
   requestAnimationFrame(ciclo);
   /* Saluto d'ingresso, se il visitatore non ha già premuto play. */

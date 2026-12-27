@@ -2,7 +2,7 @@
 .mascot-breathing-shell { position: relative; }
 .mascotte-3d-tela { position: absolute; max-width: none; pointer-events: none; opacity: 0; }
 .mascotte-3d .mascotte-3d-tela { opacity: 1; }
-.mascotte-3d .mascot-breathing-shell > img { opacity: 0; }
-/* Il modello respira, saluta e salta da solo: niente doppio movimento. */
-.mascotte-3d .mascot-motion-shell,
+.mascotte-3d .mascot-breathing-shell > img { opacity: 0; transition: none; }
+/* Il modello respira e saluta da solo: niente doppio movimento, tranne il saltello al tocco. */
+.mascotte-3d .mascot-motion-shell:not(.is-hero-tap-reaction),
 .mascotte-3d .mascot-breathing-shell { animation: none !important; }
