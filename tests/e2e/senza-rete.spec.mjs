@@ -47,9 +47,20 @@ test("the downloaded route opens and plays without a connection", async ({ page 
   for (const n of [1, numeri.at(-1)]) {
     await stopButton(page, n).click();
     await expectAudioPlaying(page);
-    // Saltare avanti chiede al file un pezzo solo: è il caso delicato.
-    await page.locator("audio").evaluate((a) => { a.currentTime = a.duration * 0.6; });
-    await expect.poll(() => page.locator("audio").evaluate((a) => a.readyState >= 2 && a.currentTime / a.duration)).toBeGreaterThan(0.59);
+    await expect.poll(() => page.locator("audio").evaluate((a) => a.currentTime)).toBeGreaterThan(1);
+    // Per saltare avanti il lettore chiede un pezzo del file: dev'essere proprio quello.
+    const pezzo = await page.locator("audio").evaluate(async (a) => {
+      const intero = new Uint8Array(await (await fetch(a.currentSrc)).arrayBuffer());
+      const r = await fetch(a.currentSrc, { headers: { Range: "bytes=100000-100999" } });
+      const parte = new Uint8Array(await r.arrayBuffer());
+      return { stato: r.status, limiti: r.headers.get("Content-Range") === `bytes 100000-100999/${intero.length}`, lunghezza: parte.length, uguale: parte.every((b, k) => b === intero[100000 + k]) };
+    });
+    expect(pezzo).toEqual({ stato: 206, limiti: true, lunghezza: 1000, uguale: true });
+    if (testInfo.project.name === "mobile-chrome") {
+      // Il Safari per Linux di GitHub non legge la durata di questi MP3, con o senza rete: lì il salto non si può provare.
+      await page.locator("audio").evaluate((a) => { a.currentTime = a.duration * 0.6; });
+      await expect.poll(() => page.locator("audio").evaluate((a) => a.currentTime / a.duration)).toBeGreaterThan(0.59);
+    }
     await expect(page.locator("#map-live-caption")).toContainText(/\S/);
   }
 
