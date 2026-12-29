@@ -1635,7 +1635,7 @@ test("mobile full-player seek and ten-second controls stay in sync in both views
       const iconBoxes = await Promise.all([
         "#player-previous-track", "#player-prev-button", "#player-play-button",
         "#player-next-button", "#player-next-track",
-      ].map((selector) => page.locator(`${selector} .material-symbols-rounded`).boundingBox()));
+      ].map((selector) => page.locator(`${selector} > *`).filter({ visible: true }).first().boundingBox()));
       for (const [index, buttonBox] of boxes.entries()) {
         expect(buttonBox.width, `${mode} ${width}px button ${index} width`).toBeGreaterThanOrEqual(44);
         expect(Math.abs(centerY(buttonBox) - centerY(playBox)), `${mode} ${width}px button ${index} vertical alignment`).toBeLessThanOrEqual(4);
