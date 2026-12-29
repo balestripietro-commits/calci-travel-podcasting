@@ -618,14 +618,13 @@ test("mobile map-player keeps a selected marker above the player dock", async ({
   await expectNoRuntimeErrors(errors);
 });
 
-test("hero mascot acknowledges mouse and touch activation with its dedicated jump", async ({ page }, testInfo) => {
+test("hero mascot does not react to mouse or touch (3D version)", async ({ page }, testInfo) => {
   const errors = collectRuntimeErrors(page);
   await enterSite(page);
 
   const mascot = page.locator(".mascot-motion-shell--hero");
-  await expect(mascot).toHaveAttribute("role", "button");
+  await expect(mascot).not.toHaveAttribute("role", "button");
   await mascot.scrollIntoViewIfNeeded();
-  await watchClass(page, ".mascot-motion-shell--hero", "is-hero-tap-reaction");
   if (testInfo.project.name === "mobile-chrome") {
     const box = await mascot.boundingBox();
     expect(box).not.toBeNull();
@@ -633,8 +632,8 @@ test("hero mascot acknowledges mouse and touch activation with its dedicated jum
   } else {
     await mascot.click();
   }
-  await expectClassObserved(page, "is-hero-tap-reaction");
-  await expect(mascot).toHaveCSS("animation-name", "mascot-hero-tap-reaction");
+  await page.waitForTimeout(150);
+  await expect(mascot).not.toHaveClass(/is-hero-tap-reaction|is-hopping/);
   await expectNoRuntimeErrors(errors);
 });
 
@@ -1275,7 +1274,7 @@ test("desktop map stays anchored above the mini-player while the stops column sc
   await enterSite(page);
 
   await page.waitForTimeout(1_000);
-  await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 0.7, behavior: "auto" }));
+  await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 0.8, behavior: "auto" }));
   await page.waitForTimeout(180);
   const pageScrollY = await page.evaluate(() => window.scrollY);
   expect(pageScrollY).toBeGreaterThan(0);
@@ -1409,9 +1408,9 @@ test("desktop Explore mode keeps all player controls in the contextual panel", a
   await expect(page.locator("#map-fullscreen-button")).toBeHidden();
   await expect(page.locator(".map-explore-mascot")).toBeVisible();
   const mapMascot = page.locator(".map-explore-mascot-motion");
-  await expect(mapMascot).toHaveAttribute("role", "button");
+  await expect(mapMascot).not.toHaveAttribute("role", "button");
   await mapMascot.click();
-  await expect(mapMascot).toHaveClass(/is-hero-tap-reaction/);
+  await expect(mapMascot).not.toHaveClass(/is-hero-tap-reaction|is-hopping/);
   expect(mapBox.y + mapBox.height).toBeGreaterThanOrEqual(playerBox.y + playerBox.height - 1);
 
   const controlIds = [
@@ -1486,7 +1485,7 @@ test("an open player follows the desktop Explore and mobile full-player layouts 
   await expect(page.locator("#player-overlay")).toHaveClass(/is-map-panel/);
   await expect(page.locator("body")).toHaveClass(/is-map-player-panel/);
   await expect(page.locator("#player-overlay .player-sheet")).toHaveAttribute("aria-modal", "false");
-  await expect(page.locator(".map-explore-mascot-motion")).toHaveAttribute("role", "button");
+  await expect(page.locator(".map-explore-mascot-motion")).not.toHaveAttribute("role", "button");
   await expectNoRuntimeErrors(errors);
 });
 

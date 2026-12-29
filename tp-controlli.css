@@ -129,7 +129,7 @@
   background: none;
   color: var(--tp-color-on-surface-variant, #3d4a46);
   font: 400 11px/1.5 var(--tp-font-ui, system-ui, sans-serif);
-  opacity: .85;
+  opacity: 1;
 }
 .tp-site-footer p { max-width: 980px; margin: 0; }
 .tp-site-footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

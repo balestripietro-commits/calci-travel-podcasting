@@ -24,3 +24,11 @@
 ## Palette demo
 
 Blu scuro `#0d4f7b`, blu `#1478b8`, oro `#ddb34b`, avorio `#f7f5ef`; numero identificativo delle tappe in viola Travel Podcasting `#7d4fe0`. Non è una palette ufficiale del Comune.
+
+## Font icone
+
+`assets/fonts/icone-sito.woff2` è Material Symbols Rounded (Google, licenza Apache 2.0) ridotto alle sole icone usate dal sito. Se si aggiunge un'icona nuova va rigenerato, altrimenti al suo posto compare il nome in lettere.
+
+## Lingua dei segni
+
+Forme delle mani e movimenti sono ricostruiti a mano. Consultati solo come riferimento: l'alfabeto LIS registrato in `ZurichNLP/spoken-to-signed-translation` (repository MIT; l'origine delle registrazioni è da chiarire) e le voci LIS dei dizionari online SignSuisse (Federazione svizzera dei sordi, variante della Svizzera italiana) e Spread the Sign. Nel sito non ci sono né video, né immagini, né registrazioni di quelle fonti. L'ordine dei segni è una sintesi del racconto, non una traduzione professionale. Prima di un uso ufficiale servono la revisione di persone sorde o di un interprete LIS e un chiarimento sulle fonti.

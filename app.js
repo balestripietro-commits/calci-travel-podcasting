@@ -638,7 +638,7 @@ let mapSelectionTooltip = null;
 let mapSelectionTooltipFadeTimer = null;
 let mapSelectionTooltipCloseTimer = null;
 
-const MASCOT_ASSET_VERSION = "20261227-3d";
+const MASCOT_ASSET_VERSION = "20261229-ufficiale";
 const MASCOT_FRAME_BASE_PATH = "assets/mascotte-mouth";
 const MASCOT_REST_FRAME = `${MASCOT_FRAME_BASE_PATH}/mascotte_B.webp?v=${MASCOT_ASSET_VERSION}`;
 const MASCOT_FRAME_PATHS = {
@@ -3619,6 +3619,19 @@ function hasMeaningfulDuration(durationText) {
   return Boolean(durationText && durationText.trim());
 }
 
+// The flat frames are the fallback of the 3D mascot: they are fetched only if it does not show up.
+function preloadMascotFramesIfNeeded(since = performance.now()) {
+  if (document.documentElement.classList.contains("mascotte-3d")) return;
+  const speaking = [...document.querySelectorAll("audio")].some((audio) => !audio.paused);
+  if (speaking || performance.now() - since > 15000) {
+    preloadMascotFrames();
+    return;
+  }
+  window.setTimeout(() => preloadMascotFramesIfNeeded(since), 400);
+}
+
+let narrationPlayedOnce = false;
+
 function preloadMascotFrames() {
   Object.entries(MASCOT_FRAME_PATHS).forEach(([frame, src]) => {
     if (mascotFrameImages.has(frame)) {
@@ -3653,11 +3666,9 @@ function getMascotBreathingShells() {
     .filter(Boolean);
 }
 
-function supportsMascotDirectInteraction(shell) {
-  if (shell.classList.contains("map-explore-mascot-motion")) {
-    return document.body.classList.contains("is-map-player-panel");
-  }
-  return mascotTapQuery.matches || shell.classList.contains("mascot-motion-shell--hero");
+// La mascotte non reagisce al clic o al tocco, saluta e gesticola da sola.
+function supportsMascotDirectInteraction() {
+  return false;
 }
 
 function syncMascotTapSemantics() {
@@ -6607,8 +6618,13 @@ function renderAudioContent(tappa) {
 
   const audio = document.createElement("audio");
   audio.controls = false;
-  // Buffer the selected narration up front so a stop change can start immediately.
-  audio.preload = "auto";
+  // Before the first play only the header is read: the file is about 2 MB and the language may still change.
+  // From then on the narration is buffered up front, so a stop change can start immediately.
+  audio.preload = narrationPlayedOnce ? "auto" : "metadata";
+  audio.addEventListener("play", () => {
+    narrationPlayedOnce = true;
+    audio.preload = "auto";
+  }, { once: true });
   audio.src = withContentVersion(selectedOption.fileAudio);
   audio.dataset.mouthCues = getMouthCuePath(selectedOption.fileAudio);
   audio.dataset.audioSession = String(audioSessionToken);
@@ -7767,7 +7783,7 @@ function renderStopsList() {
     button.setAttribute("aria-current", "false");
 
     button.innerHTML = `
-      <img class="stop-thumb" data-shape="${getPhotoShape(tappa.titolo)}" src="${STOP_ARTWORKS[tappa.numero] || WHITE_ARTWORK}" alt="" decoding="async" />
+      <img class="stop-thumb" data-shape="${getPhotoShape(tappa.titolo)}" src="${STOP_ARTWORKS[tappa.numero] || WHITE_ARTWORK}" alt="" loading="lazy" decoding="async" />
       <span class="stop-index">${tappa.numero}</span>
       <span>
         <strong class="stop-title">${getStopTitle(tappa)}</strong>
@@ -7871,7 +7887,7 @@ const initialUrlState = getUrlState();
 currentLanguage = getInitialLanguage(initialUrlState.language);
 syncSelectedLanguagesForCurrentLanguage();
 
-preloadMascotFrames();
+preloadMascotFramesIfNeeded();
 setMascotFrame("B");
 mascotMotionController = createMascotMotionController();
 mascotMotionController.start();

@@ -2,6 +2,23 @@
 
 Anteprima locale in italiano del sito di Calci, basata sulla struttura e sulle interazioni del sito di Vicopisano. Repo GitHub privata: [calci-travel-podcasting](https://github.com/balestripietro-commits/calci-travel-podcasting). Iacopo è stato aggiunto da Pietro come collaboratore il 2026-10-19; invito in attesa di accettazione. Netlify non è configurato.
 
+## Mascotte 3D
+
+- **Modello**: `assets/mascotte-3d/mascotte.glb` (circa 3 MB, texture comprese), caricato a pagina ferma. Animazioni: attesa, parla (base calma), saluto, indica, esulta, cammina e 19-20 gesti brevi del racconto.
+- **Labiale**: `assets/mascotte-3d/voce/` contiene i suoni veri della voce, allineati al testo (14 canali, 30 valori al secondo), per tutte le tracce. Dove il file manca la bocca usa i cue A-H e X di `audio/cues/`.
+- **Racconto**: gli stessi file dicono quando fare un gesto (`gesti`, legati a parole precise del copione) e che espressione avere (`umori`). Li legge `copione()` in `mascotte-3d.js`.
+- **Stoffa**: sciarpa, cintura, cordone, mantellina e gonna si muovono con molle calcolate nel browser (`STOFFA`).
+- **Telefono**: nel lettore con la foto la mascotte è a mezzo busto (`BUSTO`) e sfuma nel fondo insieme alla foto; sulla mappa è intera e più grande, e `liberaSpillo()` tiene in vista lo spillo della tappa in ascolto.
+- **Bocca**: non è nel modello, la disegna `assets/mascotte-3d/bocca-disegnata.js` sul viso liscio, seguendo gli stessi suoni. Niente denti.
+- **Entrata**: `mascotte-3d-avvio.js` (in cima alla pagina) scarica subito il modello e nasconde l'immagine ferma; `entra()` in `mascotte-3d.js` fa arrivare la mascotte camminando, poi il saluto. Aspetta che splash, scelta della lingua e guida siano chiusi. Se il 3D non è pronto dopo 1,8 secondi compare l'immagine, con la stessa ombra a terra.
+- **Lingua dei segni**: il pulsante LIS nella barra in alto e in cima al lettore (solo con il 3D attivo) fa segnare a Padre Bruno tutte le 7 tappe e i passaggi, a mezzo busto, con il segno in corso scritto sopra la testa: in home, sulla mappa e nel lettore. Resta attivo quando cambia tappa; un secondo clic lo spegne. L'orologio è `audio.currentTime` (`segui()` in `mascotte-3d.js`), quindi pausa, salti e velocità restano allineati. Un'animazione per traccia in `assets/mascotte-3d/lis/` (stesso nome del file delle bocche), scaricata solo all'uso; se cambia un MP3 va rifatta la sua. **I segni non sono ancora verificati da persone sorde.** Online sul sito ufficiale dal 29/12/2026 per scelta di Pietro; per togliere il solo pulsante basta non chiamare `pulsantiLis()` in `mascotte-3d.js`.
+- **Ripiego**: senza WebGL 2, con movimento ridotto, risparmio dati o 2 GB di memoria o meno restano le nove immagini di `assets/mascotte-mouth/`, fatte con lo stesso modello.
+- **Sicurezza**: la CSP ammette `blob:` in `connect-src`, perché le texture stanno dentro il modello.
+- Se cambia un MP3 italiano va rigenerato il suo file voce; se non si può, cancellarlo: la mascotte torna ai cue.
+- Gli script per rigenerare modello, animazioni e voce stanno nella cartella Drive del progetto.
+- **Tornare indietro**: il sito di prima è nel tag `prima-del-3d-2026-12-29`. Per spegnere solo il 3D si tolgono da `index.html` `mascotte-3d-avvio.js` e `mascotte-3d.js`: restano le immagini ferme.
+- Clic e tocco sulla mascotte non fanno nulla (scelta del 28/12/2026).
+
 ## Stato
 
 - Sette tappe, coordinate, descrizioni e copioni italiani dai materiali di progetto caricati da Iacopo.
@@ -32,12 +49,3 @@ Per preparare i file statici: `npm run build`.
 - `SOSTITUZIONE_ASSET.md`: sostituzione di audio, immagini e maschere.
 
 Prototipo locale non pubblicato.
-
-## Mascotte 3D
-
-- Dal 27/12/2026 Padre Bruno è un modello 3D animato. `mascotte-3d.js` lo disegna sopra le immagini della mascotte (home, mappa, player) e ne segue gli stati leggendo le classi e gli attributi già scritti da `app.js`, che non cambia.
-- Gesti: attesa, saluto, parla, indica, cammina (intermezzi), esulta (fine traccia e tocchi).
-- Labiale: per le tracce italiane usa le curve in `assets/mascotte-3d/voce/<traccia>.json` (sette canali a 30 valori al secondo). Nascono da LAM Audio2Expression più i cue di `audio/cues/`, che garantiscono le chiusure di P, B e M. Dove la curva manca, usa i soli cue A-H e X.
-- Ripiego: senza WebGL 2, con movimento ridotto, risparmio dati o 2 GB di memoria o meno restano le nove immagini di `assets/mascotte-mouth/`, rifatte con lo stesso modello.
-- Il modello si carica dopo la pagina, a riposo del browser. Per spegnerlo basta togliere da `index.html` la riga `mascotte-3d.js`.
-- Se cambia un MP3 italiano va rigenerata anche la sua curva; se non si può, cancellare il JSON: la mascotte torna ai cue.
