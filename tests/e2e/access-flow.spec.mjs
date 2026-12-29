@@ -64,10 +64,14 @@ test("the first visit asks whether to take the guide and respects a no", async (
 test("the opening logo plays above the language chooser, then leaves", async ({ page }) => {
   await page.goto("/", { waitUntil: "commit" });
   const splash = page.locator("#tp-splash");
-  await expect(splash).toBeVisible();
-  await expect(page.locator("#onboarding-overlay")).toBeVisible();
-  expect(await page.evaluate(() => Boolean(document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest("#tp-splash")))).toBe(true);
-  await splash.click(); // un tocco la salta
+  // Tutto in un colpo solo: su una macchina lenta l'apertura potrebbe finire fra un controllo e l'altro.
+  await page.waitForFunction(() => {
+    const chooser = document.getElementById("onboarding-overlay");
+    const inFront = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest("#tp-splash");
+    if (!inFront || !chooser || chooser.classList.contains("is-hidden")) return false;
+    inFront.click(); // un tocco la salta
+    return true;
+  }, null, { polling: "raf", timeout: 10_000 });
   await expect(splash).toHaveCount(0);
   await page.locator("#onboarding-language-chips .onboarding-language-option").first().click();
   await expect(page.locator("#onboarding-guide-choice")).toBeVisible();
