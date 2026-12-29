@@ -50,7 +50,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Build and run E2E tests
-        run: npm run test:e2e:dist -- ${{ matrix.prove }}
+        run: npm run test:e2e -- ${{ matrix.prove }}
 
       - name: Upload Playwright diagnostics
         if: failure()

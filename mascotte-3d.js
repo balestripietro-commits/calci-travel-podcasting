@@ -5,7 +5,7 @@
    - altri gesti: classi già usate dal sito (is-speaking, is-greeting, ...)
    Se WebGL manca, il movimento è ridotto o la connessione è a risparmio dati, restano le immagini. */
 const BASE = "assets/mascotte-3d/";
-const VERSIONE = "20261229-ufficiale";
+const VERSIONE = document.documentElement.dataset.vMascotte || ""; // calcolata da scripts/genera.mjs
 /* Ordine dei canali nei file voce: lo stesso di voce_web.py. */
 const CANALI = ["A", "E", "I", "O", "U", "P", "F", "L", "S", "C", "su", "apri", "parla", "energia"];
 /* Forme Rhubarb (lingue senza suoni allineati) tradotte nelle forme della bocca 3D. */

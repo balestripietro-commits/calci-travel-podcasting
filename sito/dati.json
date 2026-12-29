@@ -1,0 +1,27 @@
+{
+  "slug": "calci",
+  "nome": "Calci",
+  "narratore": "Padre Bruno",
+  "colore": "#0d4f7b",
+  "oro": "#dfb64d",
+  "icona": {
+    "tipo": "image/png",
+    "file": "assets/icone/favicon-96.png"
+  },
+  "anteprima": "assets/og-calci.jpg",
+  "numeroInParole": "sette",
+  "moduliLingue": [],
+  "lingue": [
+    "it"
+  ],
+  "coordinate": [
+    43.7254,
+    10.5155
+  ],
+  "mascotteFerma": "mascotte_calci.webp",
+  "paginaNonTrovata": {
+    "titolo": "Anche in Certosa, a volte, si sbaglia corridoio.",
+    "testo": "Questa pagina non esiste. Riprendiamo il cammino da dove eravamo.",
+    "inglese": "Even in the Charterhouse you sometimes take the wrong corridor. This page doesn't exist: let's pick up the walk where we left off."
+  }
+}

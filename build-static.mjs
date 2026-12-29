@@ -1,55 +1,22 @@
-import { cp, mkdir, readdir, rm } from "node:fs/promises";
+// Prepara il sito in dist/: copia i file, genera le pagine dai modelli. Uguale per tutti i Comuni.
+import { cp, mkdir, readdir, readFile, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
+import { genera } from "./scripts/genera.mjs";
 
-const outputDirectory = path.resolve(process.env.NETLIFY_PUBLISH_DIR || "dist");
-const rootFiles = [
-  "index.html",
-  "404.html",
-  "app.js",
-  "style.css",
-  "design-system.css",
-  "theme-calci.css",
-  "logo_calci.png",
-  "mascotte_calci.webp",
-  "brand-extras.js",
-  "brand-guide.js",
-  "tp-controlli.js",
-  "tp-avvio.js",
-  "tp-dominio.js",
-  "tp-sito.js",
-  "tp-controlli.css",
-  "mascotte-3d.js",
-  "mascotte-3d-avvio.js",
-  "mascotte-3d.css",
-  "fonts-google.css",
-];
-const runtimeDirectories = ["audio"];
-const runtimeAssetDirectories = ["assets/leaflet", "assets/mascotte-mouth", "assets/mascotte-3d", "assets/stops", "assets/fonts", "assets/lock", "assets/icone"];
-const runtimeAssetFiles = ["assets/stemma-calci.png", "assets/og-calci.jpg"];
-const stopArtworkPattern = /^tappa_\d+_.+\.webp$/i;
+const uscita = path.resolve(process.env.NETLIFY_PUBLISH_DIR || "dist");
+const { slug } = JSON.parse(await readFile("sito/dati.json", "utf8"));
+const servizio = new Set(["build-static.mjs", "dev-server.mjs", "playwright.config.mjs"]);
+/* Dalla radice va online il codice, il tema, il logo, la mascotte e le foto delle tappe. */
+const radice = (await readdir(".", { withFileTypes: true }))
+  .filter((f) => f.isFile() && !servizio.has(f.name))
+  .map((f) => f.name)
+  .filter((n) => /\.(js|css)$/.test(n) || new RegExp(`^(tappa_\\d+_.+|logo_${slug}|mascotte_${slug})\\.(webp|png)$`, "i").test(n));
 
-const rootEntries = await readdir(".", { withFileTypes: true });
-const stopArtworkFiles = rootEntries
-  .filter((entry) => entry.isFile() && stopArtworkPattern.test(entry.name))
-  .map((entry) => entry.name)
-  .sort();
-
-await rm(outputDirectory, { recursive: true, force: true });
-await mkdir(outputDirectory, { recursive: true });
-
-for (const file of [...rootFiles, ...stopArtworkFiles]) {
-  await cp(file, path.join(outputDirectory, file));
-}
-
-for (const directory of runtimeDirectories) {
-  await cp(directory, path.join(outputDirectory, directory), { recursive: true });
-}
-
-for (const directory of runtimeAssetDirectories) {
-  await cp(directory, path.join(outputDirectory, directory), { recursive: true });
-}
-for (const file of runtimeAssetFiles) {
-  await cp(file, path.join(outputDirectory, file));
-}
-
-console.log(`Static site prepared in ${path.relative(process.cwd(), outputDirectory) || "."}`);
+await rm(uscita, { recursive: true, force: true });
+await mkdir(uscita, { recursive: true });
+for (const f of radice) await cp(f, path.join(uscita, f));
+await cp("modello/guida.css", path.join(uscita, "guida.css"));
+for (const d of ["assets", "audio", "condivisione"]) if (existsSync(d)) await cp(d, path.join(uscita, d), { recursive: true });
+const { pagine } = genera(uscita);
+console.log(`Sito di ${slug} pronto in ${path.relative(process.cwd(), uscita) || "."}: ${pagine} pagine indicizzabili.`);

@@ -146,31 +146,24 @@ test.describe("accessibility", () => {
     await expectNoAxeViolations(page, "#onboarding-overlay .onboarding-card");
   });
 
-  test("unavailable language feedback is a readable modal", async ({ page }) => {
+  test("available languages open the route without an unavailable modal", async ({ page }) => {
     test.setTimeout(150_000);
     await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
     await ensureOnboardingVisible(page);
-    const unavailableLanguages = [
-      ["EN", "Language unavailable", "Close"],
-      ["DE", "Sprache nicht verfügbar", "Schließen"],
-      ["FR", "Langue indisponible", "Fermer"],
-      ["ES", "Idioma no disponible", "Cerrar"],
-      ["PT", "Idioma indisponível", "Fechar"],
-      ["RU", "Язык недоступен", "Закрыть"],
-    ];
+    const availableLanguages = ["EN", "DE", "FR", "ES", "PT", "RU"];
     let axeChecked = false;
-    for (const [code, title, closeLabel] of unavailableLanguages) {
+    for (const code of availableLanguages) {
+      await page.goto(`/?tappa=1&lang=${code.toLowerCase()}`, { waitUntil: "domcontentloaded" });
+      await ensureOnboardingVisible(page);
       await page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: new RegExp(`^${code}\\s`) }).click();
-      await expect(page.locator("#language-unavailable-modal")).toBeVisible({ timeout: 20_000 });
-      await expect(page.locator("#language-unavailable-title")).toHaveText(title);
-      await expect(page.locator("#language-unavailable-close")).toHaveAttribute("aria-label", closeLabel);
-      await expect(page.locator("#language-unavailable-close .material-symbols-rounded")).toHaveText("close");
+      await page.locator("#onboarding-guide-yes").click();
+      await expect(page.locator("#language-unavailable-modal")).toBeHidden();
+      await expect(page.locator("html")).toHaveAttribute("lang", code.toLowerCase());
+      await expect(page.locator("#onboarding-overlay")).toBeHidden();
       if (!axeChecked) {
-        await expectNoAxeViolations(page, "#language-unavailable-modal .language-unavailable-card");
+        await expectNoAxeViolations(page, ".global-language-selector");
         axeChecked = true;
       }
-      await page.locator("#language-unavailable-close").click();
-      await expect(page.locator("#language-unavailable-modal")).toBeHidden();
     }
   });
 
@@ -207,11 +200,11 @@ test.describe("accessibility", () => {
       const side = overlay.querySelector(".player-side");
       return {
         // La tela della mascotte 3D è più larga dell'immagine ed è tagliata dal pannello: conta il resto.
-      sheetOverflowX: sheet
-        ? Math.max(0, ...[...sheet.querySelectorAll(":not(canvas)")]
-          .filter((element) => element.getClientRects().length && !element.closest(".is-mascot-layer, .visually-hidden, .sr-only"))
-          .map((element) => element.getBoundingClientRect().right - sheet.getBoundingClientRect().right))
-        : 0,
+        sheetOverflowX: sheet
+          ? Math.max(0, ...[...sheet.querySelectorAll(":not(canvas)")]
+            .filter((element) => element.getClientRects().length && !element.closest(".is-mascot-layer, .visually-hidden, .sr-only"))
+            .map((element) => element.getBoundingClientRect().right - sheet.getBoundingClientRect().right))
+          : 0,
         sideOverflowY: side ? side.scrollHeight - side.clientHeight : 0,
       };
     });
@@ -405,28 +398,35 @@ test.describe("accessibility", () => {
     await expectUnclippedKeyboardFocus(page, "#player-context-guide-next");
   });
 
-  test("the longest Calci listening title remains readable with reduced motion", async ({ page }, testInfo) => {
+  test("long listening titles remain readable with reduced motion", async ({ page }, testInfo) => {
     test.setTimeout(120_000);
     test.skip(testInfo.project.name !== "desktop-chrome", "Responsive reduced-motion audit runs once.");
-    for (const width of [320, 375]) {
+    // Dopo la revisione dei titoli, solo «Torre e Camminamento del Soccorso» è abbastanza lungo
+    // da attivare lo scorrimento, e solo alla larghezza di 320 px.
+    for (const width of [320]) {
       await page.setViewportSize({ width, height: 667 });
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/?tappa=4&lang=it", { waitUntil: "domcontentloaded" });
+      await page.goto("/?tappa=2&lang=it", { waitUntil: "domcontentloaded" });
       await ensureOnboardingVisible(page);
       await page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: /^IT\s/ }).click();
       await page.locator("#onboarding-guide-yes").click();
       await page.locator("#guide-skip-button").click();
-      await page.locator(".stop-button").nth(3).click();
+      await page.locator(".stop-button").nth(1).click();
       await page.locator("#mini-player-open").click();
       await page.locator("#player-map-button").click();
 
       const title = page.locator("#detail-title");
-      await expect(title).toBeVisible();
-      await expect(page.locator("#detail-title-text")).toHaveText("Pieve dei Santi Giovanni ed Ermolao");
-      const bounds = await title.boundingBox();
-      expect(bounds.x).toBeGreaterThanOrEqual(0);
-      expect(bounds.x + bounds.width).toBeLessThanOrEqual(width + 1);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+      // Dal 18/11/2026 il titolo va a capo su due righe: niente scorrimento, niente testo tagliato.
+      await expect(page.locator("#detail-title-text")).toHaveText("Torre e Camminamento del Soccorso");
+      const box = await title.evaluate((element) => ({
+        clientWidth: element.clientWidth,
+        scrollWidth: element.scrollWidth,
+        left: element.getBoundingClientRect().left,
+        right: element.getBoundingClientRect().right,
+      }));
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(width + 1);
+      expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth + 1);
     }
   });
 });

@@ -4,9 +4,9 @@ const fakeEndpoint = "https://script.google.com/macros/s/TEST/exec";
 
 async function openWithEndpoint(page) {
   await page.addInitScript((endpoint) => {
-    window.__calciEmailEndpoint = endpoint;
+    window.__vicopisanoEmailEndpoint = endpoint;
     if (!sessionStorage.getItem("email-test-init")) {
-      localStorage.removeItem("calci-email-step-done");
+      localStorage.removeItem("vicopisano-email-step-done");
       sessionStorage.setItem("email-test-init", "1");
     }
   }, fakeEndpoint);

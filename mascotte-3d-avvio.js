@@ -2,7 +2,7 @@
    Se il 3D tarda, dopo poco compare l'immagine. Gira prima del resto della pagina: non importa nulla. */
 (function () {
   var radice = document.documentElement;
-  var v = "?v=20261229-ufficiale";
+  var v = "?v=" + (radice.dataset.vMascotte || "");
   var ridotto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (ridotto || !window.WebGL2RenderingContext || (navigator.connection && navigator.connection.saveData) || navigator.deviceMemory <= 2) return;
   [["modulepreload", "three-ridotto.js"], ["modulepreload", "bocca-disegnata.js"], ["preload", "mascotte.glb"]].forEach(function (x) {
