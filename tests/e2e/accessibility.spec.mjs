@@ -269,6 +269,9 @@ test.describe("accessibility", () => {
     const italian = page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: /^IT\s/ });
     await italian.focus();
     await page.keyboard.press("Enter");
+    // Da tastiera: la domanda sulla guida riceve subito il focus su «Sì».
+    await expect(page.locator("#onboarding-guide-yes")).toBeFocused();
+    await page.keyboard.press("Enter");
     await expect(page.locator("#guide-layer")).toBeVisible();
 
     await page.locator("#guide-skip-button").focus();
