@@ -962,7 +962,6 @@ async function avvia() {
   if (fermo) return;
   pagina.classList.add("mascotte-3d");
   pagina.classList.remove("arrivo-3d");
-  liberaSpillo();
   pulsantiLis();
   requestAnimationFrame(ciclo);
   if (entrata === null) window.setTimeout(() => !parla() && fai("saluto"), 700);
@@ -971,7 +970,8 @@ async function avvia() {
 /* Mappa sul telefono: la mascotte è grande e il pannello copre il fondo. Prima di ogni spostamento l'inquadratura
    si corregge perché lo spillo della tappa in ascolto resti nell'area libera, a destra della mascotte. */
 function liberaSpillo() {
-  if (typeof map === "undefined" || typeof tappe === "undefined" || typeof clampMapCameraCenter !== "function") return;
+  if (typeof tappe === "undefined" || typeof clampMapCameraCenter !== "function") return;
+  if (typeof map === "undefined" || !map?.flyTo) return void setTimeout(liberaSpillo, 300); // la mappa non è ancora pronta
   const pannello = document.querySelector("#player-overlay .player-sheet");
   const guida = document.querySelector(".map-explore-mascot");
   const didascalia = document.getElementById("map-live-caption");
@@ -1023,6 +1023,8 @@ function liberaSpillo() {
   document.addEventListener("play", controlla, true);
   window.addEventListener("resize", controlla);
 }
+
+liberaSpillo(); // serve anche quando la mascotte resta un'immagine
 
 /* L'immagine ferma torna subito visibile se il 3D non parte. */
 const mostraFerma = () => {
