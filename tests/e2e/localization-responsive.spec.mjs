@@ -11,10 +11,9 @@ import {
   stopButton,
   watchClass,
 } from "./helpers.mjs";
+import { attive } from "./sito.mjs";
 
-// Only Italian is currently available. The other language buttons intentionally
-// open the unavailable-language modal and are covered by accessibility tests.
-const languageChecks = ["it"];
+const languageChecks = attive(["it", "en", "de", "fr", "es", "pt", "ru"]);
 
 for (const code of languageChecks) {
   test(`interface localization is complete in ${languageNames[code]}`, async ({ page }, testInfo) => {

@@ -1,248 +1,16 @@
-const tappe = [
-  {
-    "numero": 1,
-    "titolo": "Certosa Monumentale di Calci",
-    "latitudine": 43.721944,
-    "longitudine": 10.522778,
-    "fileAudio": "audio/it/01_certosa_calci.mp3",
-    "audioDisponibile": true,
-    "audioVarianti": [
-      {
-        "codice": "IT",
-        "lingua": "Italiano",
-        "bandiera": "🇮🇹",
-        "fileAudio": "audio/it/01_certosa_calci.mp3",
-        "audioDisponibile": true,
-        "trascrizione": "Benvenuti alla Certosa di Calci. Io sono Bruno e, come forse avrete intuito dall’abito, sono un monaco certosino. Questa, da sempre, è casa mia. Prima di raccontarvi cosa c’è all’interno, date un’occhiata al complesso davanti a voi. La Certosa ha quasi due volti. La facciata più bassa era quella dei luoghi aperti anche a chi viveva nella valle: la farmacia, il parlatorio, la cappella. Oltre la corte si alza invece la facciata della chiesa, rivestita di marmo bianco. Da qui si capisce già che la Certosa non era separata completamente da Calci: c’erano spazi per il silenzio dei monaci e altri in cui il monastero incontrava il paese. La Certosa fu fondata nel Trecento. Da allora è cresciuta, si è trasformata, ha accolto generazioni di monaci. Dietro questa facciata ci sono chiostri, cappelle, celle, un refettorio. Luoghi costruiti per una vita scandita dalla preghiera, dal lavoro e dal silenzio. Sul silenzio, vi assicuro, siamo piuttosto preparati. Nel chiostro grande si affacciavano quindici celle. Una si può visitare: se entrate, potrete vedere da vicino com’era organizzata quella parte della vita certosina. Il refettorio racconta invece il momento della vita comune. Sono ambienti diversi, e visitarli aiuta a capire meglio una giornata qui dentro di quanto possa fare una semplice occhiata alla facciata. Oggi la Certosa ospita due musei, di cui vado molto fiero. Nel Museo Nazionale della Certosa Monumentale potete visitare gli ambienti della nostra vita di monaci e ammirare le opere che abbiamo custodito. C’è anche la Bibbia di Calci: quattro volumi miniati nel 1168. Pensate a quante mani sono servite per scrivere e decorare quelle pagine. Il Museo di Storia Naturale dell’Università di Pisa occupa invece parte degli antichi spazi di lavoro del monastero. Vi aspettano fossili, minerali, animali, la Galleria dei Cetacei e un grande acquario d’acqua dolce. Pensate: la galleria dove oggi sono esposti gli scheletri delle balene era un fienile aperto, usato per far essiccare il raccolto. È una trasformazione che mi sorprende ogni volta che la racconto. Se non ci siete ancora entrati, vi consiglio di tornarci: sarebbe un peccato lasciare Calci senza aver visto cosa c’è oltre queste mura. Io qui, però, ho già visto tutto. O almeno… tutto quello che si può vedere dentro queste mura. Calci la conosco attraverso i libri: ne ho studiato i luoghi, le storie, le persone. Ma non l’ho mai vista da vicino, camminandoci in mezzo. Oggi voglio fare un passo oltre queste mura. Ho deciso di uscire e, già che ci siete, potreste venire con me."
-      }
-    ],
-    "durata": "",
-    "descrizione": "Benvenuti alla Certosa di Calci. Io sono Bruno e, come forse avrete intuito dall’abito, sono un monaco certosino. Questa, da sempre, è casa mia. Prima di raccontarvi cosa c’è all’interno, date un’occhiata al complesso davanti a voi. La…"
-  },
-  {
-    "numero": 2,
-    "titolo": "Via Roma",
-    "latitudine": 43.724042,
-    "longitudine": 10.517819,
-    "fileAudio": "audio/it/02_via_roma.mp3",
-    "audioDisponibile": true,
-    "audioVarianti": [
-      {
-        "codice": "IT",
-        "lingua": "Italiano",
-        "bandiera": "🇮🇹",
-        "fileAudio": "audio/it/02_via_roma.mp3",
-        "audioDisponibile": true,
-        "trascrizione": "Questa è Via Roma, una delle strade più importanti del paese. Attraversa il centro di Calci e collega la Certosa alla Pieve, che incontreremo più avanti. Io, finora, l’avevo percorsa soltanto sulle mappe. Fermiamoci un momento. Voltatevi e guardate il profilo dei monti. Cercate quella cima che sporge dal crinale. La vedete? È la Verruca. Si chiama così proprio per la sua forma: quella sporgenza ricorda una verruca. Il nome non sarà poetico, ma è facile da ricordare. Forse a occhio nudo non si vede, ma sulla sommità si trova una fortezza. Da lassù si poteva controllare la pianura, la valle dell’Arno e le vie d’accesso a Pisa. Per la Repubblica pisana era un punto di osservazione e di difesa così importante da essere chiamato l’occhio dei Pisani. Questa rocca ha una storia molto più lunga della mia Certosa: compare già in un documento del 996. Nei secoli successivi fu contesa nelle guerre tra Pisa e Firenze. Se osservate di nuovo la cima, pensate alla differenza tra il nostro sguardo e quello di chi doveva difenderla. Per noi è un profilo nel paesaggio; da lassù la vista sulla pianura aveva un valore strategico. Sul versante che conduce verso la Verruca si trova anche il Convento di Sant’Agostino di Nicosia. Il nome viene da lontano: Ugo da Fagiano, già vescovo di Nicosia a Cipro, ne promosse la fondazione nel 1264. Una città del Mediterraneo ha lasciato così il proprio nome su un luogo di questa valle. E nei pressi del convento si trovano ancora tracce dei punti in cui si estraeva la pietra per le macine dei mulini e dei frantoi. Siamo partiti guardando una fortezza, e siamo già arrivati alle macine: Calci ha questo modo di collegare storie che sembrano lontane. Noi oggi non saliremo fin lassù. Se vi piace camminare, però, i sentieri sui versanti della Verruca meritano un’escursione a parte. A me piacerebbe farla un giorno e fermarmi in alto per una pausa di silenzio. Immagino che guardare la valle da lassù aiuti a trovare un po’ di pace. Per ora continuiamo lungo Via Roma. Fra poco ci fermeremo su un ponte: lì incontreremo qualcosa che ha avuto un ruolo altrettanto importante nella storia di Calci, ma che scorre molto più in basso."
-      }
-    ],
-    "durata": "",
-    "descrizione": "Questa è Via Roma, una delle strade più importanti del paese. Attraversa il centro di Calci e collega la Certosa alla Pieve, che incontreremo più avanti. Io, finora, l’avevo percorsa soltanto sulle mappe. Fermiamoci un momento. Voltatevi e…"
-  },
-  {
-    "numero": 3,
-    "titolo": "Ponte sulla Zambra",
-    "latitudine": 43.725596,
-    "longitudine": 10.513961,
-    "fileAudio": "audio/it/03_ponte_zambra.mp3",
-    "audioDisponibile": true,
-    "audioVarianti": [
-      {
-        "codice": "IT",
-        "lingua": "Italiano",
-        "bandiera": "🇮🇹",
-        "fileAudio": "audio/it/03_ponte_zambra.mp3",
-        "audioDisponibile": true,
-        "trascrizione": "Fermiamoci sul ponte. Guardate l’acqua sotto di noi. Questa è una delle Zambre, i torrenti che attraversano il territorio di Calci. I due corsi principali sono la Zambra di Castelmaggiore e la Zambra di Montemagno. Più a valle le loro acque si uniscono e raggiungono l’Arno. Nei libri che ho letto su Calci, l’acqua tornava continuamente. E non perché si limitasse ad attraversare la valle: per secoli lavorava. E lavorava parecchio. I calcesani la raccoglievano e la guidavano in canali costruiti apposta. Uno di questi era chiamato Aldio: portava l’acqua alle ruote dei mulini e dei frantoi. L’acqua scendeva, la ruota girava, le macine trasformavano il grano in farina. Altrove si lavoravano le olive. Poi l’acqua riprendeva il suo corso e poteva mettere in moto un’altra ruota, più a valle. Provate un secondo a pensare a questa strada quando quei luoghi erano ancora al lavoro. Al rumore del torrente si aggiungevano quello delle ruote, delle macine, delle persone che entravano e uscivano dagli opifici. A metà Ottocento, in appena cinque chilometri, il sistema dell’Aldio alimentava 124 opifici idraulici. Capite perché Calci era conosciuta come il paese dei cento mulini? E oggi? Dove sono finiti tutti quei mulini? Perché, guardandoci intorno, non ne vediamo cento? Molti edifici sono cambiati; altri non esistono più. Qualcuno, però, conserva ancora le tracce di quel lavoro. Il Mulino Gangalandi, verso Castelmaggiore, è documentato almeno dal 1521 e rimase in attività fino al 1949. All’interno si conservano macine e ingranaggi. Non fa parte della nostra passeggiata, ma si può visitare su prenotazione. Tra una liturgia delle ore e l’altra, prima o poi, vorrei andarci anch’io. E se vi state chiedendo che fine abbia fatto, per i calcesani, quella storia di mugnai e macine… tenete la domanda. Più avanti vi porterò in una piazza dove non l’hanno dimenticata affatto. Vedrete. Adesso raggiungiamo la Pieve. Ne ho letto moltissimo e, lo ammetto, sono curioso di vederla da vicino."
-      }
-    ],
-    "durata": "",
-    "descrizione": "Fermiamoci sul ponte. Guardate l’acqua sotto di noi. Questa è una delle Zambre, i torrenti che attraversano il territorio di Calci. I due corsi principali sono la Zambra di Castelmaggiore e la Zambra di Montemagno. Più a valle le loro acque…"
-  },
-  {
-    "numero": 4,
-    "titolo": "Pieve dei Santi Giovanni ed Ermolao",
-    "latitudine": 43.726188,
-    "longitudine": 10.512938,
-    "fileAudio": "audio/it/04_pieve.mp3",
-    "audioDisponibile": true,
-    "audioVarianti": [
-      {
-        "codice": "IT",
-        "lingua": "Italiano",
-        "bandiera": "🇮🇹",
-        "fileAudio": "audio/it/04_pieve.mp3",
-        "audioDisponibile": true,
-        "trascrizione": "La Pieve. Devo ammettere che questo è uno dei luoghi che aspettavo di vedere più degli altri. Ne ho letto la storia, studiato le forme, incontrato il suo nome in più di un documento. E ora, finalmente, è qui davanti a me. E poi c’è un dettaglio che, da certosino, devo riconoscere. Mi costa un po’ dirlo, ma… la Pieve dei Santi Giovanni ed Ermolao è più antica della mia amata Certosa. Quando la Certosa ancora non esisteva, qui si pregava già da secoli. La Pieve risale alla fine dell’XI secolo. Guardate la facciata: le pietre di colori diversi, gli archetti, le forme che richiamano il romanico pisano. Calci era legata a Pisa, ma questa chiesa aveva soprattutto un compito vicino alla vita della valle. Era il punto di riferimento religioso di tutto il territorio circostante. Non era soltanto la chiesa del centro. Da qui dipendevano chiese più piccole sparse nel territorio; qui arrivavano persone che abitavano in nuclei distinti della valle. Il legame con Pisa andava anche oltre l’architettura. Dai boschi di questi monti proveniva legname destinato ai cantieri navali pisani. Alcune delle navi che prendevano il mare cominciavano, almeno in parte, proprio con alberi cresciuti quassù. La parola pieve ci dà un altro indizio sul ruolo della chiesa. Qui si amministrava il battesimo. Se potete entrare, cercate il fonte battesimale nella navata sinistra: è ricavato da un grande blocco di pietra e sul davanti mostra il Battesimo di Gesù. Pensate a quanti secoli sono passati da quando fu realizzato. Le persone, le case e le strade attorno alla Pieve sono cambiate; quel fonte è ancora qui. Qui sono custodite anche le reliquie di Sant’Ermolao, patrono di Calci. Giunsero nella Pieve all’inizio del XII secolo e il suo culto è rimasto vivo nella valle. Un tempo, per la sua festa, i contadini portavano a benedire i prodotti della terra e l’olio. È una di quelle storie in cui la vita religiosa e quella quotidiana del paese si incontrano. Prima di andar via, vi lascio un dettaglio. Nella Pieve c’era un tempo un pulpito di legno, demolito nel 1954. Fra le sue decorazioni comparivano tre piedi calzati. Non cercatelo all’interno: non c’è più. Ricordate soltanto quei tre calzari; ci serviranno più avanti. Alla prossima tappa proveremo a rispondere a una domanda apparentemente semplicissima: perché Calci si chiama Calci? Vi anticipo soltanto una cosa: la risposta è molto meno semplice della domanda."
-      }
-    ],
-    "durata": "",
-    "descrizione": "La Pieve. Devo ammettere che questo è uno dei luoghi che aspettavo di vedere più degli altri. Ne ho letto la storia, studiato le forme, incontrato il suo nome in più di un documento. E ora, finalmente, è qui davanti a me. E poi c’è un…"
-  },
-  {
-    "numero": 5,
-    "titolo": "Palazzo Comunale",
-    "latitudine": 43.72575,
-    "longitudine": 10.515601,
-    "fileAudio": "audio/it/05_palazzo_comunale.mp3",
-    "audioDisponibile": true,
-    "audioVarianti": [
-      {
-        "codice": "IT",
-        "lingua": "Italiano",
-        "bandiera": "🇮🇹",
-        "fileAudio": "audio/it/05_palazzo_comunale.mp3",
-        "audioDisponibile": true,
-        "trascrizione": "Siamo davanti al Palazzo Comunale. Alzate lo sguardo verso lo stemma sulla facciata. I tre piedi calzati di cui vi ho parlato alla Pieve sono qui. Quando si dovette scegliere un simbolo per il Comune, i calcesani ripresero proprio quell’immagine. La proposta suscitò anche obiezioni: Bonaini e Passerini, consultati sulla scelta dello stemma, non ne erano convinti. Alla fine, però, i tre calzari rimasero. È una scelta che suscita subito una domanda: che rapporto hanno quei calzari con il nome Calci? Qui il latino dovrebbe venirmi in aiuto. Calceus significa “calzare” e, secondo una delle interpretazioni tramandate, il nome del paese sarebbe legato a calzature prodotte per i soldati romani. Il Comune ricorda anche un’altra ipotesi, che guarda ai Calcidesi, arrivati dalla città greca di Calcide. Tre calzari nello stemma e una parola latina che significa “calzare”: lo so, sembrerebbe una soluzione perfetta. Quando l’ho letta per la prima volta, ho pensato anch’io di aver trovato la risposta. Poi ho incontrato le altre interpretazioni. Mi piacerebbe aprire uno dei miei libri e trovarci una risposta definitiva, ma le origini di un nome antico non sono sempre così semplici. Possiamo raccontare queste interpretazioni per quello che sono: modi diversi in cui, nel tempo, si è provato a spiegare Calci. E dunque, qual è la risposta giusta? Non lo so. Sì, lo ammetto: Padre Bruno, monaco certosino e conoscitore del latino, non sa darvi una risposta precisa. C’è poi una frase latina legata al Comune che voglio condividere con voi: “Viret semperque virebit”. Significa “Verdeggia, e sempre verdeggerà”. Tenetela a mente. Quando guarderemo il Monte Serra, quelle parole avranno un peso diverso. Per adesso restiamo qui, in Piazza Garibaldi. Abbiamo guardato il Palazzo; ora facciamo qualche passo indietro e guardiamo la piazza."
-      }
-    ],
-    "durata": "",
-    "descrizione": "Siamo davanti al Palazzo Comunale. Alzate lo sguardo verso lo stemma sulla facciata. I tre piedi calzati di cui vi ho parlato alla Pieve sono qui. Quando si dovette scegliere un simbolo per il Comune, i calcesani ripresero proprio…"
-  },
-  {
-    "numero": 6,
-    "titolo": "Piazza Garibaldi",
-    "latitudine": 43.725658,
-    "longitudine": 10.515502,
-    "fileAudio": "audio/it/06_piazza_garibaldi.mp3",
-    "audioDisponibile": true,
-    "audioVarianti": [
-      {
-        "codice": "IT",
-        "lingua": "Italiano",
-        "bandiera": "🇮🇹",
-        "fileAudio": "audio/it/06_piazza_garibaldi.mp3",
-        "audioDisponibile": true,
-        "trascrizione": "I mulini di un tempo quasi non si vedono più, ma il paese non ha dimenticato le proprie origini. Sul ponte vi ho raccontato dell’acqua portata alle ruote, delle macine e delle persone che ci lavoravano. Qui, durante il Gioco del Mulino, le macine tornano al centro della vita di Calci. La sfida nasce nel 1982, si tiene ogni anno a settembre e richiama anche un altro legame con Pisa: la partecipazione dei calcesani al Gioco del Ponte. A Pisa la sfida si svolge sul ponte; qui si è scelto qualcosa che appartenesse alla storia della valle. Le macine, naturalmente. A sfidarsi sono gli otto rioni di Calci: Castelmaggiore–Tre Colli, Pontegrande, Castello, Pieve, Gabella, Corte, Nicosia e Montemagno–San Lorenzo. Sono nomi di luoghi della valle; alcuni sono ben oltre la passeggiata che abbiamo fatto oggi. Per il gioco, però, si ritrovano tutti in questa piazza. Per un giorno non sono soltanto parti dello stesso paese: diventano avversari. Ogni rione schiera tre mugnai. Alle macine di pietra verrucana vengono fissate lunghe stanghe. Due squadre si affrontano spingendo in direzioni opposte: una riesce ad avanzare, l’altra è costretta ad arretrare. Quando una squadra cede, arriva uno spruzzo di farina a segnare la sconfitta. Ai vincitori va la Fama Alata: un trofeo che raffigura la Fama, figura alata scelta come insegna della Compagnia di Calci al Gioco del Ponte. Adesso sì che posso rispondere alla domanda lasciata in sospeso sul ponte. Le macine non producono più farina, ma i calcesani hanno trovato un modo per riportarle in piazza, insieme ai nomi dei rioni e alla rivalità fra le squadre. Una tradizione nata dal lavoro è diventata una festa che coinvolge tutto il paese. Quando c’è il gioco, questa piazza si riempie di persone, bandiere, voci. Sul ponte abbiamo provato a immaginare il rumore dei vecchi mulini; qui quella storia si può ancora sentire, anche se ha preso una forma completamente diversa. Per l’ultima tappa, non dovremo guardare una chiesa, un ponte o uno stemma. Alziamo lo sguardo verso il monte."
-      }
-    ],
-    "durata": "",
-    "descrizione": "I mulini di un tempo quasi non si vedono più, ma il paese non ha dimenticato le proprie origini. Sul ponte vi ho raccontato dell’acqua portata alle ruote, delle macine e delle persone che ci lavoravano. Qui, durante il Gioco del Mulino, le…"
-  },
-  {
-    "numero": 7,
-    "titolo": "Punto di ascolto da definire",
-    "latitudine": 43.7257,
-    "longitudine": 10.5159,
-    "fileAudio": "audio/it/07_monte_serra.mp3",
-    "audioDisponibile": true,
-    "audioVarianti": [
-      {
-        "codice": "IT",
-        "lingua": "Italiano",
-        "bandiera": "🇮🇹",
-        "fileAudio": "audio/it/07_monte_serra.mp3",
-        "audioDisponibile": true,
-        "trascrizione": "Il nostro percorso finisce qui. Per quest’ultima tappa non ho un monumento da indicarvi. Vi chiedo soltanto di alzare lo sguardo. Quello davanti a voi è il Monte Serra, la cima più alta dei Monti Pisani. Dalla Certosa l’ho sempre avuto davanti agli occhi. Oggi, dopo aver attraversato Calci, riesco a riconoscere un po’ meglio ciò che c’è fra queste strade e i suoi versanti: i torrenti che scendono verso la valle, gli oliveti, i borghi, i sentieri. La nostra passeggiata è rimasta nel centro del paese, ma Calci prosegue molto oltre. A Tre Colli si trova la chiesa di San Bartolomeo, oggi Santuario della Madonna delle Grazie, con la sua facciata romanica e le vetrate. A San Bernardo, la chiesa dei Santi Iacopo e Verano conserva la memoria di un antico luogo di vita eremitica. Sono luoghi da scoprire in un’altra uscita. Sul Serra ci sono anche molti sentieri e itinerari da esplorare. Prima, però, voglio tornare al motto del Comune di cui vi ho parlato davanti al Palazzo Comunale: Viret semperque virebit. “Verdeggia, e sempre verdeggerà.” La sera del 24 settembre 2018 un grande incendio attraversò i versanti del Monte Pisano. Il fuoco percorse più di mille ettari e cambiò il paesaggio sopra Calci. Quei numeri, però, dicono soltanto una parte di ciò che significò per chi abita qui. Il monte non è soltanto lo sfondo del paese: dalle sue pendici scende l’acqua di cui abbiamo parlato sul ponte; sui suoi versanti sono cresciuti boschi, oliveti e luoghi che fanno parte della vita della valle. Il paesaggio portò a lungo i segni del fuoco e, in parte, li porta ancora. Per questo il motto, qui, non mi sembra una frase da pronunciare alla leggera. Mi fa pensare alle persone che hanno continuato a prendersi cura del monte e al verde che, stagione dopo stagione, è tornato a crescere. Quando siamo partiti vi ho detto che dentro la Certosa avevo già visto tutto. Fuori, Calci la conoscevo soprattutto attraverso le storie che avevo studiato. Oggi ho visto quei luoghi uno dopo l’altro, camminando insieme a voi. Leggere la storia di un posto è una cosa; attraversarlo è tutt’altra esperienza. Io adesso, però, devo rientrare nella mia amata Certosa. Sono pur sempre un certosino, e per oggi mi sono allontanato abbastanza. Voi potete restare ancora un po’. Se avete tempo, fermatevi per un pasto, provate i prodotti locali, portate a casa l’olio di questa valle. Oppure scegliete uno dei percorsi che salgono verso il monte. Io, la prossima volta che uscirò, avrò già qualche idea su dove andare."
-      }
-    ],
-    "durata": "",
-    "descrizione": "Il nostro percorso finisce qui. Per quest’ultima tappa non ho un monumento da indicarvi. Vi chiedo soltanto di alzare lo sguardo. Quello davanti a voi è il Monte Serra, la cima più alta dei Monti Pisani. Dalla Certosa l’ho sempre avuto…"
+// Codice comune a tutti i siti dei Comuni. NON si modifica qui: la fonte è il repo di Vicopisano (vedi SITO_COMUNE.md).
+// Ciò che cambia da un Comune all'altro sta in tp-sito.js, comune.js, sito.json e nel tema.
+const COMUNE_SLUG = (window.TP_SITE && window.TP_SITE.slug) || "comune";
+const COMUNE_NOME = (window.TP_SITE && window.TP_SITE.name) || "";
+const NARRATORE = (window.TP_SITE && window.TP_SITE.narrator) || "La mascotte";
+function risolviNomeComune(o) {
+  for (const k in o) {
+    const v = o[k];
+    if (typeof v === "string") o[k] = v.split("{comune}").join(COMUNE_NOME).split("{tappe}").join(String(tappe.length));
+    else if (v && typeof v === "object") risolviNomeComune(v);
   }
-];
-
-// Stable map camera presets// Stable map camera presets keep marker taps deterministic, even when the map
-// was previously very wide or already zoomed in. Coordinates are intentionally
-// fixed per stop so each first view can be tuned without depending on Leaflet's
-// bounds correction.
-const mapCameraPresets = {
-  "1": {
-    "firstTap": {
-      "center": [
-        43.721944,
-        10.522778
-      ],
-      "zoom": 16.8
-    }
-  },
-  "2": {
-    "firstTap": {
-      "center": [
-        43.724042,
-        10.517819
-      ],
-      "zoom": 17.2
-    }
-  },
-  "3": {
-    "firstTap": {
-      "center": [
-        43.725596,
-        10.513961
-      ],
-      "zoom": 17.2
-    }
-  },
-  "4": {
-    "firstTap": {
-      "center": [
-        43.726188,
-        10.512938
-      ],
-      "zoom": 17.2
-    }
-  },
-  "5": {
-    "firstTap": {
-      "center": [
-        43.72575,
-        10.515601
-      ],
-      "zoom": 17.2
-    }
-  },
-  "6": {
-    "firstTap": {
-      "center": [
-        43.725658,
-        10.515502
-      ],
-      "zoom": 17.2
-    }
-  },
-  "7": {
-    "firstTap": {
-      "center": [
-        43.7257,
-        10.5159
-      ],
-      "zoom": 17.2
-    }
-  }
-};
-
-const stopDescriptions = {
-  "1": {
-    "IT": "Benvenuti alla Certosa di Calci. Io sono Bruno e, come forse avrete intuito dall’abito, sono un monaco certosino. Questa, da sempre, è casa mia. Prima di raccontarvi cosa c’è all’interno, date un’occhiata al complesso davanti a voi. La…"
-  },
-  "2": {
-    "IT": "Questa è Via Roma, una delle strade più importanti del paese. Attraversa il centro di Calci e collega la Certosa alla Pieve, che incontreremo più avanti. Io, finora, l’avevo percorsa soltanto sulle mappe. Fermiamoci un momento. Voltatevi e…"
-  },
-  "3": {
-    "IT": "Fermiamoci sul ponte. Guardate l’acqua sotto di noi. Questa è una delle Zambre, i torrenti che attraversano il territorio di Calci. I due corsi principali sono la Zambra di Castelmaggiore e la Zambra di Montemagno. Più a valle le loro acque…"
-  },
-  "4": {
-    "IT": "La Pieve. Devo ammettere che questo è uno dei luoghi che aspettavo di vedere più degli altri. Ne ho letto la storia, studiato le forme, incontrato il suo nome in più di un documento. E ora, finalmente, è qui davanti a me. E poi c’è un…"
-  },
-  "5": {
-    "IT": "Siamo davanti al Palazzo Comunale. Alzate lo sguardo verso lo stemma sulla facciata. I tre piedi calzati di cui vi ho parlato alla Pieve sono qui. Quando si dovette scegliere un simbolo per il Comune, i calcesani ripresero proprio…"
-  },
-  "6": {
-    "IT": "I mulini di un tempo quasi non si vedono più, ma il paese non ha dimenticato le proprie origini. Sul ponte vi ho raccontato dell’acqua portata alle ruote, delle macine e delle persone che ci lavoravano. Qui, durante il Gioco del Mulino, le…"
-  },
-  "7": {
-    "IT": "Il nostro percorso finisce qui. Per quest’ultima tappa non ho un monumento da indicarvi. Vi chiedo soltanto di alzare lo sguardo. Quello davanti a voi è il Monte Serra, la cima più alta dei Monti Pisani. Dalla Certosa l’ho sempre avuto…"
-  }
-};
-
-// Generato da scripts/genera-tracciato.mjs: non modificare a mano.
-// Correzioni in data/tracciato-vincoli.json, esito in data/tracciato-report.md.
-const routeGeoJson = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Tracciato pedonale generato da OSM","router":"https://routing.openstreetmap.de/routed-foot/route/v1/foot","generato":"2026-11-03T18:26:22.533Z"},"geometry":{"type":"LineString","coordinates":[[10.522778,43.721944],[10.522661,43.721933],[10.522673,43.721865],[10.522328,43.721828],[10.521838,43.721788],[10.520636,43.722456],[10.520597,43.722475],[10.520225,43.722677],[10.519085,43.723307],[10.518791,43.723467],[10.518106,43.723849],[10.517824,43.724004],[10.517819,43.724042],[10.517721,43.72406],[10.51741,43.724225],[10.516653,43.724649],[10.515742,43.725163],[10.515611,43.725233],[10.515487,43.725297],[10.51547,43.725306],[10.515449,43.72528],[10.515323,43.72535],[10.515177,43.72543],[10.514777,43.725651],[10.514736,43.725576],[10.514683,43.725481],[10.514548,43.725266],[10.514523,43.725288],[10.514502,43.725306],[10.514461,43.725335],[10.514423,43.725358],[10.514263,43.725436],[10.514026,43.725556],[10.513954,43.725588],[10.513961,43.725596],[10.513954,43.725588],[10.513848,43.725636],[10.513342,43.725827],[10.513365,43.725869],[10.513403,43.72592],[10.513445,43.72597],[10.513502,43.726027],[10.513448,43.726046],[10.513247,43.726121],[10.513238,43.726124],[10.513229,43.726127],[10.513218,43.726114],[10.513206,43.726105],[10.513187,43.726096],[10.513157,43.726096],[10.513117,43.726041],[10.513045,43.726063],[10.513023,43.726032],[10.513004,43.726039],[10.512739,43.726129],[10.512793,43.726229],[10.512938,43.726188],[10.512793,43.726229],[10.512867,43.726367],[10.51291,43.726449],[10.512964,43.726446],[10.513114,43.726409],[10.513271,43.726357],[10.513684,43.726229],[10.513744,43.726228],[10.51379,43.726207],[10.514095,43.726067],[10.514215,43.726004],[10.514235,43.725993],[10.514246,43.726008],[10.514381,43.725934],[10.514401,43.725931],[10.514497,43.725952],[10.514644,43.726107],[10.514662,43.726122],[10.514715,43.726178],[10.514752,43.726213],[10.515087,43.726082],[10.515115,43.726016],[10.515204,43.725948],[10.515446,43.725819],[10.515592,43.725741],[10.515601,43.72575],[10.515596,43.725739],[10.51551,43.725654],[10.515502,43.725658],[10.51551,43.725654],[10.515596,43.725739],[10.515767,43.725666],[10.515778,43.725662],[10.515837,43.725638],[10.515884,43.725706],[10.5159,43.7257]]}}]};
-
-const ROUTE_STOP_ANCHORS = new Map([[1,0],[2,12],[3,34],[4,56],[5,82],[6,85],[7,92]]);
-
-
-
+  return o;
+}
 const map = L.map("map", {
   scrollWheelZoom: true,
   attributionControl: false,
@@ -457,73 +225,39 @@ const playerSheet = document.querySelector(".player-sheet");
 
 const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 const DEFAULT_PLAYBACK_RATE = 1;
-// Da aggiornare ogni volta che cambiano audio, cue, trascrizioni o icone di blocco schermo:
-// senza una versione nuova, browser e Cloudflare possono servire per ore i file precedenti.
-const CONTENT_VERSION = "20261226-chiusura";
-const withContentVersion = (filePath) => `${filePath}?v=${CONTENT_VERSION}`;
-const TRANSITION_AUDIO_PATH = "audio/it/transition_between_stops.mp3";
-const TRANSITION_ARTWORK_PATH = "logo_calci.png?v=20261029-etichette";
-const TRANSITION_MOUTH_CUES_PATH = "audio/cues/transition_between_stops.json";
-const TRANSITION_TRANSCRIPT = {
-  "segments": [
-    {
-      "start": 0.03,
-      "end": 2.2,
-      "text": "Questa traccia fa parte dell'itinerario"
-    },
-    {
-      "start": 2.2,
-      "end": 4.52,
-      "text": "audio realizzato dal Comune di Calci."
-    },
-    {
-      "start": 4.86,
-      "end": 7.72,
-      "text": "Quando siete pronti, raggiungete la prossima tappa."
-    }
-  ]
-};
-// Tracce istituzionali con lo stemma di Calci: tra una tappa e l'altra, e alla fine del percorso.
-const TRANSITION_INTERLUDE = {
-  audioPath: TRANSITION_AUDIO_PATH,
-  mouthCuesPath: TRANSITION_MOUTH_CUES_PATH,
-  transcript: TRANSITION_TRANSCRIPT,
-  title: "In cammino verso la prossima tappa",
-};
-const CLOSING_INTERLUDE = {
-  audioPath: "audio/it/final_outro.mp3",
-  mouthCuesPath: "audio/cues/final_outro.json",
-  transcript: {
-    "segments": [
-      {
-        "start": 0.03,
-        "end": 2.08,
-        "text": "Questa traccia conclude l'itinerario"
-      },
-      {
-        "start": 2.08,
-        "end": 4.37,
-        "text": "audio realizzato dal Comune di Calci."
-      },
-      {
-        "start": 4.7,
-        "end": 6.83,
-        "text": "Grazie per aver camminato insieme a me."
-      },
-      {
-        "start": 7.16,
-        "end": 9.87,
-        "text": "Per conoscere altri percorsi e luoghi da visitare,"
-      },
-      {
-        "start": 9.98,
-        "end": 12.227,
-        "text": "rivolgetevi all'Ufficio Turismo del Comune."
-      }
-    ]
-  },
-  title: "Fine del percorso",
-};
+// Cambia quando si rifanno audio, sottotitoli o immagini di blocco schermo: senza una versione nuova,
+// browser e Cloudflare possono servire per ore i file precedenti. La calcola scripts/genera.mjs.
+const CONTENT_VERSION = document.documentElement.dataset.vContenuti || "";
+const withContentVersion = (filePath) => (!CONTENT_VERSION || filePath.includes("?") ? filePath : `${filePath}?v=${CONTENT_VERSION}`);
+const TRANSITION_ARTWORK_PATH = (window.TP_SITE && window.TP_SITE.logo) || "";
+
+// Sotto le tessere c'è una mappa ferma del percorso: resta visibile se OpenStreetMap non risponde o manca la rete,
+// e copre le righe chiare tra una tessera e l'altra. Si carica a pagina pronta, o subito se una tessera manca.
+const fallbackMapLayer = (() => {
+  if (typeof mappaDiRiserva === "undefined") return null;
+  map.createPane("riserva").style.zIndex = 150;
+  const layer = L.imageOverlay(withContentVersion(mappaDiRiserva.file), mappaDiRiserva.limiti, { pane: "riserva", interactive: false, alt: "" });
+  const show = () => { if (!map.hasLayer(layer)) layer.addTo(map); };
+  baseTileLayer.once("tileerror", show);
+  if (navigator.onLine) window.addEventListener("load", () => setTimeout(show, 2500));
+  else show();
+  return layer;
+})();
+
+// Narrations, subtitles and the two reusable interludes are supplied together.
+// A language is enabled only when its complete route has been prepared.
+const multilingualCatalog = window.TP_MULTILINGUAL || { tracks: [], interludes: {}, readyLanguages: [] };
+function isLanguageReady(code) {
+  return code === "IT" || multilingualCatalog.readyLanguages.includes(code);
+}
+let activeInterlude = null;
+function getInterlude(kind = "between") {
+  if (currentLanguage === "IT") return intermezziItaliani[kind] || null; // comune.js
+  return multilingualCatalog.interludes[currentLanguage]?.[kind] || null;
+}
+function getInterludeTitle() {
+  return activeInterlude?.title || "In cammino verso la prossima tappa";
+}
 // Rhubarb cues are already centred on the speech: on every Italian track the mouth
 // opens about 55 ms before the voice and closes about 65 ms after it (measured on
 // 559 phrase onsets), so no extra visual lead is added.
@@ -535,7 +269,6 @@ let audioPlayRequestToken = 0;
 let manuallyNavigatedFromAudio = null;
 let isTransitionAudioActive = false;
 let pendingTransitionStop = null;
-let activeInterlude = TRANSITION_INTERLUDE;
 let activeStopNumber = null;
 let currentLanguage = "IT";
 let overlayOpen = false;
@@ -579,50 +312,15 @@ let mobileTranscriptSource = null;
 const mapTranscriptCache = new Map();
 const mapCaptionPageCache = new WeakMap();
 
-const MAP_TRANSCRIPT_SOURCES = [
-  {
-    "stop": 1,
-    "language": "IT",
-    "audio": "audio/it/01_certosa_calci.mp3",
-    "source": "audio/transcripts/01_certosa_calci_it.json"
-  },
-  {
-    "stop": 2,
-    "language": "IT",
-    "audio": "audio/it/02_via_roma.mp3",
-    "source": "audio/transcripts/02_via_roma_it.json"
-  },
-  {
-    "stop": 3,
-    "language": "IT",
-    "audio": "audio/it/03_ponte_zambra.mp3",
-    "source": "audio/transcripts/03_ponte_zambra_it.json"
-  },
-  {
-    "stop": 4,
-    "language": "IT",
-    "audio": "audio/it/04_pieve.mp3",
-    "source": "audio/transcripts/04_pieve_it.json"
-  },
-  {
-    "stop": 5,
-    "language": "IT",
-    "audio": "audio/it/05_palazzo_comunale.mp3",
-    "source": "audio/transcripts/05_palazzo_comunale_it.json"
-  },
-  {
-    "stop": 6,
-    "language": "IT",
-    "audio": "audio/it/06_piazza_garibaldi.mp3",
-    "source": "audio/transcripts/06_piazza_garibaldi_it.json"
-  },
-  {
-    "stop": 7,
-    "language": "IT",
-    "audio": "audio/it/07_monte_serra.mp3",
-    "source": "audio/transcripts/07_monte_serra_it.json"
-  }
-];
+const MAP_TRANSCRIPT_SOURCES = tappe.map((tappa) => ({
+  stop: tappa.numero,
+  language: "IT",
+  audio: tappa.fileAudio,
+  source: tappa.fileAudio.replace("audio/it/", "audio/transcripts/").replace(".mp3", "_it.json"),
+}));
+MAP_TRANSCRIPT_SOURCES.push(...multilingualCatalog.tracks
+  .filter((track) => track.subtitleSource)
+  .map((track) => ({ stop: track.stop, language: track.code, audio: track.audio, source: track.subtitleSource })));
 let playerOpenTransitionTimer = null;
 let playerCloseTransitionTimer = null;
 let mapFullscreenLayoutTimer = null;
@@ -641,7 +339,7 @@ let mapSelectionTooltip = null;
 let mapSelectionTooltipFadeTimer = null;
 let mapSelectionTooltipCloseTimer = null;
 
-const MASCOT_ASSET_VERSION = "20261229-ufficiale";
+const MASCOT_ASSET_VERSION = document.documentElement.dataset.vMascotte || "";
 const MASCOT_FRAME_BASE_PATH = "assets/mascotte-mouth";
 const MASCOT_REST_FRAME = `${MASCOT_FRAME_BASE_PATH}/mascotte_B.webp?v=${MASCOT_ASSET_VERSION}`;
 const MASCOT_FRAME_PATHS = {
@@ -672,69 +370,28 @@ const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
 const mascotTapQuery = window.matchMedia("(max-width: 860px)");
 
 const siteLanguages = ["IT", "EN", "DE", "FR", "ES", "PT", "RU"];
-const LANGUAGE_STORAGE_KEY = "calci-language";
-const LAST_STOP_STORAGE_KEY = "calci-last-stop";
+const LANGUAGE_STORAGE_KEY = COMUNE_SLUG + "-language";
+const LAST_STOP_STORAGE_KEY = COMUNE_SLUG + "-last-stop";
 const WHITE_ARTWORK =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200"><rect width="1200" height="1200" fill="#f7f5ef"/><rect x="24" y="24" width="1152" height="1152" rx="48" fill="none" stroke="#dce4e7" stroke-width="18"/></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200"><rect width="1200" height="1200" fill="#ffffff"/><rect x="24" y="24" width="1152" height="1152" rx="48" fill="none" stroke="#edf0f2" stroke-width="18"/></svg>'
   );
-// Crediti delle foto delle tappe: stessi campi di Vicopisano (autore, fonte, url,
-// licenza, licenzaUrl, modificata). Vuoto finché non ci sono foto con licenza da citare.
-const creditiFoto = {};
-// Foto delle tappe sospese: tutte le tappe usano il riquadro neutro.
-// Per riattivarle, rimettere i percorsi in questa mappa.
-const STOP_ARTWORKS = {
-  1: "tappa_1_certosa.webp?v=20261223-foto",
-  2: "tappa_2_via_roma.webp?v=20261223-foto",
-  3: "tappa_3_ponte_zambra.webp?v=20261103-foto",
-  4: "tappa_4_pieve.webp?v=20261223-foto",
-  5: "tappa_5_palazzo_comunale.webp?v=20261224-ritocco",
-  6: "tappa_6_gioco_del_mulino.webp?v=20261103-foto",
-  7: "tappa_7_monte_serra.webp?v=20261103-foto",
-};
-
-const stopTitles = {
-  "1": {
-    "IT": "Certosa Monumentale di Calci"
-  },
-  "2": {
-    "IT": "Via Roma"
-  },
-  "3": {
-    "IT": "Ponte sulla Zambra"
-  },
-  "4": {
-    "IT": "Pieve dei Santi Giovanni ed Ermolao"
-  },
-  "5": {
-    "IT": "Palazzo Comunale"
-  },
-  "6": {
-    "IT": "Piazza Garibaldi"
-  },
-  "7": {
-    "IT": "Monte Serra"
-  }
-};
 
 const uiStrings = {
   IT: {
     prototype: "",
-    introLead: "Sono Padre Bruno.",
-    intro:
-      "Dalla Certosa alle vie di Calci, ti accompagnerò tra pievi, stemmi e racconti, tappa dopo tappa.",
     instructionsTitle: "Istruzioni",
     instructionsText:
-      "La mappa mostra l’intero percorso, con le tappe da 1 a 7. Puoi selezionare una tappa dalla lista oppure cliccare direttamente sulla mappa: il sito evidenzierà il punto scelto, centrerà la visuale e aprirà i contenuti dedicati.",
+      "La mappa mostra l’intero percorso, con le tappe da 1 a {tappe}. Puoi selezionare una tappa dalla lista oppure cliccare direttamente sulla mappa: il sito evidenzierà il punto scelto, centrerà la visuale e aprirà i contenuti dedicati.",
     routeTitle: "Tappe del percorso",
     stopLabel: "Tappa",
-    routeSubtitle: "7 punti di ascolto lungo il borgo.",
+    routeSubtitle: "{tappe} punti di ascolto lungo il borgo.",
     shareTitle: "Condividi con i tuoi amici",
     locateMe: "Trova la mia posizione",
     locatingMe: "Sto cercando la tua posizione...",
     locationFound: "Posizione trovata sulla mappa.",
-    locationOutsideRoute: "Sei fuori dall'area del percorso. Ti mostro le tappe di Calci.",
+    locationOutsideRoute: "Sei fuori dall'area del percorso. Ti mostro le tappe di {comune}.",
     geolocationUnsupported: "Geolocalizzazione non supportata da questo browser.",
     geolocationDenied: "Permesso posizione negato.",
     geolocationUnavailable: "Posizione non disponibile.",
@@ -748,7 +405,7 @@ const uiStrings = {
     audioUnavailable: "Audio non ancora disponibile",
     audioAvailableInLanguages: (count) => `Audio disponibile in ${count} lingue`,
     listAudioAvailableInLanguages: (count) => `${count} lingue disponibili`,
-    languageSelectorTitle: "Lingua disponibile per la Tappa 1",
+    languageSelectorTitle: "Lingua del percorso",
     descriptiveText: "Testo descrittivo",
     transcriptTitle: "Trascrizione",
     playerPrevious: "Torna alla tappa precedente",
@@ -783,11 +440,11 @@ const uiStrings = {
     firstStopPreview: "Torna alla prima tappa",
     openFirstStop: "Torna alla prima tappa",
     brandName: "Travel podcasting",
-    brandTag: "Comune di Calci",
+    brandTag: "Comune di {comune}",
     mainTitle: "Buondì!",
     mapStageNote: "Tocca i marker o usa le tappe sotto per aprire il player audio del percorso.",
-    highlightTitle: "Lorem ipsum",
-    highlightText: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    highlightTitle: "Durante l'ascolto",
+    highlightText: "La mappa resta al centro dell’esperienza, mentre il player fisso in basso ti accompagna durante l’ascolto senza interrompere la navigazione. Così puoi continuare a esplorare il percorso in modo semplice e intuitivo.",
     languageNames: {
       IT: "Italiano",
       EN: "Inglese",
@@ -800,20 +457,17 @@ const uiStrings = {
   },
   EN: {
     prototype: "",
-    introLead: "Lorem ipsum",
-    intro:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     instructionsTitle: "Instructions",
     instructionsText:
-      "The map shows the full route, with stops from 1 to 7. You can select a stop from the list or click directly on the map: the site will highlight the chosen point, center the view, and open the dedicated content.",
+      "The map shows the full route, with stops from 1 to {tappe}. You can select a stop from the list or click directly on the map: the site will highlight the chosen point, center the view, and open the dedicated content.",
     routeTitle: "Route Stops",
     stopLabel: "Stop",
-    routeSubtitle: "7 listening points in the village.",
+    routeSubtitle: "{tappe} listening points in the village.",
     shareTitle: "Share with your friends",
     locateMe: "Find my location",
     locatingMe: "Looking for your location...",
     locationFound: "Location found on the map.",
-    locationOutsideRoute: "You are outside the route area. Here are the stops in Calci.",
+    locationOutsideRoute: "You are outside the route area. Here are the stops in {comune}.",
     geolocationUnsupported: "Geolocation is not supported by this browser.",
     geolocationDenied: "Location permission denied.",
     geolocationUnavailable: "Location unavailable.",
@@ -827,7 +481,7 @@ const uiStrings = {
     audioUnavailable: "Audio not yet available",
     audioAvailableInLanguages: (count) => `Audio available in ${count} languages`,
     listAudioAvailableInLanguages: (count) => `${count} languages available`,
-    languageSelectorTitle: "Language available for Stop 1",
+    languageSelectorTitle: "Tour language",
     descriptiveText: "Descriptive text",
     transcriptTitle: "Transcript",
     playerPrevious: "Go to previous stop",
@@ -862,11 +516,11 @@ const uiStrings = {
     firstStopPreview: "Return to first stop",
     openFirstStop: "Return to first stop",
     brandName: "Travel podcasting",
-    brandTag: "Comune di Calci",
-    mainTitle: "Lorem ipsum",
+    brandTag: "Comune di {comune}",
+    mainTitle: "Buondì!",
     mapStageNote: "Touch the markers or use the stops below to open the route's audio player.",
-    highlightTitle: "Lorem ipsum",
-    highlightText: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    highlightTitle: "During listening",
+    highlightText: "The map stays at the center of the experience, while the fixed player at the bottom accompanies you during listening without interrupting navigation. That way you can keep exploring the route in a simple, intuitive way.",
     languageNames: {
       IT: "Italian",
       EN: "English",
@@ -879,20 +533,17 @@ const uiStrings = {
   },
   DE: {
     prototype: "",
-    introLead: "Lorem ipsum",
-    intro:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     instructionsTitle: "Anleitung",
     instructionsText:
-      "Die Karte zeigt die gesamte Route mit den Stationen 1 bis 7. Sie können eine Station aus der Liste wählen oder direkt auf die Karte klicken: Die Website hebt den gewählten Punkt hervor, zentriert die Ansicht und öffnet die zugehörigen Inhalte.",
+      "Die Karte zeigt die gesamte Route mit den Stationen 1 bis {tappe}. Sie können eine Station aus der Liste wählen oder direkt auf die Karte klicken: Die Website hebt den gewählten Punkt hervor, zentriert die Ansicht und öffnet die zugehörigen Inhalte.",
     routeTitle: "Stationen der Route",
     stopLabel: "Station",
-    routeSubtitle: "7 Hörstationen im Ort.",
+    routeSubtitle: "{tappe} Hörstationen im Ort.",
     shareTitle: "Teile es mit deinen Freunden",
     locateMe: "Meinen Standort finden",
     locatingMe: "Standort wird gesucht...",
     locationFound: "Standort auf der Karte gefunden.",
-    locationOutsideRoute: "Du bist außerhalb des Routenbereichs. Ich zeige dir die Stationen in Calci.",
+    locationOutsideRoute: "Du bist außerhalb des Routenbereichs. Ich zeige dir die Stationen in {comune}.",
     geolocationUnsupported: "Geolokalisierung wird von diesem Browser nicht unterstützt.",
     geolocationDenied: "Standortfreigabe verweigert.",
     geolocationUnavailable: "Standort nicht verfügbar.",
@@ -906,7 +557,7 @@ const uiStrings = {
     audioUnavailable: "Audio noch nicht verfügbar",
     audioAvailableInLanguages: (count) => `Audio in ${count} Sprachen verfügbar`,
     listAudioAvailableInLanguages: (count) => `${count} Sprachen verfügbar`,
-    languageSelectorTitle: "Verfügbare Sprache für Station 1",
+    languageSelectorTitle: "Sprache der Tour",
     descriptiveText: "Beschreibungstext",
     transcriptTitle: "Transkription",
     playerPrevious: "Zur vorherigen Station",
@@ -941,11 +592,11 @@ const uiStrings = {
     firstStopPreview: "Zur ersten Station zurück",
     openFirstStop: "Zur ersten Station zurück",
     brandName: "Travel podcasting",
-    brandTag: "Comune di Calci",
-    mainTitle: "Lorem ipsum",
+    brandTag: "Comune di {comune}",
+    mainTitle: "Buondì!",
     mapStageNote: "Tippen Sie auf die Marker oder nutzen Sie die Stationen unten, um den Audioplayer der Route zu öffnen.",
-    highlightTitle: "Lorem ipsum",
-    highlightText: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    highlightTitle: "Während des Hörens",
+    highlightText: "Die Karte bleibt das Zentrum des Erlebnisses, während der feste Player unten Sie beim Hören begleitet, ohne die Navigation zu unterbrechen. So können Sie die Route einfach und intuitiv weiter erkunden.",
     languageNames: {
       IT: "Italienisch",
       EN: "Englisch",
@@ -958,20 +609,17 @@ const uiStrings = {
   },
   FR: {
     prototype: "",
-    introLead: "Lorem ipsum",
-    intro:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     instructionsTitle: "Instructions",
     instructionsText:
       "La carte montre l’itinéraire complet de 1 à 7. Lorsque vous choisissez une étape, le site la met en évidence, centre la carte sur le point correspondant et ouvre les détails.",
     routeTitle: "Étapes du parcours",
     stopLabel: "Étape",
-    routeSubtitle: "7 points d’écoute dans le bourg.",
+    routeSubtitle: "{tappe} points d’écoute dans le bourg.",
     shareTitle: "Partagez avec vos amis",
     locateMe: "Trouver ma position",
     locatingMe: "Recherche de votre position...",
     locationFound: "Position trouvée sur la carte.",
-    locationOutsideRoute: "Vous êtes hors de la zone du parcours. Voici les étapes de Calci.",
+    locationOutsideRoute: "Vous êtes hors de la zone du parcours. Voici les étapes de {comune}.",
     geolocationUnsupported: "La géolocalisation n’est pas prise en charge par ce navigateur.",
     geolocationDenied: "Autorisation de localisation refusée.",
     geolocationUnavailable: "Position non disponible.",
@@ -985,7 +633,7 @@ const uiStrings = {
     audioUnavailable: "Audio pas encore disponible",
     audioAvailableInLanguages: (count) => `Audio disponible en ${count} langues`,
     listAudioAvailableInLanguages: (count) => `${count} langues disponibles`,
-    languageSelectorTitle: "Langue disponible pour l’étape 1",
+    languageSelectorTitle: "Langue du parcours",
     descriptiveText: "Texte descriptif",
     transcriptTitle: "Transcription",
     playerPrevious: "Revenir à l’étape précédente",
@@ -1020,11 +668,11 @@ const uiStrings = {
     firstStopPreview: "Retour à la première étape",
     openFirstStop: "Retour à la première étape",
     brandName: "Travel podcasting",
-    brandTag: "Comune di Calci",
-    mainTitle: "Lorem ipsum",
+    brandTag: "Comune di {comune}",
+    mainTitle: "Buondì!",
     mapStageNote: "Touchez les marqueurs ou utilisez les étapes ci-dessous pour ouvrir le lecteur audio du parcours.",
-    highlightTitle: "Lorem ipsum",
-    highlightText: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    highlightTitle: "Expérience plein écran",
+    highlightText: "La carte reste le cœur de l'expérience, tandis que le lecteur fixe en bas vous accompagne pendant l'écoute sans encombrer l'espace de navigation.",
     languageNames: {
       IT: "Italien",
       EN: "Anglais",
@@ -1037,20 +685,17 @@ const uiStrings = {
   },
   ES: {
     prototype: "",
-    introLead: "Lorem ipsum",
-    intro:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     instructionsTitle: "Instrucciones",
     instructionsText:
-      "El mapa muestra el recorrido completo del 1 al 7. Cuando eliges una etapa, el sitio la resalta, centra el mapa en el punto correspondiente y abre los detalles.",
+      "El mapa muestra el recorrido completo del 1 al {tappe}. Cuando eliges una etapa, el sitio la resalta, centra el mapa en el punto correspondiente y abre los detalles.",
     routeTitle: "Etapas del recorrido",
     stopLabel: "Etapa",
-    routeSubtitle: "7 puntos de escucha en el pueblo.",
+    routeSubtitle: "{tappe} puntos de escucha en el pueblo.",
     shareTitle: "Compártelo con tus amigos",
     locateMe: "Encontrar mi posición",
     locatingMe: "Buscando tu posición...",
     locationFound: "Posición encontrada en el mapa.",
-    locationOutsideRoute: "Estás fuera de la zona del recorrido. Te muestro las paradas de Calci.",
+    locationOutsideRoute: "Estás fuera de la zona del recorrido. Te muestro las paradas de {comune}.",
     geolocationUnsupported: "La geolocalización no es compatible con este navegador.",
     geolocationDenied: "Permiso de ubicación denegado.",
     geolocationUnavailable: "Posición no disponible.",
@@ -1064,7 +709,7 @@ const uiStrings = {
     audioUnavailable: "Audio aún no disponible",
     audioAvailableInLanguages: (count) => `Audio disponible en ${count} idiomas`,
     listAudioAvailableInLanguages: (count) => `${count} idiomas disponibles`,
-    languageSelectorTitle: "Idioma disponible para la Etapa 1",
+    languageSelectorTitle: "Idioma del recorrido",
     descriptiveText: "Texto descriptivo",
     transcriptTitle: "Transcripción",
     playerPrevious: "Volver a la etapa anterior",
@@ -1099,11 +744,11 @@ const uiStrings = {
     firstStopPreview: "Volver a la primera parada",
     openFirstStop: "Volver a la primera parada",
     brandName: "Travel podcasting",
-    brandTag: "Comune di Calci",
-    mainTitle: "Lorem ipsum",
+    brandTag: "Comune di {comune}",
+    mainTitle: "Buondì!",
     mapStageNote: "Toca los marcadores o usa las etapas a continuación para abrir el reproductor de audio de la ruta.",
-    highlightTitle: "Lorem ipsum",
-    highlightText: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    highlightTitle: "Experiencia a pantalla completa",
+    highlightText: "El mapa sigue siendo el corazón de la experiencia, mientras que el reproductor fijo en la parte inferior te acompaña durante la escucha sin restar espacio a la navegación.",
     languageNames: {
       IT: "Italiano",
       EN: "Inglés",
@@ -1116,20 +761,17 @@ const uiStrings = {
   },
   PT: {
     prototype: "",
-    introLead: "Lorem ipsum",
-    intro:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     instructionsTitle: "Instruções",
     instructionsText:
-      "O mapa mostra o percurso completo de 1 a 7. Quando você escolhe uma etapa, o site a destaca, centraliza o mapa no ponto correspondente e abre os detalhes.",
+      "O mapa mostra o percurso completo de 1 a {tappe}. Quando você escolhe uma etapa, o site a destaca, centraliza o mapa no ponto correspondente e abre os detalhes.",
     routeTitle: "Etapas do percurso",
     stopLabel: "Etapa",
-    routeSubtitle: "7 pontos de escuta na vila.",
+    routeSubtitle: "{tappe} pontos de escuta na vila.",
     shareTitle: "Partilha com os teus amigos",
     locateMe: "Encontrar minha localização",
     locatingMe: "Buscando sua localização...",
     locationFound: "Localização encontrada no mapa.",
-    locationOutsideRoute: "Você está fora da área do percurso. Veja as paradas de Calci.",
+    locationOutsideRoute: "Você está fora da área do percurso. Veja as paradas de {comune}.",
     geolocationUnsupported: "Geolocalização não suportada por este navegador.",
     geolocationDenied: "Permissão de localização negada.",
     geolocationUnavailable: "Localização indisponível.",
@@ -1143,7 +785,7 @@ const uiStrings = {
     audioUnavailable: "Áudio ainda não disponível",
     audioAvailableInLanguages: (count) => `Áudio disponível em ${count} idiomas`,
     listAudioAvailableInLanguages: (count) => `${count} idiomas disponíveis`,
-    languageSelectorTitle: "Idioma disponível para a Etapa 1",
+    languageSelectorTitle: "Idioma do percurso",
     descriptiveText: "Texto descritivo",
     transcriptTitle: "Transcrição",
     playerPrevious: "Voltar para a etapa anterior",
@@ -1178,11 +820,11 @@ const uiStrings = {
     firstStopPreview: "Voltar à primeira paragem",
     openFirstStop: "Voltar à primeira paragem",
     brandName: "Travel podcasting",
-    brandTag: "Comune di Calci",
-    mainTitle: "Lorem ipsum",
+    brandTag: "Comune di {comune}",
+    mainTitle: "Buondì!",
     mapStageNote: "Toque nos marcadores ou use as etapas abaixo para abrir o reprodutor de áudio do percurso.",
-    highlightTitle: "Lorem ipsum",
-    highlightText: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    highlightTitle: "Experiência em ecrã inteiro",
+    highlightText: "O mapa continua a ser o coração da experiência, enquanto o leitor fixo na parte inferior acompanha-o durante a audição sem ocupar espaço de navegação.",
     languageNames: {
       IT: "Italiano",
       EN: "Inglês",
@@ -1195,15 +837,12 @@ const uiStrings = {
   },
   RU: {
     prototype: "",
-    introLead: "Lorem ipsum",
-    intro:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     instructionsTitle: "Инструкции",
     instructionsText:
       "Карта показывает полный маршрут с остановками от 1 до 7. Выберите остановку в списке или нажмите на маркер: сайт выделит точку, отцентрирует карту и откроет соответствующие материалы.",
     routeTitle: "Остановки маршрута",
     stopLabel: "Остановка",
-    routeSubtitle: "7 точек прослушивания в поселке.",
+    routeSubtitle: "{tappe} точек прослушивания в поселке.",
     shareTitle: "Поделиться с друзьями",
     locateMe: "Найти мое местоположение",
     locatingMe: "Поиск вашего местоположения...",
@@ -1222,7 +861,7 @@ const uiStrings = {
     audioUnavailable: "Аудио пока недоступно",
     audioAvailableInLanguages: (count) => `Аудио доступно на ${count} языках`,
     listAudioAvailableInLanguages: (count) => `Доступно языков: ${count}`,
-    languageSelectorTitle: "Доступный язык для остановки 1",
+    languageSelectorTitle: "Язык маршрута",
     descriptiveText: "Описание",
     transcriptTitle: "Расшифровка",
     playerPrevious: "Вернуться к предыдущей остановке",
@@ -1257,11 +896,11 @@ const uiStrings = {
     firstStopPreview: "Вернуться к первой остановке",
     openFirstStop: "Вернуться к первой остановке",
     brandName: "Travel podcasting",
-    brandTag: "Comune di Calci",
-    mainTitle: "Lorem ipsum",
+    brandTag: "Comune di {comune}",
+    mainTitle: "Buondì!",
     mapStageNote: "Нажмите на маркеры или используйте список остановок ниже, чтобы открыть аудиоплеер маршрута.",
-    highlightTitle: "Lorem ipsum",
-    highlightText: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    highlightTitle: "Полноэкранный режим",
+    highlightText: "Карта остается центром приложения, а закрепленный внизу проигрыватель сопровождает прослушивание, не мешая навигации.",
     languageNames: {
       IT: "Итальянский",
       EN: "Английский",
@@ -1273,6 +912,9 @@ const uiStrings = {
     },
   },
 };
+// Le presentazioni della mascotte sono del Comune (testiComune in comune.js); dove manca una lingua vale l'italiano.
+Object.keys(uiStrings).forEach((code) => Object.assign(uiStrings[code], testiComune.IT, testiComune[code]));
+risolviNomeComune(uiStrings);
 
 const statusMessages = {
   IT: {
@@ -1559,6 +1201,7 @@ const onboardingUiStrings = {
     guideClosePlayer: "Нажмите X, чтобы закрыть плеер и вернуться на главную.",
   },
 };
+risolviNomeComune(onboardingUiStrings);
 
 function getUiStrings(languageCode = "IT") {
   const baseStrings = uiStrings[languageCode] || uiStrings.IT;
@@ -1628,9 +1271,21 @@ function getBrowserLanguage() {
   return "EN";
 }
 
-function getInitialLanguage() {
-  // Calci launches in Italian; the other language chips remain visible but locked.
-  return "IT";
+// Honour direct links and the saved choice now that complete language packs exist.
+const FORCED_INITIAL_LANGUAGE = null;
+
+function getInitialLanguage(urlLanguage) {
+  if (FORCED_INITIAL_LANGUAGE) {
+    return FORCED_INITIAL_LANGUAGE;
+  }
+
+  const candidate = (
+    normalizeLanguageCode(urlLanguage) ||
+    normalizeLanguageCode(getStoredValue(LANGUAGE_STORAGE_KEY)) ||
+    getBrowserLanguage() ||
+    "EN"
+  );
+  return isLanguageReady(candidate) ? candidate : "IT";
 }
 
 function syncSelectedLanguagesForCurrentLanguage() {
@@ -1663,10 +1318,9 @@ function syncUrlState({ replace = false } = {}) {
 }
 
 function setCurrentLanguage(languageCode, options = {}) {
-  if (String(languageCode).trim().slice(0, 2).toUpperCase() !== "IT") {
-    return;
-  }
-  currentLanguage = "IT";
+  const previousLanguage = currentLanguage;
+  const shouldKeepPlaying = Boolean(getActiveAudio() && !getActiveAudio().paused);
+  currentLanguage = normalizeLanguageCode(languageCode) || "EN";
   syncSelectedLanguagesForCurrentLanguage();
   closeGlobalLanguageMenu();
 
@@ -1690,7 +1344,10 @@ function setCurrentLanguage(languageCode, options = {}) {
     if (activeStop) {
       focusStop(activeStop, {
         skipFly: true,
-        preservePlayback: true,
+        // A translated narration has a different duration: the same absolute
+        // second does not refer to the same sentence in a different language.
+        preservePlayback: previousLanguage === currentLanguage,
+        autoplay: previousLanguage !== currentLanguage && shouldKeepPlaying,
         replaceUrl: true,
         syncUrl: options.syncUrl,
       });
@@ -1984,6 +1641,11 @@ function showMapSelectionLabel(tappa, marker) {
 function getStatusMessage(statusKey) {
   if (!statusKey) {
     return "";
+  }
+
+  // Con il percorso scaricato la mancanza di rete non è un problema: lo si dice.
+  if (statusKey === "offlineStatus" && window.TPSenzaRete?.pronto()) {
+    return window.TPSenzaRete.avviso();
   }
 
   const localizedStatusMessages = statusMessages[currentLanguage] || statusMessages.IT;
@@ -2551,8 +2213,13 @@ function focusSelectedSegmentCentered(tappa) {
       return;
     }
     const rect = blocker.getBoundingClientRect();
-    if (rect.width > 0 && rect.top < freeBottom && rect.top > mapRect.top + size.y * 0.3) {
-      freeBottom = rect.top;
+    // Il pannello può essere ancora in animazione di salita: si usa la sua posizione finale
+    // (ancorato in basso, altezza di layout) per non lasciare tappe sotto il pannello.
+    const settledTop = blocker === playerSheet && rect.width > 0
+      ? Math.min(rect.top, mapRect.bottom - blocker.offsetHeight)
+      : rect.top;
+    if (rect.width > 0 && settledTop < freeBottom && settledTop > mapRect.top + size.y * 0.3) {
+      freeBottom = settledTop;
     }
   });
   const freeHeight = Math.max(160, freeBottom - mapRect.top);
@@ -2880,7 +2547,17 @@ function setMobileMapPlayerMode(isEnabled) {
   updatePlayerMapButtonPresentation();
   syncMapLiveCaption();
   schedulePlayerTitleOverflow();
-  if (enabled) window.requestAnimationFrame(syncMobileMapDockHeight);
+  if (enabled) {
+    window.requestAnimationFrame(syncMobileMapDockHeight);
+    // La mappa è appena passata a schermo intero: senza ricentrarla restava con lo zoom e il
+    // centro della scheda piccola, con tappe nascoste sotto il pannello. Si attende l'altezza finale.
+    window.setTimeout(() => {
+      if (!isMobileMapPlayerMode() || !map) return;
+      map.invalidateSize();
+      const tappa = tappe.find((item) => item.numero === activeStopNumber);
+      if (tappa && activeRouteLayer) focusSelectedSegmentCentered(tappa);
+    }, 380);
+  }
   if (!enabled && overlayOpen && isMobileMapViewport()) {
     // The cue may already be selected while the transcript is hidden in map
     // mode. Re-measure its scrollport after the listening layout is visible,
@@ -3198,6 +2875,8 @@ function updateMapExploreStop(tappa = activeStopNumber ? tappe.find((item) => it
   mapExploreOpenPlayer?.setAttribute("aria-label", strings.playerExpand);
 }
 
+window.TPLangExtra?.apply({ siteLanguages, uiStrings, onboardingUiStrings, statusMessages, playerContextGuideCopy, stopTitles, stopDescriptions });
+
 function getDirectionsLabel() {
   const labels = {
     IT: "Apri indicazioni",
@@ -3207,6 +2886,8 @@ function getDirectionsLabel() {
     ES: "Abrir indicaciones",
     PT: "Abrir direções",
     RU: "Открыть маршрут",
+    ZH: "打开路线指引",
+    AR: "افتح الاتجاهات",
   };
 
   return labels[currentLanguage] || labels.IT;
@@ -3553,8 +3234,7 @@ function buildLanguageChips(
   const browserLanguage = (() => {
     const codes = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
       .map((value) => String(value || "").toLowerCase().split("-")[0]);
-    // Si suggerisce solo una lingua già pronta: oggi per Calci è l'italiano
-    return codes.find((code) => code === "it" && siteLanguages.some((item) => String(item).toLowerCase() === code)) || "";
+    return codes.find((code) => siteLanguages.some((item) => String(item).toLowerCase() === code)) || "";
   })();
   const orderedLanguages = container === onboardingLanguageChips && browserLanguage
     ? [...siteLanguages].sort((left, right) =>
@@ -3590,7 +3270,7 @@ function buildLanguageChips(
         return;
       }
 
-      if (isRuntimeGlobal && languageCode !== "IT") {
+      if (isRuntimeGlobal && !isLanguageReady(languageCode)) {
         showLanguageUnavailable(languageCode, chip);
         replayAnimationClass(chip, "is-pulsing", 460);
         return;
@@ -4040,13 +3720,16 @@ function getMouthCuePath(audioPath) {
     return "";
   }
 
-  const fileName = audioPath.split("/").pop();
+  const fileName = audioPath.split("/").pop()?.split("?")[0];
 
   if (!fileName) {
     return "";
   }
 
-  return `audio/cues/${fileName.replace(/\.[^.]+$/, ".json")}`;
+  const version = /_[a-z]{2}\.mp3$/i.test(fileName) && !/_it\.mp3$/i.test(fileName)
+    ? `?v=${multilingualCatalog.assetVersion}`
+    : "";
+  return `audio/cues/${fileName.replace(/\.[^.]+$/, ".json")}${version}`;
 }
 
 function loadMascotCues(cuePath) {
@@ -4204,6 +3887,7 @@ function setTransitionAudioMode(isActive) {
   playerArtwork?.classList.toggle("is-transition-artwork", isTransitionAudioActive);
   if (!isTransitionAudioActive) {
     pendingTransitionStop = null;
+    activeInterlude = null;
   }
   updatePlaybackRateControl();
   updateStopNavigationControls();
@@ -4215,22 +3899,24 @@ function updateTransitionArtwork() {
   }
 
   miniPlayerArtwork.src = TRANSITION_ARTWORK_PATH;
-  miniPlayerArtwork.alt = "Logo del Comune di Calci";
-  miniPlayerTitleTrack.textContent = activeInterlude.title;
+  miniPlayerArtwork.alt = "Logo del Comune di " + COMUNE_NOME;
+  delete miniPlayerArtwork.dataset.shape;
+  miniPlayerTitleTrack.textContent = getInterludeTitle();
   miniPlayerTitle.title = miniPlayerTitleTrack.textContent;
   miniPlayerTitle.setAttribute("aria-label", miniPlayerTitleTrack.textContent);
   updateMiniPlayerTitleOverflow();
   detailArtworkImage.src = TRANSITION_ARTWORK_PATH;
-  detailArtworkImage.alt = "Stemma di Calci";
+  detailArtworkImage.alt = "Stemma di " + COMUNE_NOME;
+  delete detailArtworkImage.dataset.shape;
   renderPhotoCredit(null);
   detailMascotImage.src = MASCOT_FRAME_PATHS[currentMascotFrame] || MASCOT_REST_FRAME;
-  detailMascotImage.alt = "Padre Bruno, guida dell’itinerario";
+  detailMascotImage.alt = `${NARRATORE}, guida dell’itinerario`;
   detailNumber.textContent = "";
-  detailTitleText.textContent = activeInterlude.title;
+  detailTitleText.textContent = getInterludeTitle();
   detailTitle.title = detailTitleText.textContent;
   detailDuration.textContent = "";
   detailDuration.hidden = true;
-  detailDescription.textContent = activeInterlude.transcript.segments.map(({ text }) => text).join(" ");
+  detailDescription.textContent = (activeInterlude?.transcript?.segments || []).map(({ text }) => text).join(" ");
   playerTranscriptDock.hidden = false;
   setDetailArtworkMode("photo");
   schedulePlayerTitleOverflow();
@@ -4303,9 +3989,9 @@ function updateMediaSession(tappa, selectedOption) {
   }
 
   navigator.mediaSession.metadata = new MediaMetadata({
-    title: isTransitionAudioActive ? activeInterlude.title : getStopTitle(tappa),
-    artist: "Travel Podcasting Calci",
-    album: "Percorso di Calci",
+    title: isTransitionAudioActive ? getInterludeTitle() : getStopTitle(tappa),
+    artist: "Travel Podcasting " + COMUNE_NOME,
+    album: "Percorso di " + COMUNE_NOME,
     artwork: [
       {
         src: isTransitionAudioActive ? TRANSITION_ARTWORK_PATH : withContentVersion(`assets/lock/tappa-${tappa.numero}.png`),
@@ -5157,7 +4843,25 @@ function bindAudioLifecycle(audio) {
     updateMiniPlayerPlayback();
 
     if (isTransitionAudioActive && audio.dataset.transitionAudio === "true") {
-      finishTransitionAudio();
+      const nextStop = pendingTransitionStop;
+      const wasFinal = audio.dataset.interludeKind === "final";
+      setTransitionAudioMode(false);
+      if (nextStop) {
+        focusStop(nextStop, {
+          autoplay: false,
+          animateRoute: true,
+          openOverlay: overlayOpen,
+          skipFly: overlayOpen,
+        });
+      } else if (wasFinal) {
+        focusStop(tappe[tappe.length - 1], {
+          autoplay: false,
+          skipFly: true,
+          openOverlay: overlayOpen,
+          replaceUrl: true,
+        });
+        setAudioFeedbackByKey(navigator.onLine ? "audioLoadError" : "offlineStatus");
+      }
     }
   });
 
@@ -5175,7 +4879,23 @@ function handleAudioEnded(audio) {
     }
 
     stopMascotLipSync();
-    finishTransitionAudio();
+    const nextStop = pendingTransitionStop;
+    const wasFinal = audio.dataset.interludeKind === "final";
+    setTransitionAudioMode(false);
+    if (nextStop) {
+      focusStop(nextStop, {
+        autoplay: false,
+        animateRoute: true,
+        openOverlay: overlayOpen,
+        skipFly: overlayOpen,
+      });
+    } else if (wasFinal) {
+      // Restore the final stop in pause, so replay and navigation work normally.
+      const lastStop = tappe[tappe.length - 1];
+      focusStop(lastStop, { autoplay: false, skipFly: true, openOverlay: overlayOpen, replaceUrl: true });
+      audioHasEnded = true;
+      updateMiniPlayerPlayback();
+    }
     return;
   }
 
@@ -5198,27 +4918,30 @@ function handleAudioEnded(audio) {
   const currentIndex = tappe.findIndex((tappa) => tappa.numero === activeStopNumber);
   const nextStop = currentIndex >= 0 ? tappe[currentIndex + 1] : null;
 
-  startTransitionAudio(nextStop);
-}
-
-// Dopo l'intermezzo si passa alla tappa successiva; dopo la chiusura si resta sull'ultima.
-function finishTransitionAudio() {
-  const nextStop = pendingTransitionStop;
-  const targetStop = nextStop || tappe.find((tappa) => tappa.numero === activeStopNumber);
-  setTransitionAudioMode(false);
-  if (targetStop) {
-    focusStop(targetStop, {
-      autoplay: false,
-      animateRoute: Boolean(nextStop),
-      openOverlay: overlayOpen,
-      skipFly: overlayOpen || !nextStop,
-    });
+  if (nextStop && !getInterlude("between")) {
+    // Languages without a recorded interlude go straight to the next stop instead of halting here.
+    focusStop(nextStop, { autoplay: false, animateRoute: true, openOverlay: overlayOpen, skipFly: overlayOpen });
+    return;
   }
+
+  if (nextStop) {
+    startTransitionAudio(nextStop);
+    return;
+  }
+
+  if (getInterlude("final")) {
+    startTransitionAudio(null, "final");
+    return;
+  }
+
+  audioHasEnded = true;
+  setAudioFeedbackByKey("");
+  updateMiniPlayerPlayback();
 }
 
-// Senza una tappa successiva parte la traccia di chiusura del percorso.
-function startTransitionAudio(nextStop) {
-  if (isTransitionAudioActive) {
+function startTransitionAudio(nextStop, kind = "between") {
+  const interlude = getInterlude(kind);
+  if ((!nextStop && kind !== "final") || isTransitionAudioActive || !interlude) {
     return;
   }
 
@@ -5232,22 +4955,23 @@ function startTransitionAudio(nextStop) {
     return;
   }
 
-  activeInterlude = nextStop ? TRANSITION_INTERLUDE : CLOSING_INTERLUDE;
   const transitionAudio = document.createElement("audio");
   transitionAudio.controls = false;
   transitionAudio.preload = "auto";
-  transitionAudio.src = withContentVersion(activeInterlude.audioPath);
-  transitionAudio.dataset.mouthCues = activeInterlude.mouthCuesPath;
+  transitionAudio.src = withContentVersion(interlude.audio);
+  transitionAudio.dataset.mouthCues = interlude.cues;
   transitionAudio.dataset.transitionAudio = "true";
+  transitionAudio.dataset.interludeKind = kind;
   transitionAudio.loop = false;
   transitionAudio.defaultPlaybackRate = 1;
   transitionAudio.playbackRate = 1;
   transitionAudio.volume = 1;
   transitionAudio.muted = false;
-  transitionAudio.setAttribute("aria-label", activeInterlude.title);
+  transitionAudio.setAttribute("aria-label", interlude.title);
 
   pendingTransitionStop = nextStop;
   setTransitionAudioMode(true);
+  activeInterlude = interlude;
   audioSessionToken += 1;
   audioPlayRequestToken += 1;
   transitionAudio.dataset.audioSession = String(audioSessionToken);
@@ -5259,7 +4983,7 @@ function startTransitionAudio(nextStop) {
   // Ignore any stop transcript fetch that was still resolving as the previous
   // audio ended, so its late response cannot replace the transition captions.
   mapCaptionLoadToken += 1;
-  activeMapTranscript = activeInterlude.transcript;
+  activeMapTranscript = interlude.transcript;
   activeMapCaptionText = "";
   mobileTranscriptLastSegment = null;
   mobileTranscriptModeKey = "";
@@ -5282,7 +5006,7 @@ function startTransitionAudio(nextStop) {
   updateTransitionArtwork();
   bindAudioLifecycle(transitionAudio);
   updateMediaSession(
-    { numero: "", titolo: activeInterlude.title },
+    { numero: "", titolo: interlude.title },
     { codice: currentLanguage },
   );
   updateMiniPlayerPlayback();
@@ -5296,8 +5020,9 @@ function startTransitionAudio(nextStop) {
       }
       // Con lo schermo bloccato alcuni telefoni non lasciano partire un secondo audio da soli:
       // meglio saltare il messaggio di passaggio che restare in silenzio.
-      if (error?.name === "NotAllowedError") {
-        finishTransitionAudio();
+      if (error?.name === "NotAllowedError" && kind !== "final" && nextStop) {
+        setTransitionAudioMode(false);
+        focusStop(nextStop, { autoplay: false, animateRoute: true, openOverlay: overlayOpen, skipFly: overlayOpen });
         return;
       }
       setAudioFeedbackByKey(navigator.onLine ? "audioLoadError" : "offlineStatus");
@@ -5381,6 +5106,16 @@ function updateActiveRouteSegment(stopNumber, options = {}) {
 }
 
 function getAudioOptions(tappa) {
+  const translated = multilingualCatalog.tracks.filter((track) => track.stop === tappa.numero);
+  if (translated.length) {
+    const original = tappa.audioVarianti?.find((option) => option.codice === "IT") || {
+      codice: "IT", lingua: "Italiano", bandiera: "🇮🇹", fileAudio: tappa.fileAudio, audioDisponibile: tappa.audioDisponibile,
+    };
+    return [original, ...translated.map((track) => ({
+      codice: track.code, lingua: track.language, fileAudio: track.audio,
+      audioDisponibile: track.ready, trascrizione: track.text,
+    }))];
+  }
   if (Array.isArray(tappa.audioVarianti) && tappa.audioVarianti.length > 0) {
     return tappa.audioVarianti;
   }
@@ -5436,7 +5171,7 @@ function renderGlobalLanguageSelector() {
   const strings = getUiStrings(currentLanguage);
   buildLanguageChips(globalLanguageChips, {
     onSelect: (languageCode, chip) => {
-      if (languageCode !== "IT") {
+      if (!isLanguageReady(languageCode)) {
         showLanguageUnavailable(languageCode, chip);
         replayAnimationClass(chip, "is-pulsing", 460);
         return;
@@ -5541,7 +5276,7 @@ function renderOnboardingTexts() {
 function renderOnboardingLanguageSelector() {
   buildLanguageChips(onboardingLanguageChips, {
     onSelect: (languageCode, chip) => {
-      if (languageCode !== "IT") {
+      if (!isLanguageReady(languageCode)) {
         const languageStrings = getUiStrings(languageCode);
         showLanguageUnavailable(languageCode, chip);
         replayAnimationClass(chip, "is-pulsing", 460);
@@ -5583,11 +5318,11 @@ onboardingGuideNo?.addEventListener("click", () => answerGuideQuestion(false));
 // tramite l'app web Google Apps Script (apps-script/raccolta-email.gs); la colonna Pagina distingue il sito.
 const EMAIL_GATE_ENABLED = false;
 const EMAIL_GATE_ENDPOINT = "https://script.google.com/macros/s/AKfycbzPt23L6MBAYVXcaDSrjTOw_rhOGcEvtSL-dTA4_4ixfo6YY3wqFBTHnNF-U_meQ4IQ/exec";
-// I test possono forzare un endpoint con window.__calciEmailEndpoint.
-const emailCollectionEndpoint = typeof window.__calciEmailEndpoint === "string"
-  ? window.__calciEmailEndpoint
+// I test possono forzare un endpoint con window.__tpEmailEndpoint.
+const emailCollectionEndpoint = typeof window.__tpEmailEndpoint === "string"
+  ? window.__tpEmailEndpoint
   : (EMAIL_GATE_ENABLED ? EMAIL_GATE_ENDPOINT : "");
-const emailStepDoneStorageKey = "calci-email-step-done";
+const emailStepDoneStorageKey = COMUNE_SLUG + "-email-step-done";
 const emailAddressPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const emailUiStrings = {
   title: "Resta aggiornato sul percorso",
@@ -5699,7 +5434,7 @@ function bindOnboardingAccessibility() {
   });
 }
 
-const onboardingCompleteStorageKey = "calci-onboarding-completed";
+const onboardingCompleteStorageKey = COMUNE_SLUG + "-onboarding-completed";
 function showOnboardingIfNeeded() {
   if (!onboardingOverlay || !shouldShowOnboarding()) {
     return;
@@ -7211,7 +6946,7 @@ function updateMiniPlayer(tappa, selectedOption) {
 
   if (detailMascotImage) {
     detailMascotImage.src = MASCOT_FRAME_PATHS[currentMascotFrame] || MASCOT_REST_FRAME;
-    detailMascotImage.alt = `Padre Bruno, guida dell’itinerario per tappa ${tappa.numero}`;
+    detailMascotImage.alt = `${NARRATORE}, guida dell’itinerario per tappa ${tappa.numero}`;
   }
 
   updateMiniPlayerPlayback();
@@ -7586,7 +7321,8 @@ function bindPlayerControls() {
 
 function updateShareLinks() {
   const strings = getUiStrings(currentLanguage);
-  const pageUrl = window.location.href;
+  const shareStop = activeStopNumber || Number(new URLSearchParams(window.location.search).get("tappa")) || 1;
+  const pageUrl = new URL(`tappa/${shareStop}/?lang=${currentLanguage.toLowerCase()}`, window.location.href).href;
   const shareText = `${document.title} - ${strings.intro}`;
   const encodedUrl = encodeURIComponent(pageUrl);
   const encodedText = encodeURIComponent(shareText);
@@ -7601,6 +7337,7 @@ function updateShareLinks() {
 function renderStaticTexts() {
   const strings = getUiStrings(currentLanguage);
   document.documentElement.lang = currentLanguage.toLowerCase();
+  document.documentElement.dir = currentLanguage === "AR" ? "rtl" : "ltr";
   eyebrowText.textContent = strings.prototype;
   if (introLeadText) introLeadText.textContent = strings.introLead;
   introText.textContent = strings.intro;

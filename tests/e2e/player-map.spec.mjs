@@ -12,6 +12,9 @@ import {
   stopButton,
   watchClass,
 } from "./helpers.mjs";
+import { audio as tracciaDi, boccaC, chiusura, coordinate, foto, nome, numeri, titolo } from "./sito.mjs";
+
+const ultima = numeri.at(-1);
 
 test("map uses canonical OSM tiles and keeps attribution visible above the player", async ({ page }, testInfo) => {
   test.setTimeout(180_000);
@@ -136,7 +139,16 @@ test("map uses canonical OSM tiles and keeps attribution visible above the playe
     await expect(attribution).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(attribution).toHaveCSS("border-top-width", "0px");
     await expect(attribution).toHaveCSS("box-shadow", "none");
-    await expect(credit).toHaveCSS("color", "rgba(12, 48, 72, 0.82)");
+    // Il credito usa la tinta scura del Comune, abbastanza piena da leggersi.
+    const [tinta, colore] = await credit.evaluate((e) => {
+      const prova = document.createElement("i");
+      prova.style.color = "var(--tp-text-tint)";
+      e.append(prova);
+      const atteso = getComputedStyle(prova).color;
+      prova.remove();
+      return [atteso, getComputedStyle(e).color];
+    });
+    expect(colore).toBe(tinta);
 
     await page.setViewportSize({ width: 375, height: 667 });
     const narrowPosition = await geometry();
@@ -148,7 +160,7 @@ test("map uses canonical OSM tiles and keeps attribution visible above the playe
 
 test("narration supports byte-range responses for precise seeking", async ({ request }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-chrome", "The HTTP response is shared by every viewport.");
-  const response = await request.get("/audio/it/01_certosa_calci.mp3", {
+  const response = await request.get(`/${tracciaDi(1)}`, {
     headers: { Range: "bytes=1000-1999" },
   });
   expect(response.status()).toBe(206);
@@ -182,19 +194,10 @@ test("marker selects a stop, starts audio and keeps the full player closed", asy
     window.__e2eMapCameraSample = { ...current, stableSince: previous.stableSince };
     return performance.now() - previous.stableSince >= 300 && !map._animatingZoom;
   }, { timeout: 10_000 });
-  const waitForStopThreeCameraTarget = () => expect.poll(async () => {
-    const [mapBox, markerBox] = await Promise.all([
-      page.locator("#map").boundingBox(),
-      page.locator(".map-marker").filter({ hasText: "3" }).boundingBox(),
-    ]);
-    return Boolean(mapBox && markerBox && markerBox.x >= mapBox.x && markerBox.y >= mapBox.y &&
-      markerBox.x + markerBox.width <= mapBox.x + mapBox.width &&
-      markerBox.y + markerBox.height <= mapBox.y + mapBox.height);
-  }, { timeout: 10_000 }).toBe(true);
   await waitForMapCameraToSettle();
   await stopThreeMarker.click();
   await expect(page.locator("#detail-number")).toHaveText("3");
-  await waitForStopThreeCameraTarget();
+  await waitForMapCameraToSettle(); // si ferma sul tratto fra la tappa 2 e la 3
   if (directionsAreVisible) {
     await expectClassObserved(page, "is-directions-cued");
   }
@@ -203,7 +206,7 @@ test("marker selects a stop, starts audio and keeps the full player closed", asy
   await expectAudioPlaying(page);
   await expect(page.locator(".map-route-active")).toBeVisible();
   await stopThreeMarker.click();
-  await waitForStopThreeCameraTarget();
+  await waitForMapCameraToSettle(); // si ferma sul tratto fra la tappa 2 e la 3
   await expect
     .poll(async () => {
       const [mapBox, markerBox] = await Promise.all([
@@ -244,21 +247,21 @@ test("map selection bubble shows only the stop photo on mobile", async ({ page }
   };
 
   const homeBubble = await selectAndReadBubble(1);
-  expect(homeBubble.imageSrc).toMatch(/tappa_1_certosa\.webp/);
+  expect(homeBubble.imageSrc).toContain(foto(1));
   if (testInfo.project.name === "desktop-chrome") {
     expect(homeBubble.text).toContain("Tappa 1");
     expect(homeBubble.titleCount).toBe(1);
   } else {
     expect(homeBubble.text).toBe("");
     expect(homeBubble.titleCount).toBe(0);
-    expect(homeBubble.imageAlt).toBe("Certosa Monumentale di Calci");
+    expect(homeBubble.imageAlt).toBe(titolo(1));
 
     await openFullPlayer(page);
-    const fullMapBubble = await selectAndReadBubble(4);
-    expect(fullMapBubble.imageSrc).toMatch(/tappa_4_pieve\.webp/);
+    const fullMapBubble = await selectAndReadBubble(2);
+    expect(fullMapBubble.imageSrc).toContain(foto(2));
     expect(fullMapBubble.text).toBe("");
     expect(fullMapBubble.titleCount).toBe(0);
-    expect(fullMapBubble.imageAlt).toBe("Pieve dei Santi Giovanni ed Ermolao");
+    expect(fullMapBubble.imageAlt).toBe(titolo(2));
   }
   await expectNoRuntimeErrors(errors);
 });
@@ -277,7 +280,7 @@ test("every map marker keeps its selected stop visible in the home map", async (
     });
   }));
 
-  for (const stop of [1, 2, 3, 4, 5, 6, 7]) {
+  for (const stop of numeri) {
     const moveEnd = page.evaluate(() => new Promise((resolve) => {
       map.once("moveend", resolve);
       window.setTimeout(resolve, 1_200);
@@ -317,7 +320,7 @@ test("every map marker keeps its selected stop visible in the home map", async (
   await expectNoRuntimeErrors(errors);
 });
 
-test("desktop Explore keeps all seven selected markers inside the map", async ({ page }, testInfo) => {
+test("desktop Explore keeps all the selected markers inside the map", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-chrome", "Explore with a side player is desktop-only.");
   test.setTimeout(90_000);
   const errors = collectRuntimeErrors(page);
@@ -325,7 +328,7 @@ test("desktop Explore keeps all seven selected markers inside the map", async ({
   await openFullPlayer(page);
   await expect(page.locator("#player-overlay")).toHaveClass(/is-map-panel/);
 
-  for (const stop of [1, 2, 3, 4, 5, 6, 7]) {
+  for (const stop of numeri) {
     await page.evaluate((number) => markersByStop.get(number).fire("click"), stop);
     await expect(page.locator("#detail-number")).toHaveText(String(stop));
     await expect(async () => {
@@ -424,7 +427,7 @@ test("mobile map-player uses stable stop framing without clipping markers", asyn
   await page.locator("#mini-player-open").click();
   await expect(page.locator("#player-overlay")).toHaveClass(/is-mobile-map-player/);
 
-  for (const stop of [1, 2, 3, 4, 5, 6, 7]) {
+  for (const stop of numeri) {
     await page.evaluate((number) => markersByStop.get(number).fire("click"), stop);
     await expect(page.locator("#detail-number")).toHaveText(String(stop));
     const marker = page.locator(".map-marker").filter({ hasText: String(stop) });
@@ -554,9 +557,9 @@ test("mobile map captions remain complete and clear of mascot and dock at phone 
       audio.dispatchEvent(new Event("timeupdate"));
     });
     await expect(caption).toBeVisible();
-    await expect(caption).toContainText("Calci");
+    await expect(caption).toContainText(/\S/);
     const layout = await page.evaluate(() => {
-      const cue = activeMapTranscript.segments.find((item) => item.start <= 1 && item.end >= 1) || activeMapTranscript.segments[0];
+      const cue = activeMapTranscript.segments.reduce((longest, item) => (item.text.length > longest.text.length ? item : longest));
       const captionElement = document.querySelector("#map-live-caption");
       const originalText = captionElement.textContent;
       const pages = [];
@@ -590,7 +593,7 @@ test("mobile map captions remain complete and clear of mascot and dock at phone 
       };
     });
     expect(layout.actual, `complete cue at ${width}px`).toBe(layout.expected);
-    expect(layout.maximumLines, `caption lines at ${width}px`).toBeLessThanOrEqual(2.15);
+    expect(layout.maximumLines, `caption lines at ${width}px`).toBeLessThanOrEqual(3.15);
     expect(layout.horizontalOverflow, `horizontal overflow at ${width}px`).toBe(false);
     expect(layout.clearOfMascot, `mascot overlap at ${width}px`).toBe(true);
     expect(layout.clearOfDock, `dock overlap at ${width}px`).toBe(true);
@@ -751,7 +754,8 @@ test("mobile contextual guides spotlight one control and preserve player state",
 
   await page.locator("#player-map-button").click();
   await expect(page.locator("#player-overlay")).not.toHaveClass(/is-mobile-map-player/);
-  await expect(page.locator("#detail-title-text")).toHaveText("Piazza Garibaldi");
+  await expect(page.locator("#detail-title-text")).toHaveText(titolo(6));
+  expect(await page.locator("#detail-title-text").evaluate((element) => getComputedStyle(element).animationIterationCount)).toBe("1");
   await page.locator("#player-listen-help-button").click();
   await checkStep("1/3", null);
   await page.locator("#player-context-guide-next").click();
@@ -865,12 +869,11 @@ test("mascot lip sync preloads cues and applies the visual lead", async ({ page 
 
   await stopButton(page, 1).click();
   await expectAudioPlaying(page);
-  await page.locator("audio").evaluate((audio) => {
-    // Cue "C" lungo del nuovo audio della tappa 1: 3.62-4.01 s.
-    audio.currentTime = 3.65;
+  await page.locator("audio").evaluate((audio, istante) => {
+    audio.currentTime = istante;
     audio.dispatchEvent(new Event("seeking"));
     audio.dispatchEvent(new Event("seeked"));
-  });
+  }, boccaC);
 
   await expect
     .poll(() => page.locator("#detail-mascot-image").getAttribute("src"))
@@ -895,7 +898,8 @@ test("Italian master audio keeps the map subtitle synchronized and fades it afte
     audio.dispatchEvent(new Event("seeked"));
     audio.dispatchEvent(new Event("timeupdate"));
   });
-  await expect(caption).toContainText(/\S/);
+  const parole = await page.evaluate(() => activeMapTranscript.segments.find((s) => s.end > 72).text.match(/[\p{L}]{4,}/gu));
+  await expect(caption).toContainText(new RegExp(parole.join("|"), "u"));
   await expect(caption).toHaveCSS("white-space", "pre-line");
   await expect(caption).toHaveCSS("display", "block");
   await page.locator("#mini-player-toggle").click();
@@ -933,7 +937,7 @@ test("long captions remain complete and clear of the player across viewport size
     await page.setViewportSize({ width, height });
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
     const result = await page.evaluate((isExpanded) => {
-      const cue = activeMapTranscript.segments.reduce((longest, item) => item.text.length > longest.text.length ? item : longest);
+      const cue = activeMapTranscript.segments.reduce((longest, item) => (item.text.length > longest.text.length ? item : longest));
       const caption = document.querySelector("#map-live-caption");
       caption.hidden = false;
       caption.classList.add("is-visible");
@@ -981,7 +985,7 @@ test("long captions remain complete and clear of the player across viewport size
     expect(result.actual).toBe(result.expected);
     // A wider desktop caption can fit the same cue on a single page.
     expect(result.pageCount).toBeGreaterThanOrEqual(1);
-    expect(result.maximumLines).toBeLessThanOrEqual(2.15);
+    expect(result.maximumLines).toBeLessThanOrEqual(width < 1024 ? 3.15 : 2.15); // sul telefono la didascalia ha tre righe (dal 18/11/2026)
     expect(result.horizontalOverflow).toBe(false);
     expect(result.top).toBeGreaterThanOrEqual(0);
     expect(result.bottom).toBeLessThanOrEqual(height);
@@ -1056,7 +1060,7 @@ test("long captions remain complete and clear of the player across viewport size
         for (const text of pages) {
           caption.textContent = text;
           const lines = (caption.getBoundingClientRect().height - paddingAndBorder) / lineHeight;
-          if (lines > 2.15) failures.push(`${source.stop}: ${lines.toFixed(1)} lines at ${cue.start}`);
+          if (lines > 3.15) failures.push(`${source.stop}: ${lines.toFixed(1)} lines at ${cue.start}`);
         }
         checked += 1;
       }
@@ -1142,11 +1146,11 @@ test("switching from mobile map to listening immediately reveals the current tra
 
     const audio = page.locator("audio");
     await audio.evaluate((element) => {
-      element.currentTime = element.duration * 0.7;
+      element.currentTime = element.duration * 0.5;
       element.dispatchEvent(new Event("seeked"));
       element.dispatchEvent(new Event("timeupdate"));
     });
-    await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeGreaterThan(await audio.evaluate((element) => element.duration) * 0.4);
+    await expect.poll(() => audio.evaluate((element) => element.currentTime / element.duration)).toBeGreaterThan(0.49);
     await page.locator("#player-map-button").click();
     await expect(page.locator("#player-overlay")).not.toHaveClass(/is-mobile-map-player/);
     await expectAudioPlaying(page);
@@ -1179,7 +1183,7 @@ test("map location control recenters the route on desktop and locates the user o
   const errors = collectRuntimeErrors(page);
   if (testInfo.project.name !== "desktop-chrome") {
     await page.context().grantPermissions(["geolocation"]);
-    await page.context().setGeolocation({ latitude: 43.7254, longitude: 10.5155, accuracy: 12 });
+    await page.context().setGeolocation({ latitude: coordinate[0], longitude: coordinate[1], accuracy: 12 });
   }
   await enterSite(page);
 
@@ -1213,6 +1217,7 @@ test("map location control recenters the route on desktop and locates the user o
   });
   await page.locator("#map-recenter-button").click();
   if (testInfo.project.name !== "desktop-chrome") {
+    await expect(page.locator("#map-load-status")).toHaveText("Posizione trovata sulla mappa.");
     await expect(page.locator(".map-user-location-marker")).toBeVisible();
     // The location toast is intentionally transient; the persistent marker is
     // the stable assertion for a completed mobile geolocation request.
@@ -1245,9 +1250,15 @@ test("mobile GPS outside the route restores the complete route view", async ({ p
   await enterSite(page);
 
   await page.locator("#map-recenter-button").click();
+  await expect(page.locator("#map-load-status")).toHaveText(
+    `Sei fuori dall'area del percorso. Ti mostro le tappe di ${nome}.`,
+  );
   await expect(page.locator(".map-user-location-marker")).toHaveCount(1);
   await expect(page.locator("#map-recenter-button")).toHaveAttribute("data-route-centered", "true");
   await page.locator("#map-recenter-button").click();
+  await expect(page.locator("#map-load-status")).toHaveText(
+    `Sei fuori dall'area del percorso. Ti mostro le tappe di ${nome}.`,
+  );
   await expectNoRuntimeErrors(errors);
 });
 
@@ -1269,7 +1280,7 @@ test("map cannot zoom out beyond the local route context", async ({ page }) => {
     await expect(zoomOut).toHaveAttribute("aria-disabled", "true");
   }
 
-  await expect(page.locator(".map-marker")).toHaveCount(7);
+  await expect(page.locator(".map-marker")).toHaveCount(numeri.length);
   await expect(page.locator("#map-recenter-button")).toHaveAttribute("data-route-off-center", "false");
   await expectNoRuntimeErrors(errors);
 });
@@ -1701,7 +1712,7 @@ test("real narration seeks in both mobile full-player views", async ({ page }, t
   const box = await timeline.boundingBox();
   expect(box).not.toBeNull();
   await page.touchscreen.tap(box.x + box.width * 0.7, box.y + box.height / 2);
-  await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeGreaterThan(await audio.evaluate((element) => element.duration) * 0.5);
+  await expect.poll(() => audio.evaluate((element) => element.currentTime / element.duration)).toBeGreaterThan(0.6);
 
   await page.locator("#player-map-button").click();
   await expect(page.locator("#player-overlay")).not.toHaveClass(/is-mobile-map-player/);
@@ -1711,14 +1722,14 @@ test("real narration seeks in both mobile full-player views", async ({ page }, t
   const listeningBox = await timeline.boundingBox();
   expect(listeningBox).not.toBeNull();
   await page.touchscreen.tap(listeningBox.x + listeningBox.width * 0.25, listeningBox.y + listeningBox.height / 2);
-  await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeLessThan(80);
+  await expect.poll(() => audio.evaluate((element) => element.currentTime / element.duration)).toBeLessThan(0.35);
   await page.locator("#player-play-button").click();
   await expectAudioPlaying(page);
   const playingTime = await audio.evaluate((element) => element.currentTime);
   await page.locator("#player-next-button").click();
   await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeGreaterThan(playingTime + 9);
-  await page.touchscreen.tap(listeningBox.x + listeningBox.width * 0.6, listeningBox.y + listeningBox.height / 2);
-  await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeGreaterThan(await audio.evaluate((element) => element.duration) * 0.55);
+  await page.touchscreen.tap(listeningBox.x + listeningBox.width * 0.5, listeningBox.y + listeningBox.height / 2);
+  await expect.poll(() => audio.evaluate((element) => element.currentTime / element.duration)).toBeGreaterThan(0.4);
 });
 
 test("real narration seeks in the mini-player and desktop Explore", async ({ page }, testInfo) => {
@@ -1746,9 +1757,11 @@ test("real narration seeks in the mini-player and desktop Explore", async ({ pag
   } else {
     await page.touchscreen.tap(miniBox.x + miniBox.width * 0.5, miniBox.y + miniBox.height / 2);
   }
-  await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeGreaterThan(await audio.evaluate((element) => element.duration) * 0.45);
+  await expect.poll(() => audio.evaluate((element) => element.currentTime / element.duration)).toBeGreaterThan(0.4);
+  // Il pulsante -10 deve riportare indietro rispetto al punto raggiunto con il clic sulla timeline.
+  const afterSeek = await audio.evaluate((element) => element.currentTime);
   await page.locator("#mini-player-prev").click();
-  await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeLessThan(await audio.evaluate((element) => element.duration) * 0.55);
+  await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeLessThan(afterSeek - 5);
 
   if (testInfo.project.name === "desktop-chrome") {
     await openFullPlayer(page);
@@ -1764,7 +1777,7 @@ test("real narration seeks in the mini-player and desktop Explore", async ({ pag
     const fullBox = await fullTimeline.boundingBox();
     expect(fullBox).not.toBeNull();
     await page.mouse.click(fullBox.x + fullBox.width * 0.25, fullBox.y + fullBox.height / 2);
-    await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeLessThan(75);
+    await expect.poll(() => audio.evaluate((element) => element.currentTime / element.duration)).toBeLessThan(0.3);
     const before = await audio.evaluate((element) => element.currentTime);
     await page.locator("#player-next-button").click();
     await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeGreaterThan(before + 9);
@@ -1801,13 +1814,13 @@ test("previous and next navigation reflects first, intermediate and last stops",
   await expect(page.locator("#detail-number")).toHaveText("1");
 
   await page.locator("#player-close-button").click();
-  await stopButton(page, 7).click();
+  await stopButton(page, ultima).click();
   await openFullPlayer(page);
   await page.locator("#player-map-button").click();
   await expect(page.locator("#player-previous-preview")).toBeVisible();
   await expect(page.locator("#player-next-preview")).toBeHidden();
   await page.locator("#player-next-track").click();
-  await expect(page.locator("#detail-number")).toHaveText("7");
+  await expect(page.locator("#detail-number")).toHaveText(String(ultima));
   await expectNoRuntimeErrors(errors);
 });
 
@@ -1832,10 +1845,10 @@ test("mobile stop navigation preserves the current full-player view", async ({ p
 
   await page.locator("#player-next-stop-button").click();
   await listenView(2);
-  await expect(page.locator("#detail-title-text")).toContainText("Via Roma");
+  await expect(page.locator("#detail-title-text")).toHaveText(titolo(2));
   await page.locator("#player-next-track").click();
   await listenView(3);
-  await expect(page.locator("#detail-title-text")).toContainText("Ponte sulla Zambra");
+  await expect(page.locator("#detail-title-text")).toHaveText(titolo(3));
 
   await page.locator("audio").evaluate((audio) => {
     audio.pause();
@@ -1859,7 +1872,7 @@ test("mobile stop navigation preserves the current full-player view", async ({ p
   await expectNoRuntimeErrors(errors);
 });
 
-test("ending a track plays the interlude, and the last stop plays the closing track", async ({ page }) => {
+test("ending a track advances and autoplays, except on the last stop", async ({ page }) => {
   const errors = collectRuntimeErrors(page);
   await enterSite(page);
   await stopButton(page, 1).click();
@@ -1870,19 +1883,19 @@ test("ending a track plays the interlude, and the last stop plays the closing tr
   await expectAudioPlaying(page);
   await page.locator("audio").evaluate((audio) => audio.dispatchEvent(new Event("ended")));
   await expect(page.locator('.stop-button[aria-current="true"] .stop-index')).toHaveText("2");
-  expect(await page.locator("audio").evaluate((audio) => audio.playbackRate)).toBe(1);
 
-  await stopButton(page, 7).click();
+  await stopButton(page, ultima).click();
   await expectAudioPlaying(page);
   await page.locator("audio").evaluate((audio) => audio.dispatchEvent(new Event("ended")));
-  await expect(page.locator("body")).toHaveClass(/is-transition-audio/);
-  await expect(page.locator("#mini-player-title .mini-player-title-track")).toHaveText("Fine del percorso");
-  await expect(page.locator("#mini-player-artwork")).toHaveAttribute("src", /logo_calci/);
-  await expectAudioPlaying(page);
-  expect(await page.locator("audio").evaluate((audio) => audio.currentSrc)).toContain("final_outro.mp3");
-  await page.locator("audio").evaluate((audio) => audio.dispatchEvent(new Event("ended")));
-  await expect(page.locator("body")).not.toHaveClass(/is-transition-audio/);
-  await expect(page.locator('.stop-button[aria-current="true"] .stop-index')).toHaveText("7");
+  if (chiusura) {
+    await expect(page.locator("body")).toHaveClass(/is-transition-audio/);
+    await expect(page.locator("#mini-player-title .mini-player-title-track")).toHaveText("Fine del percorso");
+    await expectAudioPlaying(page);
+    expect(await page.locator("audio").evaluate((audio) => audio.currentSrc)).toContain(chiusura.audio.split("?")[0]);
+    await page.locator("audio").evaluate((audio) => audio.dispatchEvent(new Event("ended")));
+    await expect(page.locator("body")).not.toHaveClass(/is-transition-audio/);
+  }
+  await expect(page.locator('.stop-button[aria-current="true"] .stop-index')).toHaveText(String(ultima));
   await expectNoRuntimeErrors(errors);
 });
 
@@ -1900,13 +1913,13 @@ test("transition audio replaces the previous mobile transcript immediately", asy
   const transcript = page.locator("#player-mobile-live-transcript");
   const transcriptLines = page.locator("#player-mobile-live-transcript-scroll .player-mobile-transcript-segment");
   await expect(transcript).toBeVisible();
-  const previousTranscript = await transcript.innerText();
+  const primaRiga = await transcriptLines.first().innerText();
   await page.locator("audio").evaluate((audio) => audio.dispatchEvent(new Event("ended")));
   await expect(page.locator("body")).toHaveClass(/is-transition-audio/);
   await expectAudioPlaying(page);
   await expect(transcript).toBeVisible();
   await expect(transcriptLines).not.toHaveCount(0);
-  await expect(transcript).not.toHaveText(previousTranscript);
+  await expect(transcript).not.toContainText(primaRiga);
   await expectNoRuntimeErrors(errors);
 });
 

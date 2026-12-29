@@ -18,11 +18,33 @@
   --tp-shadow-tint: rgba(13, 79, 123, 0.18);
   --tp-shadow-tint-soft: rgba(13, 79, 123, 0.12);
   --tp-transcript-surface: #1f6696;
-  --tp-logo-frame: #ffffff;
   --tp-selection-label-surface: #0a3d61;
   --tp-player-surface-deep: #0a3d61;
   --tp-player-surface-sheet-deep: #082f4d;
   --tp-player-surface-sheet-darkest: #062440;
+  --tp-map-panel-surface-soft: var(--tp-map-panel-surface);
+  --tp-map-card-bottom: var(--tp-map-panel-surface);
+  --tp-gradient-top: #0d4f7b;
+  --tp-gradient-bottom: #0a3d61;
+  --tp-surface-strong: #0a3d61;
+  --tp-ink-strong: #0a3d61;
+  --tp-scrim-tint-panel: var(--tp-scrim-tint-soft);
+  --tp-deep-tint-panel: var(--tp-deep-tint);
+  --tp-contrast-ink: #0b2536;
+  --tp-contrast-outline: #3d5563;
+  --tp-contrast-outline-variant: #4f6674;
+  --tp-rgb-primary: 13 79 123;
+  --tp-rgb-ombra: 4 30 48;
+  --tp-rgb-elevation: 10 51 80;
+  --tp-brand-deep: #0a3d61;
+  --tp-brand-orb-1: #1478b8;
+  --tp-brand-orb-2: #0d4f7b;
+  --tp-brand-orb-3: #0a3d61;
+  --tp-saluto-largo: 40em;
+  --tp-saluto-margine: 1.2em;
+  /* Padre Bruno apre le braccia più di Brunelleschi: un po' più a destra, così le dita non escono dallo schermo. */
+  --tp-mascotte-sinistra: -13%;
+  --tp-foto-spostata: 14%;
 
   --tp-color-primary: #0d4f7b;
   --tp-color-on-primary: #ffffff;
@@ -52,8 +74,8 @@
   --tp-legacy-stop-purple: #7d4fe0;
   --tp-legacy-stop-purple-strong: #7d4fe0;
   --tp-legacy-stop-purple-glow: rgba(125, 79, 224, 0.28);
-  --tp-stop-identifier-calci: var(--tp-legacy-stop-purple);
-  --tp-stop-identifier-calci-glow: var(--tp-legacy-stop-purple-glow);
+  --tp-stop-identifier-comune: var(--tp-legacy-stop-purple);
+  --tp-stop-identifier-comune-glow: var(--tp-legacy-stop-purple-glow);
   --tp-stop-identifier-travel-tertiary: var(--tp-legacy-stop-purple);
 }
 
@@ -79,3 +101,8 @@
   background: var(--tp-legacy-stop-purple);
   box-shadow: 0 0 0 6px var(--tp-legacy-stop-purple-glow), var(--tp-elevation-2);
 }
+
+/* Logo di Calci su fondo bianco fra una tappa e l'altra. */
+body.is-transition-audio .player-artwork.is-transition-artwork,
+body.is-transition-audio .player-artwork.is-transition-artwork .player-artwork-stack,
+html[data-tp-theme="calci"] body.is-transition-audio .player-artwork.is-transition-artwork .is-photo-layer { background: #ffffff; }

@@ -29,9 +29,11 @@ jobs:
           - { nome: telefono-1, prove: "--project=mobile-chrome --fully-parallel --shard=1/2" }
           - { nome: telefono-2, prove: "--project=mobile-chrome --fully-parallel --shard=2/2" }
           - { nome: telefono-piccolo, prove: "--project=mobile-low-chrome" }
+          - { nome: iphone-safari, prove: "--project=iphone-safari", browser: webkit }
     env:
       CI: "true"
       PLAYWRIGHT_BROWSER_CHANNEL: chromium
+      E2E_SAFARI: ${{ matrix.browser == 'webkit' && '1' || '' }}
 
     steps:
       - name: Checkout repository
@@ -46,11 +48,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install browser
+        run: npx playwright install --with-deps ${{ matrix.browser || 'chromium' }}
 
       - name: Build and run E2E tests
-        run: npm run test:e2e:dist -- ${{ matrix.prove }}
+        run: npm run test:e2e -- ${{ matrix.prove }}
 
       - name: Upload Playwright diagnostics
         if: failure()

@@ -5,7 +5,7 @@ import path from "node:path";
 
 const root = path.resolve(process.argv[2] || "dist");
 // File che ogni sito deve avere; gli altri (lingue aggiuntive, tema) si controllano solo se ci sono.
-const required = ["index.html", "app.js", "style.css", "design-system.css", "brand-extras.js", "brand-guide.js"];
+const required = ["index.html", "comune.js", "app.js", "style.css", "design-system.css", "brand-extras.js", "brand-guide.js"];
 const optional = ["languages-extra.js", "multilingual-data.js", "multilingual-extra.js", ...(existsSync(root) ? readdirSync(root).filter((f) => /^theme-.+\.css$/.test(f)) : [])];
 const sources = [...required, ...optional.filter((f) => existsSync(path.join(root, f)))];
 const refs = new Map();
@@ -19,10 +19,10 @@ for (const name of sources) {
   for (const m of text.matchAll(/(?:audio|assets|condivisione|tappa)\/[A-Za-z0-9_\-./%]+\.(?:mp3|json|png|webp|jpe?g|svg|html|woff2?)/g)) add(m[0], name);
   // file nella radice citati dall'HTML e dal CSS
   if (name === "index.html") for (const m of text.matchAll(/(?:src|href)="([^":#]+\.(?:js|css|webp|png|jpe?g|svg|ico))(?:\?[^"]*)?"/g)) add(m[1], name);
-  if (name === "app.js") for (const m of text.matchAll(/"((?:tappa_\d+_[a-z_0-9]+|logo_[a-z_]+|mascotte_[a-z_]+)\.(?:webp|png|jpe?g))"/g)) add(m[1], name);
+  if (name === "app.js" || name === "comune.js") for (const m of text.matchAll(/"((?:tappa_\d+_[a-z_0-9]+|logo_[a-z_]+|mascotte_[a-z_]+)\.(?:webp|png|jpe?g))"/g)) add(m[1], name);
 }
 // numero delle tappe, letto da app.js (il sito può averne un numero qualsiasi)
-const appText = existsSync(path.join(root, "app.js")) ? readFileSync(path.join(root, "app.js"), "utf8") : "";
+const appText = ["comune.js", "app.js"].map((f) => existsSync(path.join(root, f)) ? readFileSync(path.join(root, f), "utf8") : "").join("\n");
 const stops = [...new Set([...appText.matchAll(/["']?numero["']?\s*:\s*(\d+)/g)].map((m) => Number(m[1])))].sort((a, b) => a - b);
 // un'icona di blocco schermo per ogni tappa; pagina e immagine di condivisione solo se il sito le ha
 const hasShare = existsSync(path.join(root, "tappa")) || existsSync(path.join(root, "condivisione"));

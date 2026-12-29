@@ -1,15 +1,16 @@
 import { expect, test } from "@playwright/test";
+import { slug } from "./sito.mjs";
 
 const fakeEndpoint = "https://script.google.com/macros/s/TEST/exec";
 
 async function openWithEndpoint(page) {
-  await page.addInitScript((endpoint) => {
-    window.__calciEmailEndpoint = endpoint;
+  await page.addInitScript(({ endpoint, s }) => {
+    window.__tpEmailEndpoint = endpoint;
     if (!sessionStorage.getItem("email-test-init")) {
-      localStorage.removeItem("calci-email-step-done");
+      localStorage.removeItem(`${s}-email-step-done`);
       sessionStorage.setItem("email-test-init", "1");
     }
-  }, fakeEndpoint);
+  }, { endpoint: fakeEndpoint, s: slug });
   await page.goto("./?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#onboarding-email-form")).toBeVisible();
   await expect(page.locator("#onboarding-language-chips")).toBeHidden();
