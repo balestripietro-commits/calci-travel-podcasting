@@ -357,6 +357,9 @@ const helpButton = document.getElementById("help-button");
 const onboardingOverlay = document.getElementById("onboarding-overlay");
 const onboardingTitle = document.getElementById("onboarding-title");
 const onboardingHint = document.getElementById("onboarding-hint");
+const onboardingGuideChoice = document.getElementById("onboarding-guide-choice");
+const onboardingGuideYes = document.getElementById("onboarding-guide-yes");
+const onboardingGuideNo = document.getElementById("onboarding-guide-no");
 const onboardingLanguageChips = document.getElementById("onboarding-language-chips");
 const onboardingEmailForm = document.getElementById("onboarding-email-form");
 const onboardingEmailInput = document.getElementById("onboarding-email-input");
@@ -1334,6 +1337,10 @@ const onboardingUiStrings = {
   IT: {
     onboardingTitle: "Scegli la lingua per iniziare il percorso",
     onboardingHint: "Potrai cambiarla in ogni momento.",
+    onboardingGuideTitle: "Vuoi una breve guida al sito?",
+    onboardingGuideHint: "Ti mostra mappa, tappe e player in pochi passi. La ritrovi quando vuoi con il tasto «?».",
+    onboardingGuideYes: "Sì, mostrami",
+    onboardingGuideNo: "No, inizio subito",
     languageUnavailable: "Questa lingua non è ancora disponibile. Per ora puoi usare solo l'italiano.",
     languageUnavailableTitle: "Lingua non disponibile",
     languageUnavailableClose: "Chiudi",
@@ -1362,6 +1369,10 @@ const onboardingUiStrings = {
   EN: {
     onboardingTitle: "Choose your language to start the route",
     onboardingHint: "You can change it at any time.",
+    onboardingGuideTitle: "Would you like a quick guide?",
+    onboardingGuideHint: "It shows you the map, the stops and the player in a few steps. You can reopen it any time with the “?” button.",
+    onboardingGuideYes: "Yes, show me",
+    onboardingGuideNo: "No, start now",
     languageUnavailable: "This language is not available yet. For now, only Italian is available.",
     languageUnavailableTitle: "Language unavailable",
     languageUnavailableClose: "Close",
@@ -1390,6 +1401,10 @@ const onboardingUiStrings = {
   DE: {
     onboardingTitle: "Wähle deine Sprache, um die Route zu starten",
     onboardingHint: "Du kannst sie jederzeit ändern.",
+    onboardingGuideTitle: "Möchtest du eine kurze Einführung?",
+    onboardingGuideHint: "Sie zeigt dir in wenigen Schritten Karte, Stationen und Player. Mit der Taste „?“ kannst du sie jederzeit öffnen.",
+    onboardingGuideYes: "Ja, zeig mir",
+    onboardingGuideNo: "Nein, direkt starten",
     languageUnavailable: "Diese Sprache ist noch nicht verfügbar. Derzeit ist nur Italienisch verfügbar.",
     languageUnavailableTitle: "Sprache nicht verfügbar",
     languageUnavailableClose: "Schließen",
@@ -1418,6 +1433,10 @@ const onboardingUiStrings = {
   FR: {
     onboardingTitle: "Choisissez la langue pour commencer le parcours",
     onboardingHint: "Vous pourrez la changer à tout moment.",
+    onboardingGuideTitle: "Voulez-vous un petit guide du site ?",
+    onboardingGuideHint: "Il présente la carte, les étapes et le lecteur en quelques pas. Vous le retrouvez à tout moment avec le bouton « ? ».",
+    onboardingGuideYes: "Oui, montrez-moi",
+    onboardingGuideNo: "Non, commencer",
     languageUnavailable: "Cette langue n’est pas encore disponible. Pour le moment, seul l’italien est disponible.",
     languageUnavailableTitle: "Langue indisponible",
     languageUnavailableClose: "Fermer",
@@ -1446,6 +1465,10 @@ const onboardingUiStrings = {
   ES: {
     onboardingTitle: "Elige el idioma para iniciar el recorrido",
     onboardingHint: "Podrás cambiarlo en cualquier momento.",
+    onboardingGuideTitle: "¿Quieres una guía breve del sitio?",
+    onboardingGuideHint: "Te muestra el mapa, las paradas y el reproductor en pocos pasos. Puedes volver a abrirla con el botón «?».",
+    onboardingGuideYes: "Sí, muéstrame",
+    onboardingGuideNo: "No, empezar ya",
     languageUnavailable: "Este idioma aún no está disponible. Por ahora, solo está disponible el italiano.",
     languageUnavailableTitle: "Idioma no disponible",
     languageUnavailableClose: "Cerrar",
@@ -1474,6 +1497,10 @@ const onboardingUiStrings = {
   PT: {
     onboardingTitle: "Escolhe o idioma para iniciar o percurso",
     onboardingHint: "Podes alterá-lo a qualquer momento.",
+    onboardingGuideTitle: "Queres um pequeno guia do site?",
+    onboardingGuideHint: "Mostra o mapa, as paragens e o leitor em poucos passos. Podes reabri-lo quando quiseres com o botão «?».",
+    onboardingGuideYes: "Sim, mostra-me",
+    onboardingGuideNo: "Não, começar já",
     languageUnavailable: "Este idioma ainda não está disponível. Por enquanto, só está disponível o italiano.",
     languageUnavailableTitle: "Idioma indisponível",
     languageUnavailableClose: "Fechar",
@@ -1502,6 +1529,10 @@ const onboardingUiStrings = {
   RU: {
     onboardingTitle: "Выберите язык, чтобы начать маршрут",
     onboardingHint: "Язык можно изменить в любой момент.",
+    onboardingGuideTitle: "Показать краткую инструкцию?",
+    onboardingGuideHint: "Она за несколько шагов покажет карту, остановки и плеер. Её всегда можно открыть кнопкой «?».",
+    onboardingGuideYes: "Да, показать",
+    onboardingGuideNo: "Нет, начать сразу",
     languageUnavailable: "Этот язык пока недоступен. Сейчас доступен только итальянский.",
     languageUnavailableTitle: "Язык недоступен",
     languageUnavailableClose: "Закрыть",
@@ -2630,37 +2661,37 @@ let contextGuideInertStates = [];
 
 const playerContextGuideCopy = {
   IT: {
-    map: ["Trascina la mappa con un dito e usa due dita per ingrandire o ridurre. I numeri aprono le tappe; in basso leggerai la didascalia dell'audio.", "Questo tasto trova la tua posizione sulla mappa, se autorizzi il browser.", "Questo tasto apre le indicazioni a piedi in Google Maps.", "Questo tasto passa a Full player audio.", "La X chiude il full player e torna alla pagina. Chiudere questa guida non la premerà."],
+    map: ["Trascina la mappa con un dito e usa due dita per ingrandire o ridurre. I numeri aprono le tappe; in alto leggerai la didascalia dell'audio.", "Questo tasto trova la tua posizione sulla mappa, se autorizzi il browser.", "Questo tasto apre le indicazioni a piedi in Google Maps.", "Questo tasto passa a Full player audio.", "La X chiude il full player e torna alla pagina. Chiudere questa guida non la premerà."],
     listen: ["Questa è la vista Full player audio: qui ascolti la tappa e leggi la trascrizione completa. Se il titolo è lungo, scorre una volta per mostrarsi per intero.", "Questo tasto torna a Mappa + player, senza interrompere l'ascolto.", "La X chiude il full player e torna alla pagina. Chiudere questa guida non la premerà."],
     mapHelp: "Guida Mappa e player", listenHelp: "Guida Full player audio", close: "Chiudi guida", previous: "Indietro", next: "Avanti", finish: "Termina guida",
   },
   EN: {
-    map: ["Drag the map with one finger and pinch with two fingers to zoom. The numbers open stops; audio captions appear below.", "This button finds your position on the map if you allow location access.", "This button opens walking directions in Google Maps.", "This button switches to the full audio player.", "The X closes the full player and returns to the page. Closing this guide will not press it."],
+    map: ["Drag the map with one finger and pinch with two fingers to zoom. The numbers open stops; audio captions appear at the top.", "This button finds your position on the map if you allow location access.", "This button opens walking directions in Google Maps.", "This button switches to the full audio player.", "The X closes the full player and returns to the page. Closing this guide will not press it."],
     listen: ["This is the full audio player: listen to the stop and read the complete transcript. A long title scrolls once so you can read it all.", "This button returns to map and player without interrupting audio.", "The X closes the full player and returns to the page. Closing this guide will not press it."],
     mapHelp: "Map and player guide", listenHelp: "Full audio player guide", close: "Close guide", previous: "Back", next: "Next", finish: "Finish guide",
   },
   DE: {
-    map: ["Ziehe die Karte mit einem Finger und zoome mit zwei Fingern. Die Zahlen öffnen die Stationen; unten erscheint der Audiotext.", "Diese Taste zeigt deinen Standort auf der Karte, wenn du den Zugriff erlaubst.", "Diese Taste öffnet die Fußwegbeschreibung in Google Maps.", "Diese Taste wechselt zum Audio-Player im Vollbild.", "Das X schließt den Vollbild-Player und führt zur Seite zurück. Beim Schließen dieser Anleitung wird es nicht betätigt."],
+    map: ["Ziehe die Karte mit einem Finger und zoome mit zwei Fingern. Die Zahlen öffnen die Stationen; oben erscheint der Audiotext.", "Diese Taste zeigt deinen Standort auf der Karte, wenn du den Zugriff erlaubst.", "Diese Taste öffnet die Fußwegbeschreibung in Google Maps.", "Diese Taste wechselt zum Audio-Player im Vollbild.", "Das X schließt den Vollbild-Player und führt zur Seite zurück. Beim Schließen dieser Anleitung wird es nicht betätigt."],
     listen: ["Das ist der Audio-Player im Vollbild: Hier hörst du die Station und liest das vollständige Transkript. Ein langer Titel läuft einmal durch.", "Diese Taste führt zur Karte mit Player zurück, ohne die Wiedergabe zu unterbrechen.", "Das X schließt den Vollbild-Player und führt zur Seite zurück. Beim Schließen dieser Anleitung wird es nicht betätigt."],
     mapHelp: "Anleitung für Karte und Player", listenHelp: "Anleitung für den Audio-Player im Vollbild", close: "Anleitung schließen", previous: "Zurück", next: "Weiter", finish: "Anleitung beenden",
   },
   FR: {
-    map: ["Faites glisser la carte avec un doigt et pincez avec deux doigts pour zoomer. Les numéros ouvrent les étapes ; les sous-titres audio apparaissent en bas.", "Ce bouton affiche votre position sur la carte si vous autorisez la localisation.", "Ce bouton ouvre l'itinéraire à pied dans Google Maps.", "Ce bouton ouvre le lecteur audio plein écran.", "La croix ferme le lecteur plein écran et revient à la page. Fermer ce guide ne l'activera pas."],
+    map: ["Faites glisser la carte avec un doigt et pincez avec deux doigts pour zoomer. Les numéros ouvrent les étapes ; les sous-titres audio apparaissent en haut.", "Ce bouton affiche votre position sur la carte si vous autorisez la localisation.", "Ce bouton ouvre l'itinéraire à pied dans Google Maps.", "Ce bouton ouvre le lecteur audio plein écran.", "La croix ferme le lecteur plein écran et revient à la page. Fermer ce guide ne l'activera pas."],
     listen: ["Voici le lecteur audio plein écran : écoutez l'étape et lisez la transcription complète. Un titre long défile une fois pour être lu en entier.", "Ce bouton revient à la carte avec lecteur sans interrompre l'écoute.", "La croix ferme le lecteur plein écran et revient à la page. Fermer ce guide ne l'activera pas."],
     mapHelp: "Guide carte et lecteur", listenHelp: "Guide du lecteur audio plein écran", close: "Fermer le guide", previous: "Retour", next: "Suivant", finish: "Terminer le guide",
   },
   ES: {
-    map: ["Arrastra el mapa con un dedo y pellizca con dos dedos para ampliar o reducir. Los números abren las paradas; abajo aparecen los subtítulos del audio.", "Este botón muestra tu ubicación en el mapa si autorizas el acceso.", "Este botón abre las indicaciones a pie en Google Maps.", "Este botón abre el reproductor de audio completo.", "La X cierra el reproductor completo y vuelve a la página. Cerrar esta guía no la pulsará."],
+    map: ["Arrastra el mapa con un dedo y pellizca con dos dedos para ampliar o reducir. Los números abren las paradas; arriba aparecen los subtítulos del audio.", "Este botón muestra tu ubicación en el mapa si autorizas el acceso.", "Este botón abre las indicaciones a pie en Google Maps.", "Este botón abre el reproductor de audio completo.", "La X cierra el reproductor completo y vuelve a la página. Cerrar esta guía no la pulsará."],
     listen: ["Este es el reproductor de audio completo: escucha la parada y lee la transcripción íntegra. Un título largo se desplaza una vez para verlo entero.", "Este botón vuelve al mapa y reproductor sin interrumpir el audio.", "La X cierra el reproductor completo y vuelve a la página. Cerrar esta guía no la pulsará."],
     mapHelp: "Guía del mapa y reproductor", listenHelp: "Guía del reproductor de audio completo", close: "Cerrar guía", previous: "Atrás", next: "Siguiente", finish: "Terminar guía",
   },
   PT: {
-    map: ["Arraste o mapa com um dedo e aproxime ou afaste com dois dedos. Os números abrem as paragens; as legendas do áudio aparecem em baixo.", "Este botão mostra a sua localização no mapa, se autorizar o acesso.", "Este botão abre as indicações a pé no Google Maps.", "Este botão abre o leitor de áudio em ecrã completo.", "O X fecha o leitor em ecrã completo e regressa à página. Fechar este guia não o acionará."],
+    map: ["Arraste o mapa com um dedo e aproxime ou afaste com dois dedos. Os números abrem as paragens; as legendas do áudio aparecem em cima.", "Este botão mostra a sua localização no mapa, se autorizar o acesso.", "Este botão abre as indicações a pé no Google Maps.", "Este botão abre o leitor de áudio em ecrã completo.", "O X fecha o leitor em ecrã completo e regressa à página. Fechar este guia não o acionará."],
     listen: ["Este é o leitor de áudio em ecrã completo: ouça a paragem e leia a transcrição integral. Um título longo desloca-se uma vez para ser lido na íntegra.", "Este botão volta ao mapa e leitor sem interromper o áudio.", "O X fecha o leitor em ecrã completo e regressa à página. Fechar este guia não o acionará."],
     mapHelp: "Guia do mapa e leitor", listenHelp: "Guia do leitor de áudio em ecrã completo", close: "Fechar guia", previous: "Voltar", next: "Seguinte", finish: "Terminar guia",
   },
   RU: {
-    map: ["Перемещайте карту одним пальцем, а двумя пальцами изменяйте масштаб. Номера открывают остановки; внизу появляются субтитры к аудио.", "Эта кнопка показывает ваше местоположение на карте, если вы разрешите доступ.", "Эта кнопка открывает пешеходный маршрут в Google Картах.", "Эта кнопка открывает аудиоплеер на весь экран.", "Кнопка X закрывает полноэкранный плеер и возвращает на страницу. Закрытие инструкции не нажмёт её."],
+    map: ["Перемещайте карту одним пальцем, а двумя пальцами изменяйте масштаб. Номера открывают остановки; вверху появляются субтитры к аудио.", "Эта кнопка показывает ваше местоположение на карте, если вы разрешите доступ.", "Эта кнопка открывает пешеходный маршрут в Google Картах.", "Эта кнопка открывает аудиоплеер на весь экран.", "Кнопка X закрывает полноэкранный плеер и возвращает на страницу. Закрытие инструкции не нажмёт её."],
     listen: ["Это аудиоплеер на весь экран: слушайте остановку и читайте полную расшифровку. Длинный заголовок прокрутится один раз, чтобы показать его целиком.", "Эта кнопка возвращает к карте и плееру, не прерывая звук.", "Кнопка X закрывает полноэкранный плеер и возвращает на страницу. Закрытие инструкции не нажмёт её."],
     mapHelp: "Инструкция по карте и плееру", listenHelp: "Инструкция для аудиоплеера на весь экран", close: "Закрыть инструкцию", previous: "Назад", next: "Далее", finish: "Завершить инструкцию",
   },
@@ -2676,13 +2707,18 @@ function updatePlayerContextGuideLabels() {
   if (playerContextGuideNext) playerContextGuideNext.setAttribute("aria-label", copy.next);
 }
 
+/* Posizione e indicazioni: in Mappa + player si usano i tasti sulla mappa, quelli del pannello sono nascosti. */
+function firstVisibleControl(...controls) {
+  return controls.find((control) => control && !control.hidden && control.getClientRects().length) || controls[0];
+}
+
 function getPlayerContextGuideSteps(mode) {
   const copy = playerContextGuideCopy[currentLanguage] || playerContextGuideCopy.IT;
   if (mode === "map") {
     return [
       { text: copy.map[0] },
-      { text: copy.map[1], target: playerRecenterButton },
-      { text: copy.map[2], target: playerMapDirectionsButton },
+      { text: copy.map[1], target: firstVisibleControl(playerRecenterButton, mapRecenterButton) },
+      { text: copy.map[2], target: firstVisibleControl(playerMapDirectionsButton, mapDirectionsButton) },
       { text: copy.map[3], target: playerMapButton },
       { text: copy.map[4], target: playerCloseButton },
     ];
@@ -2696,15 +2732,20 @@ function getPlayerContextGuideSteps(mode) {
 
 function positionPlayerContextGuideSpotlight() {
   if (!contextGuideMode || !playerContextGuide) return;
-  if (contextGuideMode === "map") {
-    const dockTop = playerOverlay?.querySelector(".player-sheet")?.getBoundingClientRect().top || window.innerHeight;
-    playerContextGuideCard.style.setProperty("--context-guide-card-max-height", `${Math.max(100, dockTop - 92)}px`);
-  } else {
-    playerContextGuideCard.style.removeProperty("--context-guide-card-max-height");
-  }
   const step = getPlayerContextGuideSteps(contextGuideMode)[contextGuideStepIndex];
   const rect = step?.target?.getBoundingClientRect();
   const hasTarget = Boolean(rect && rect.width && rect.height && !step.target.hidden);
+  playerContextGuideCard.style.removeProperty("top");
+  if (contextGuideMode === "map") {
+    const dockTop = playerOverlay?.querySelector(".player-sheet")?.getBoundingClientRect().top || window.innerHeight;
+    // I tasti sulla mappa stanno in alto: la scheda scende sotto, senza coprirli.
+    const floating = hasTarget ? step.target.closest(".map-floating-controls")?.getBoundingClientRect() : null;
+    const cardTop = floating ? floating.bottom + 8 : 76;
+    if (floating) playerContextGuideCard.style.top = `${cardTop}px`;
+    playerContextGuideCard.style.setProperty("--context-guide-card-max-height", `${Math.max(100, dockTop - cardTop - 8)}px`);
+  } else {
+    playerContextGuideCard.style.removeProperty("--context-guide-card-max-height");
+  }
   playerContextGuide.classList.toggle("has-target", hasTarget);
   if (!hasTarget) return;
   playerContextGuide.style.setProperty("--context-guide-x", `${rect.left + rect.width / 2}px`);
@@ -5505,12 +5546,34 @@ function renderOnboardingLanguageSelector() {
       }
 
       setCurrentLanguage(languageCode);
-      setStoredValue(onboardingCompleteStorageKey, "true");
       replayAnimationClass(chip, "is-pulsing", 460);
-      closeOnboarding({ startGuide: true });
+      askForGuide();
     },
   });
 }
+
+// Secondo passo: la guida parte solo se la si vuole.
+function askForGuide() {
+  const strings = getUiStrings(currentLanguage);
+  onboardingTitle.textContent = strings.onboardingGuideTitle;
+  onboardingHint.textContent = strings.onboardingGuideHint;
+  onboardingGuideYes.textContent = strings.onboardingGuideYes;
+  onboardingGuideNo.textContent = strings.onboardingGuideNo;
+  onboardingLanguageChips.hidden = true;
+  onboardingGuideChoice.hidden = false;
+  onboardingGuideYes.focus({ preventScroll: true });
+}
+
+function answerGuideQuestion(wantsGuide) {
+  setStoredValue(onboardingCompleteStorageKey, "true");
+  closeOnboarding({ startGuide: wantsGuide });
+  if (!wantsGuide) {
+    scrollPageToTop();
+  }
+}
+
+onboardingGuideYes?.addEventListener("click", () => answerGuideQuestion(true));
+onboardingGuideNo?.addEventListener("click", () => answerGuideQuestion(false));
 
 // Sportello email: primo passo dell'onboarding, prima della scelta lingua. Spento di default.
 // Per riattivarlo impostare EMAIL_GATE_ENABLED a true. Le email vanno nel Foglio Google "Iscrizioni Vicopisano" (condiviso: la colonna Pagina distingue il sito)
@@ -5641,6 +5704,8 @@ function showOnboardingIfNeeded() {
 
   renderOnboardingTexts();
   renderOnboardingLanguageSelector();
+  onboardingGuideChoice.hidden = true;
+  onboardingLanguageChips.hidden = false;
   onboardingOverlay.classList.remove("is-hidden");
   document.body.classList.add("onboarding-open");
   setGuideBackgroundInert(true);

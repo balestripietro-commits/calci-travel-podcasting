@@ -48,6 +48,7 @@ const OMBRE = { corpo: 0.95, bordo: 5, contatto: 0.5, terra: 0.34 };
 /* Margine attorno all'immagine quadrata, per non tagliare le braccia aperte. */
 const LARGO = 1.6;
 const ALTO = 1.24;
+const TESTA = 0.92; // cima della testa, in parti del quadro
 /* A mezzo busto (lettore con la foto): quanta altezza del modello si vede e da dove parte, in quote del quadrato. */
 const BUSTO = { visto: 0.77, taglio: 0.275, largo: 1.85 };
 const telefono = window.matchMedia("(max-width: 1023px)");
@@ -325,11 +326,11 @@ async function avvia() {
     /* Nel lettore, sul telefono e nel pannello accanto alla mappa, la mascotte sta davanti alla foto a mezzo busto: viso e mani si leggono.
        Durante il passaggio fra due tappe cammina, quindi torna intera. */
     p.busto = p.img.id === "detail-mascot-image" && (telefono.matches || Boolean(p.img.closest(".is-map-panel"))) && !document.body.classList.contains("is-transition-audio");
-    /* In lingua dei segni, ovunque: a mezzo busto, più grande e più largo, perché le mani si leggano. */
+    /* In lingua dei segni la mascotte resta dov'è, con la testa nello stesso punto: cambia solo lo zoom, a mezzo busto, perché le mani si leggano. */
     const inLis = Boolean(lis?.dati || (lis?.traccia && p === eroe));
     const taglia = inLis ? LIS : BUSTO;
-    const cresce = inLis && p !== eroe && window.innerHeight > 640; // sulla mappa e nel lettore un po' più grande, se c'è posto
-    const alto = p.img.offsetTop - (cresce ? h * 0.1 : 0);
+    const cresce = inLis && p.img.id === "map-explore-mascot-image" && window.innerHeight > 640; // sulla mappa è piccola: un po' più grande, se c'è posto
+    const alto = p.img.offsetTop - (cresce ? h * 0.1 : inLis && p === eroe ? h * 0.09 : 0);
     if (cresce) h *= 1.16;
     p.busto ||= inLis;
     p.taglio = taglia.taglio;
@@ -337,16 +338,11 @@ async function avvia() {
     p.tela.classList.toggle("in-lis", inLis);
     if (p.busto) {
       const largo = Math.min(inLis ? Math.max(w * taglia.largo, h * 1.3) : w * taglia.largo, document.documentElement.clientWidth);
-      /* Più larga dell'immagine: se uscirebbe dallo schermo, rientra. */
+      /* Le mani arrivano a 0,4 volte l'altezza dall'asse: se uscissero dallo schermo, rientra di quel tanto. */
       let dentro = 0;
       if (inLis) {
-        const mezzo = p.img.getBoundingClientRect().left + w / 2;
-        const foto = p.img.closest(".player-artwork-stack")?.getBoundingClientRect(); // nel lettore: al centro della foto
-        if (foto) dentro = foto.left + foto.width / 2 - mezzo;
-        else if (p === eroe && !telefono.matches) dentro = (pagina.dir === "rtl" ? 1 : -1) * Math.min(w * 0.3, 130); // lontano dal testo accanto
-        const margine = p === eroe && !telefono.matches ? largo * 0.2 : 0; // ai lati la tela è vuota: può uscire un po'
-        const bordo = mezzo + dentro - largo / 2;
-        dentro += Math.max(0, -margine - bordo) - Math.max(0, bordo + largo - margine - document.documentElement.clientWidth);
+        const asse = p.img.getBoundingClientRect().left + w / 2;
+        dentro = Math.max(0, h * 0.4 - asse) - Math.max(0, asse + h * 0.4 - pagina.clientWidth);
       }
       Object.assign(p.tela.style, {
         width: `${largo}px`,
@@ -356,6 +352,7 @@ async function avvia() {
       });
       if (inLis) Object.assign(p.cartello.style, { left: p.tela.style.left, top: p.tela.style.top, width: `${largo}px`, height: `${h}px` });
       p.lato = Math.min(900, Math.round((h * dpr) / taglia.visto));
+      zooma(p, inLis, h / taglia.visto, p.img.offsetLeft + w / 2 + dentro, alto + h - (h / taglia.visto) * (TESTA - taglia.taglio));
       misura(p, Math.round((p.lato * taglia.visto * largo) / h), Math.round(p.lato * taglia.visto));
       return;
     }
@@ -367,9 +364,22 @@ async function avvia() {
       top: `${p.img.offsetTop + h - lato * ALTO}px`,
     });
     p.lato = Math.min(720, Math.round(lato * dpr));
+    zooma(p, inLis, lato, p.img.offsetLeft + w / 2, p.img.offsetTop + h - lato * TESTA);
     misura(p, Math.round(p.lato * LARGO), Math.round(p.lato * ALTO));
   }
   telefono.addEventListener("change", () => posti.forEach(disponi));
+
+  /* Entrando e uscendo dalla lingua dei segni si zooma sulla testa, che resta ferma: niente salti. */
+  function zooma(p, inLis, scala, x, y) {
+    const prima = p.quadro;
+    p.quadro = { inLis, scala, x, y };
+    if (!prima || prima.inLis === inLis || !p.inVista || !p.tela.animate) return;
+    p.tela.style.transformOrigin = `${x - parseFloat(p.tela.style.left)}px ${y - parseFloat(p.tela.style.top)}px`;
+    p.tela.animate(
+      [{ transform: `translate(${prima.x - x}px, ${prima.y - y}px) scale(${prima.scala / scala})` }, { transform: "none" }],
+      { duration: 450, easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
+    );
+  }
 
   function misura(p, larga, alta) {
     if (p.tela.width === larga && p.tela.height === alta) return; // riassegnarle svuoterebbe la tela

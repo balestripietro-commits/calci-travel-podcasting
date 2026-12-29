@@ -31,6 +31,8 @@ export function collectRuntimeErrors(page, { responseOrigin } = {}) {
 }
 
 export async function enterSite(page, { language = "it", guide = false, stop = 1 } = {}) {
+  // L'apertura con il logo ha una prova sua (access-flow): qui si salta.
+  await page.addInitScript(() => localStorage.setItem("tp-splash-calci", String(Date.now())));
   await page.goto(`/?tappa=${stop}&lang=${language}`, { waitUntil: "domcontentloaded" });
   const onboarding = page.locator("#onboarding-overlay");
   // Reopen the first-visit chooser when a test reuses a page that already
@@ -44,9 +46,12 @@ export async function enterSite(page, { language = "it", guide = false, stop = 1
     .filter({ hasText: new RegExp(`^${language.toUpperCase()}\\s`) })
     .click();
 
-  await expect(page.locator("#guide-layer")).toBeVisible();
-  if (!guide) {
-    await page.locator("#guide-skip-button").click();
+  await expect(page.locator("#onboarding-guide-choice")).toBeVisible();
+  await page.locator(guide ? "#onboarding-guide-yes" : "#onboarding-guide-no").click();
+  await expect(onboarding).toBeHidden();
+  if (guide) {
+    await expect(page.locator("#guide-layer")).toBeVisible();
+  } else {
     await expect(page.locator("#guide-layer")).toBeHidden();
   }
 
@@ -71,6 +76,16 @@ export async function openFullPlayer(page) {
 
 export function stopButton(page, stopNumber) {
   return page.locator(".stop-button").nth(stopNumber - 1);
+}
+
+/* La velocità si sceglie da un menu a tendina accanto alla durata (tp-controlli.js): "mini" o "full". */
+export function speedMenu(page, player) {
+  return page.locator(`.tp-speed--${player} .tp-speed-select`);
+}
+
+export async function chooseSpeed(page, player, rate) {
+  await speedMenu(page, player).selectOption(String(rate));
+  await expect(speedMenu(page, player)).toHaveValue(String(rate));
 }
 
 export async function watchClass(page, selector, className) {

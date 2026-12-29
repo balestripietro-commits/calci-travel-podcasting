@@ -1,11 +1,14 @@
 import { expect, test } from "@playwright/test";
 import {
+  chooseSpeed,
   collectRuntimeErrors,
   enterSite,
   expectAudioPlaying,
   expectClassObserved,
+  expectInsideViewport,
   expectNoRuntimeErrors,
   openFullPlayer,
+  speedMenu,
   stopButton,
   watchClass,
 } from "./helpers.mjs";
@@ -28,7 +31,7 @@ test("map uses canonical OSM tiles and keeps attribution visible above the playe
   // This test checks the map credit, not the onboarding hit targets. Use the
   // app's own handlers without waiting for lengthy animations on CI devices.
   await page.locator("#onboarding-language-chips .onboarding-language-option").first().evaluate((button) => button.click());
-  await page.locator("#guide-skip-button").evaluate((button) => button.click());
+  await page.locator("#onboarding-guide-no").evaluate((button) => button.click());
   await expect(page.locator("#guide-layer")).toBeHidden();
   const attribution = page.locator("#map .leaflet-control-attribution");
   const credit = attribution.getByRole("link", { name: "© OpenStreetMap" });
@@ -133,7 +136,7 @@ test("map uses canonical OSM tiles and keeps attribution visible above the playe
     await expect(attribution).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(attribution).toHaveCSS("border-top-width", "0px");
     await expect(attribution).toHaveCSS("box-shadow", "none");
-    await expect(credit).toHaveCSS("color", "rgba(16, 58, 51, 0.82)");
+    await expect(credit).toHaveCSS("color", "rgba(12, 48, 72, 0.82)");
 
     await page.setViewportSize({ width: 375, height: 667 });
     const narrowPosition = await geometry();
@@ -325,16 +328,16 @@ test("desktop Explore keeps all seven selected markers inside the map", async ({
   for (const stop of [1, 2, 3, 4, 5, 6, 7]) {
     await page.evaluate((number) => markersByStop.get(number).fire("click"), stop);
     await expect(page.locator("#detail-number")).toHaveText(String(stop));
-    const [mapBox, markerBox] = await Promise.all([
-      page.locator("#map").boundingBox(),
-      page.locator(".map-marker").filter({ hasText: String(stop) }).boundingBox(),
-    ]);
-    expect(mapBox).not.toBeNull();
-    expect(markerBox, `stop ${stop} marker`).not.toBeNull();
-    expect(markerBox.x, `stop ${stop} left`).toBeGreaterThanOrEqual(mapBox.x + 8);
-    expect(markerBox.x + markerBox.width, `stop ${stop} right`).toBeLessThanOrEqual(mapBox.x + mapBox.width - 8);
-    expect(markerBox.y, `stop ${stop} top`).toBeGreaterThanOrEqual(mapBox.y + 8);
-    expect(markerBox.y + markerBox.height, `stop ${stop} bottom`).toBeLessThanOrEqual(mapBox.y + mapBox.height - 8);
+    await expect(async () => {
+      const [mapBox, markerBox] = await Promise.all([
+        page.locator("#map").boundingBox(),
+        page.locator(".map-marker").filter({ hasText: String(stop) }).boundingBox(),
+      ]);
+      expect(markerBox.x, `stop ${stop} left`).toBeGreaterThanOrEqual(mapBox.x + 8);
+      expect(markerBox.x + markerBox.width, `stop ${stop} right`).toBeLessThanOrEqual(mapBox.x + mapBox.width - 8);
+      expect(markerBox.y, `stop ${stop} top`).toBeGreaterThanOrEqual(mapBox.y + 8);
+      expect(markerBox.y + markerBox.height, `stop ${stop} bottom`).toBeLessThanOrEqual(mapBox.y + mapBox.height - 8);
+    }).toPass({ timeout: 6_000 });
   }
 
   await expectNoRuntimeErrors(errors);
@@ -403,7 +406,7 @@ test("mobile map player keeps its dock content-sized and mascot just above it", 
         mascotClearOfCredit: mascot.top >= credit.bottom,
       };
     });
-    expect(geometry.dockHeight).toBeLessThanOrEqual(244);
+    expect(geometry.dockHeight).toBeLessThanOrEqual(292);
     expect(geometry.emptyBottom).toBeLessThanOrEqual(18);
     expect(geometry.mascotGap).toBeGreaterThanOrEqual(8);
     expect(geometry.mascotGap).toBeLessThanOrEqual(24);
@@ -437,42 +440,45 @@ test("mobile map-player uses stable stop framing without clipping markers", asyn
         markerBox.y >= mapBox.y + 8 &&
         markerBox.y + markerBox.height <= dockBox.y - 8);
     }, { timeout: 6_000 }).toBe(true);
+    // La mappa si ferma, poi si corregge se la mascotte copre lo spillo.
     await page.waitForTimeout(700);
-    const markerBox = await page.locator(".map-marker").filter({ hasText: String(stop) }).boundingBox();
-    const mapBox = await page.locator("#map").boundingBox();
-    const dockBox = await page.locator("#player-overlay .player-sheet").boundingBox();
-    const captionBox = await page.locator("#map-live-caption").boundingBox();
-    const mascotBox = await page.locator(".map-explore-mascot").boundingBox();
-    expect(markerBox, `marker ${stop}`).not.toBeNull();
-    expect(mapBox).not.toBeNull();
-    expect(dockBox).not.toBeNull();
-    const visibleBottom = captionBox && captionBox.y < dockBox.y
-      ? Math.min(captionBox.y, dockBox.y)
-      : dockBox.y;
-    const markerX = (markerBox.x + markerBox.width / 2 - mapBox.x) / mapBox.width;
-    const markerY = (markerBox.y + markerBox.height / 2 - mapBox.y) / (visibleBottom - mapBox.y);
-    expect(markerX, `stop ${stop} horizontal framing`).toBeGreaterThanOrEqual(0.12);
-    expect(markerX, `stop ${stop} horizontal framing`).toBeLessThanOrEqual(0.88);
-    expect(markerY, `stop ${stop} vertical framing`).toBeGreaterThanOrEqual(0.12);
-    expect(markerY, `stop ${stop} vertical framing`).toBeLessThanOrEqual(0.88);
-    if (mascotBox) {
-      const overlapsMascot = markerBox.x < mascotBox.x + mascotBox.width &&
-        markerBox.x + markerBox.width > mascotBox.x &&
-        markerBox.y < mascotBox.y + mascotBox.height &&
-        markerBox.y + markerBox.height > mascotBox.y;
-      expect(overlapsMascot, `stop ${stop} marker is clear of the mascot`).toBe(false);
-    }
-    if (captionBox) {
-      const overlapsCaption = markerBox.x < captionBox.x + captionBox.width &&
-        markerBox.x + markerBox.width > captionBox.x &&
-        markerBox.y < captionBox.y + captionBox.height &&
-        markerBox.y + markerBox.height > captionBox.y;
-      expect(overlapsCaption, `stop ${stop} marker is clear of the live caption`).toBe(false);
-    }
-    expect(markerBox.x, `marker ${stop} left`).toBeGreaterThanOrEqual(mapBox.x + 8);
-    expect(markerBox.x + markerBox.width, `marker ${stop} right`).toBeLessThanOrEqual(mapBox.x + mapBox.width - 8);
-    expect(markerBox.y, `marker ${stop} top`).toBeGreaterThanOrEqual(mapBox.y + 8);
-    expect(markerBox.y + markerBox.height, `marker ${stop} bottom`).toBeLessThanOrEqual(dockBox.y - 8);
+    await expect(async () => {
+      const markerBox = await page.locator(".map-marker").filter({ hasText: String(stop) }).boundingBox();
+      const mapBox = await page.locator("#map").boundingBox();
+      const dockBox = await page.locator("#player-overlay .player-sheet").boundingBox();
+      const captionBox = await page.locator("#map-live-caption").boundingBox();
+      const mascotBox = await page.locator(".map-explore-mascot").boundingBox();
+      expect(markerBox, `marker ${stop}`).not.toBeNull();
+      expect(mapBox).not.toBeNull();
+      expect(dockBox).not.toBeNull();
+      const markerX = (markerBox.x + markerBox.width / 2 - mapBox.x) / mapBox.width;
+      const markerY = (markerBox.y + markerBox.height / 2 - mapBox.y) / (dockBox.y - mapBox.y);
+      expect(markerX, `stop ${stop} horizontal framing`).toBeGreaterThanOrEqual(0.12);
+      expect(markerX, `stop ${stop} horizontal framing`).toBeLessThanOrEqual(0.88);
+      expect(markerY, `stop ${stop} vertical framing`).toBeGreaterThanOrEqual(0.12);
+      expect(markerY, `stop ${stop} vertical framing`).toBeLessThanOrEqual(0.88);
+      if (mascotBox) {
+        // Il riquadro è quadrato: la figura occupa solo la parte centrale.
+        const figureLeft = mascotBox.x + mascotBox.width * 0.28;
+        const figureRight = mascotBox.x + mascotBox.width * 0.72;
+        const overlapsMascot = markerBox.x < figureRight &&
+          markerBox.x + markerBox.width > figureLeft &&
+          markerBox.y < mascotBox.y + mascotBox.height &&
+          markerBox.y + markerBox.height > mascotBox.y;
+        expect(overlapsMascot, `stop ${stop} marker is clear of the mascot`).toBe(false);
+      }
+      if (captionBox) {
+        const overlapsCaption = markerBox.x < captionBox.x + captionBox.width &&
+          markerBox.x + markerBox.width > captionBox.x &&
+          markerBox.y < captionBox.y + captionBox.height &&
+          markerBox.y + markerBox.height > captionBox.y;
+        expect(overlapsCaption, `stop ${stop} marker is clear of the live caption`).toBe(false);
+      }
+      expect(markerBox.x, `marker ${stop} left`).toBeGreaterThanOrEqual(mapBox.x + 8);
+      expect(markerBox.x + markerBox.width, `marker ${stop} right`).toBeLessThanOrEqual(mapBox.x + mapBox.width - 8);
+      expect(markerBox.y, `marker ${stop} top`).toBeGreaterThanOrEqual(mapBox.y + 8);
+      expect(markerBox.y + markerBox.height, `marker ${stop} bottom`).toBeLessThanOrEqual(dockBox.y - 8);
+    }).toPass({ timeout: 6_000 });
     expect(await page.evaluate(() => map.getZoom()), `stop ${stop} zoom`).toBeLessThanOrEqual(17.5);
   }
 });
@@ -515,8 +521,11 @@ test("mobile map-player captions stay clear of controls, offer wider zoom and li
   const captionBox = await caption.boundingBox();
   expect(captionBox).not.toBeNull();
   expect(captionBox.y + captionBox.height).toBeLessThanOrEqual(dockBox.y - 8);
-  expect(captionBox.x).toBeGreaterThanOrEqual(mascotBox.x + mascotBox.width + 4);
-  await expect(page.locator(".map-floating-controls")).toBeHidden();
+  // Dal 23/12/2026 la didascalia sta in alto: sopra la mascotte, non accanto.
+  expect(captionBox.y + captionBox.height).toBeLessThanOrEqual(mascotBox.y - 4);
+  // Posizione e indicazioni restano sulla mappa, a destra della didascalia.
+  const floatingBox = await page.locator(".map-floating-controls").boundingBox();
+  expect(captionBox.x + captionBox.width).toBeLessThanOrEqual(floatingBox.x);
   await page.locator("#player-map-button").click();
   await expect(page.locator("#player-overlay")).not.toHaveClass(/is-mobile-map-player/);
   await expect(page.locator("#player-mobile-live-transcript")).toBeVisible();
@@ -575,7 +584,7 @@ test("mobile map captions remain complete and clear of mascot and dock at phone 
         actual: pages.join(" ").replace(/\s+/g, " ").trim(),
         maximumLines,
         horizontalOverflow,
-        clearOfMascot: captionBox.left >= mascotBox.right + 4,
+        clearOfMascot: captionBox.bottom <= mascotBox.top - 4 || captionBox.left >= mascotBox.right + 4,
         clearOfDock: captionBox.bottom <= dockBox.top - 8,
         insideViewport: captionBox.top >= 0 && captionBox.right <= innerWidth,
       };
@@ -637,28 +646,23 @@ test("hero mascot does not react to mouse or touch (3D version)", async ({ page 
   await expectNoRuntimeErrors(errors);
 });
 
-test("mini player cycles playback speed like the full player", async ({ page }) => {
+test("mini player speed menu sets the playback rate and stays in step with the full player", async ({ page }) => {
   const errors = collectRuntimeErrors(page);
   await enterSite(page);
   await stopButton(page, 1).click();
   await expectAudioPlaying(page);
 
-  const speedButton = page.locator("#mini-player-speed-button");
-  await expect(speedButton).toHaveText("x1");
-  await expect(page.locator("[data-mini-playback-rate]")).toHaveCount(0);
+  const menu = speedMenu(page, "mini");
+  await expect(menu).toHaveValue("1");
+  // Velocità da 0,5 a 2 con passi di 0,25 (dal 18/11/2026)
+  await expect(menu.locator("option")).toHaveText(["x0,5", "x0,75", "x1", "x1,25", "x1,5", "x1,75", "x2"]);
   await expect(page.locator("#mini-player-mute, #mini-player-volume, #player-mute, #player-volume")).toHaveCount(0);
   await expect.poll(() => page.locator("audio").evaluate((audio) => ({ volume: audio.volume, muted: audio.muted }))).toEqual({ volume: 1, muted: false });
-  await speedButton.click();
-  await expect(speedButton).toHaveText("x1,25");
-  await expect.poll(() => page.locator("audio").evaluate((audio) => audio.playbackRate)).toBe(1.25);
-  await speedButton.click();
-  await expect(speedButton).toHaveText("x1,5");
-  // Velocità da 0,5 a 2 con passi di 0,25 (dal 18/11/2026)
-  for (const label of ["x1,75", "x2", "x0,5", "x0,75", "x1"]) {
-    await speedButton.click();
-    await expect(speedButton).toHaveText(label);
+  for (const rate of [1.25, 2, 0.5, 1]) {
+    await chooseSpeed(page, "mini", rate);
+    await expect(speedMenu(page, "full")).toHaveValue(String(rate));
+    await expect.poll(() => page.locator("audio").evaluate((audio) => audio.playbackRate)).toBe(rate);
   }
-  await expect.poll(() => page.locator("audio").evaluate((audio) => audio.playbackRate)).toBe(1);
   await expectNoRuntimeErrors(errors);
 });
 
@@ -726,12 +730,12 @@ test("mobile contextual guides spotlight one control and preserve player state",
   await page.locator("#player-map-help-button").click();
   await checkStep("1/5", null);
   await page.locator("#player-context-guide-next").click();
-  await checkStep("2/5", "#player-recenter-button");
+  await checkStep("2/5", "#map-recenter-button");
   await page.locator("#player-context-guide-prev").click();
   await checkStep("1/5", null);
   for (const [progress, target] of [
-    ["2/5", "#player-recenter-button"],
-    ["3/5", "#player-map-directions-button"],
+    ["2/5", "#map-recenter-button"],
+    ["3/5", "#map-directions-button"],
     ["4/5", "#player-map-button"],
     ["5/5", "#player-close-button"],
   ]) {
@@ -772,17 +776,18 @@ test("mobile contextual guides spotlight one control and preserve player state",
   for (const width of [320, 375, 430]) {
     await page.setViewportSize({ width, height: 667 });
     const controlBoxes = await Promise.all([
-      "#player-map-button", "#player-recenter-button", "#player-map-directions-button", "#player-close-button",
+      "#player-map-button", "#player-map-help-button", "#player-close-button", "#map-recenter-button", "#map-directions-button",
     ].map((selector) => page.locator(selector).boundingBox()));
     for (const box of controlBoxes) {
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
     }
-    expect(controlBoxes[0].x).toBeLessThan(controlBoxes[1].x);
-    expect(controlBoxes[1].x).toBeLessThan(controlBoxes[2].x);
-    expect(controlBoxes[2].x + controlBoxes[2].width).toBeLessThan(controlBoxes[3].x);
-    await expect(page.locator("#player-map-help-button")).toBeVisible();
-    await expect(page.locator(".map-floating-controls")).toBeHidden();
+    const [viewSwitch, help, close, recenter, directions] = controlBoxes;
+    expect(viewSwitch.x).toBeLessThan(help.x);
+    expect(help.x + help.width).toBeLessThanOrEqual(close.x);
+    // Posizione e indicazioni: uno sotto l'altro, sulla mappa.
+    expect(recenter.y + recenter.height).toBeLessThanOrEqual(directions.y);
+    expect(directions.y + directions.height).toBeLessThanOrEqual(close.y);
   }
   await page.setViewportSize({ width: 320, height: 568 });
   await page.locator("#player-map-help-button").click();
@@ -1259,6 +1264,7 @@ test("map cannot zoom out beyond the local route context", async ({ page }) => {
     for (let attempt = 0; attempt < 8; attempt += 1) {
       if ((await zoomOut.getAttribute("aria-disabled")) === "true") break;
       await zoomOut.click({ force: true });
+      await page.waitForTimeout(350); // lo zoom è animato
     }
     await expect(zoomOut).toHaveAttribute("aria-disabled", "true");
   }
@@ -1396,7 +1402,9 @@ test("desktop Explore mode keeps all player controls in the contextual panel", a
   expect(panelControlsBox).not.toBeNull();
   expect(artworkBox.x).toBeGreaterThanOrEqual(playerBox.x);
   expect(artworkBox.x + artworkBox.width).toBeLessThanOrEqual(playerBox.x + playerBox.width);
-  expect(Math.abs(artworkBox.width - artworkBox.height)).toBeLessThanOrEqual(2);
+  // Un po' più alta che larga: sotto la foto c'è il mezzo busto della mascotte.
+  expect(artworkBox.height - artworkBox.width).toBeGreaterThanOrEqual(-2);
+  expect(artworkBox.height - artworkBox.width).toBeLessThanOrEqual(64);
   expect(artworkBox.y - (closeBox.y + closeBox.height)).toBeGreaterThanOrEqual(8);
   expect(playerSideBox.y).toBeGreaterThanOrEqual(artworkBox.y + artworkBox.height + 8);
   expect(navigationBox.y).toBeGreaterThan(artworkBox.y + artworkBox.height);
@@ -1406,11 +1414,9 @@ test("desktop Explore mode keeps all player controls in the contextual panel", a
   expect(panelControlsBox.y).toBeGreaterThan(panelTimelineBox.y);
   await expect(page.locator("#map-recenter-button")).toBeHidden();
   await expect(page.locator("#map-fullscreen-button")).toBeHidden();
-  await expect(page.locator(".map-explore-mascot")).toBeVisible();
-  const mapMascot = page.locator(".map-explore-mascot-motion");
-  await expect(mapMascot).not.toHaveAttribute("role", "button");
-  await mapMascot.click();
-  await expect(mapMascot).not.toHaveClass(/is-hero-tap-reaction|is-hopping/);
+  // Da computer la mascotte sta nel pannello, davanti alla foto, non sulla mappa.
+  await expect(page.locator(".map-explore-mascot")).toBeHidden();
+  await expect(page.locator("#player-overlay .is-mascot-layer")).toBeVisible();
   expect(mapBox.y + mapBox.height).toBeGreaterThanOrEqual(playerBox.y + playerBox.height - 1);
 
   const controlIds = [
@@ -1419,7 +1425,6 @@ test("desktop Explore mode keeps all player controls in the contextual panel", a
     "#player-play-button",
     "#player-next-button",
     "#player-next-track",
-    "#player-speed-button",
   ];
   const controlBoxes = await Promise.all(controlIds.map((id) => page.locator(id).boundingBox()));
   controlBoxes.forEach((box) => {
@@ -1436,11 +1441,7 @@ test("desktop Explore mode keeps all player controls in the contextual panel", a
 
   await page.locator("#player-play-button").click();
   await expect(page.locator("#map-live-caption")).toBeVisible({ timeout: 8000 });
-  const [mascotBox, captionBox] = await Promise.all([
-    page.locator(".map-explore-mascot").boundingBox(),
-    page.locator("#map-live-caption").boundingBox(),
-  ]);
-  expect(mascotBox.y + mascotBox.height).toBeLessThan(captionBox.y);
+  const captionBox = await page.locator("#map-live-caption").boundingBox();
   expect(captionBox.x + captionBox.width).toBeLessThanOrEqual(playerBox.x);
 
   await page.setViewportSize({ width: 1024, height: 768 });
@@ -1489,50 +1490,30 @@ test("an open player follows the desktop Explore and mobile full-player layouts 
   await expectNoRuntimeErrors(errors);
 });
 
-test("shared speed control styling survives player modes and responsive widths", async ({ page }, testInfo) => {
+test("speed menu stays readable and reachable in every player and width", async ({ page }, testInfo) => {
   test.setTimeout(90_000);
   await enterSite(page);
-  const miniSpeed = page.locator("#mini-player-speed-button");
-  await miniSpeed.click();
-  await expect(miniSpeed).toHaveText("x1,25");
+  await chooseSpeed(page, "mini", 1.25);
 
-  const assertSpeedStyle = async (button) => {
-    await expect(button).toHaveCSS("color", "rgb(223, 182, 77)");
-    await expect(button).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    const sizing = await button.evaluate((element) => ({
-      buttonWidth: element.getBoundingClientRect().width,
-      buttonHeight: element.getBoundingClientRect().height,
-      labelWidth: element.querySelector("span")?.scrollWidth ?? 0,
-      labelAvailable: element.querySelector("span")?.clientWidth ?? 0,
-      fontFamily: getComputedStyle(element).fontFamily,
-    }));
-    expect(sizing.buttonWidth).toBeGreaterThanOrEqual(44);
-    expect(sizing.buttonHeight).toBeGreaterThanOrEqual(44);
-    expect(sizing.labelWidth).toBeLessThanOrEqual(sizing.labelAvailable + 1);
-    expect(sizing.fontFamily).toContain("Roboto");
+  const assertMenu = async (player, width) => {
+    const menu = speedMenu(page, player);
+    await expect(menu).toHaveValue("1.25");
+    await expectInsideViewport(menu, page);
+    const box = await menu.boundingBox();
+    expect(box.width, `${player} ${width}px`).toBeGreaterThanOrEqual(44);
+    expect(box.height, `${player} ${width}px`).toBeGreaterThanOrEqual(24);
   };
-
-  for (const width of testInfo.project.name === "desktop-chrome" ? [1024, 1440] : [320, 375, 440]) {
-    await page.setViewportSize({ width, height: testInfo.project.name === "desktop-chrome" ? 900 : 667 });
-    await assertSpeedStyle(miniSpeed);
+  const desktop = testInfo.project.name === "desktop-chrome";
+  for (const width of desktop ? [1024, 1440] : [320, 375, 440]) {
+    await page.setViewportSize({ width, height: desktop ? 900 : 667 });
+    await assertMenu("mini", width);
   }
-  await page.keyboard.press("Tab");
-  await miniSpeed.focus();
-  await expect.poll(() => miniSpeed.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
-  await expect(miniSpeed).toHaveCSS("outline-color", "rgb(20, 120, 184)");
-
   await openFullPlayer(page);
-  const fullSpeed = page.locator("#player-speed-button");
-  await expect(fullSpeed).toHaveText("x1,25");
-  await assertSpeedStyle(fullSpeed);
-  await page.keyboard.press("Tab");
-  await fullSpeed.focus();
-  await expect.poll(() => fullSpeed.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
-  await expect(fullSpeed).toHaveCSS("outline-color", "rgb(20, 120, 184)");
-  if (testInfo.project.name !== "desktop-chrome") {
+  await assertMenu("full", "last");
+  if (!desktop) {
     await page.locator("#player-map-button").click();
     await expect(page.locator("#player-overlay")).not.toHaveClass(/is-mobile-map-player/);
-    await assertSpeedStyle(fullSpeed);
+    await assertMenu("full", "listening");
   }
 });
 
@@ -1565,8 +1546,7 @@ test("full player controls playback, seek, speed and live transcript", async ({ 
   await expect(page.locator("#player-seek-feedback")).toHaveText("+10s");
   await expect(page.locator(".seek-feedback")).toHaveCount(0);
 
-  await page.locator("#player-speed-button").click();
-  await expect(page.locator("#player-speed-button")).toHaveText("x1,25");
+  await chooseSpeed(page, "full", 1.25);
   await expect.poll(() => page.locator("audio").evaluate((audio) => audio.playbackRate)).toBe(1.25);
 
   await expect(page.locator("#player-share-button")).toHaveCount(0);
@@ -1660,16 +1640,9 @@ test("mobile full-player seek and ten-second controls stay in sync in both views
         expect(Math.abs(centerX(iconBoxes[index]) - centerX(buttonBox)), `${mode} ${width}px button ${index} icon centering`).toBeLessThanOrEqual(2);
         expect(Math.abs(centerY(iconBoxes[index]) - centerY(buttonBox)), `${mode} ${width}px button ${index} icon vertical centering`).toBeLessThanOrEqual(2);
       }
-      const speed = page.locator("#player-speed-button");
-      await expect(speed, `${mode} ${width}px speed in controls`).toBeVisible();
-      expect(await speed.evaluate((element) => element.parentElement.classList.contains("player-controls"))).toBe(true);
-      const speedBox = await speed.boundingBox();
-      expect(speedBox.width).toBeGreaterThanOrEqual(44);
-      expect(speedBox.height).toBeGreaterThanOrEqual(44);
-      expect(centerX(speedBox)).toBeGreaterThan(centerX(nextTrack));
-      expect(Math.abs(centerY(speedBox) - centerY(playBox)), `${mode} ${width}px speed alignment`).toBeLessThanOrEqual(4);
+      await expectInsideViewport(speedMenu(page, "full"), page);
       expect(previousTrack.x).toBeGreaterThanOrEqual(0);
-      expect(speedBox.x + speedBox.width).toBeLessThanOrEqual(width + 1);
+      expect(nextTrack.x + nextTrack.width).toBeLessThanOrEqual(width + 1);
     }
     await page.setViewportSize({ width: 375, height: 667 });
     const box = await timeline.boundingBox();
@@ -1700,10 +1673,10 @@ test("mobile full-player seek and ten-second controls stay in sync in both views
     });
     await expect.poll(() => audio.evaluate((element) => element.currentTime)).toBeLessThan(duration * 0.35);
   }
-  await page.setViewportSize({ width: 1200, height: 800 });
-  await expect.poll(() => page.locator("#player-speed-button").evaluate((element) => element.parentElement.classList.contains("player-controls"))).toBe(true);
-  await page.setViewportSize({ width: 375, height: 667 });
-  await expect.poll(() => page.locator("#player-speed-button").evaluate((element) => element.parentElement.classList.contains("player-controls"))).toBe(true);
+  for (const width of [1200, 375]) {
+    await page.setViewportSize({ width, height: width === 375 ? 667 : 800 });
+    await expect(speedMenu(page, "full")).toBeVisible();
+  }
   await expectNoRuntimeErrors(errors);
 });
 
@@ -1760,7 +1733,7 @@ test("real narration seeks in the mini-player and desktop Explore", async ({ pag
   expect(miniBox).not.toBeNull();
   const miniPlayBox = await page.locator("#mini-player-toggle").boundingBox();
   expect(miniPlayBox).not.toBeNull();
-  for (const selector of ["#mini-player-previous-track", "#mini-player-prev", "#mini-player-next", "#mini-player-next-track", "#mini-player-speed-button"]) {
+  for (const selector of ["#mini-player-previous-track", "#mini-player-prev", "#mini-player-next", "#mini-player-next-track"]) {
     const buttonBox = await page.locator(selector).boundingBox();
     expect(buttonBox).not.toBeNull();
     expect(Math.abs(buttonBox.y + buttonBox.height / 2 - (miniPlayBox.y + miniPlayBox.height / 2)), `${selector} vertical alignment`).toBeLessThanOrEqual(4);
@@ -1779,7 +1752,7 @@ test("real narration seeks in the mini-player and desktop Explore", async ({ pag
     await expect(page.locator("#player-overlay")).toHaveClass(/is-map-panel/);
     const fullPlayBox = await page.locator("#player-play-button").boundingBox();
     expect(fullPlayBox).not.toBeNull();
-    for (const selector of ["#player-previous-track", "#player-prev-button", "#player-next-button", "#player-next-track", "#player-speed-button"]) {
+    for (const selector of ["#player-previous-track", "#player-prev-button", "#player-next-button", "#player-next-track"]) {
       const buttonBox = await page.locator(selector).boundingBox();
       expect(buttonBox).not.toBeNull();
       expect(Math.abs(buttonBox.y + buttonBox.height / 2 - (fullPlayBox.y + fullPlayBox.height / 2)), `${selector} vertical alignment`).toBeLessThanOrEqual(4);

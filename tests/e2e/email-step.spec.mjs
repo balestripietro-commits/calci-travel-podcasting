@@ -20,6 +20,7 @@ async function chooseItalian(page) {
   await page.locator("#onboarding-language-chips .onboarding-language-option")
     .filter({ hasText: /^IT\s/ })
     .click();
+  await page.locator("#onboarding-guide-yes").click();
 }
 
 test("email step sends the address after consent and then continues", async ({ page }) => {
