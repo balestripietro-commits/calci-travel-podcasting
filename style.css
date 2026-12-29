@@ -10481,3 +10481,5 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible), [tabindex]:focus:
 }
 /* L'apertura con il logo passa davanti a tutto, anche alla scelta della lingua. */
 .tp-splash { z-index: 100000; cursor: pointer; }
+/* Da tastiera: il tasto a fuoco non resta a filo del bordo dello schermo. */
+.map-floating-controls > .map-action-button { scroll-margin: 16px; }

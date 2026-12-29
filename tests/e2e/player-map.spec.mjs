@@ -1414,9 +1414,12 @@ test("desktop Explore mode keeps all player controls in the contextual panel", a
   expect(panelControlsBox.y).toBeGreaterThan(panelTimelineBox.y);
   await expect(page.locator("#map-recenter-button")).toBeHidden();
   await expect(page.locator("#map-fullscreen-button")).toBeHidden();
-  // Da computer la mascotte sta nel pannello, davanti alla foto, non sulla mappa.
-  await expect(page.locator(".map-explore-mascot")).toBeHidden();
-  await expect(page.locator("#player-overlay .is-mascot-layer")).toBeVisible();
+  // Un posto solo: nel pannello con il 3D, sulla mappa se il 3D non parte (per esempio senza scheda grafica).
+  await expect(async () => {
+    const inPanel = await page.locator("#player-overlay .is-mascot-layer").isVisible();
+    const onMap = await page.locator(".map-explore-mascot").isVisible();
+    expect(inPanel).not.toBe(onMap);
+  }).toPass({ timeout: 10_000 });
   expect(mapBox.y + mapBox.height).toBeGreaterThanOrEqual(playerBox.y + playerBox.height - 1);
 
   const controlIds = [

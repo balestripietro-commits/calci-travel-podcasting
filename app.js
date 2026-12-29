@@ -2409,6 +2409,9 @@ function getMapVisibleAreaOffset() {
       visibleRight = Math.min(visibleRight, rect.left);
     } else if (rect.bottom < mapRect.bottom && rect.top <= mapRect.top + 1) {
       visibleTop = Math.max(visibleTop, rect.bottom);
+    } else if (blocker === mapLiveCaption && rect.bottom < mapRect.top + mapRect.height / 2) {
+      // Sul telefono la didascalia sta in alto: occupa la parte alta, non quella bassa.
+      visibleTop = Math.max(visibleTop, rect.bottom);
     } else {
       // A bottom sheet/caption that floats inside the map still reserves the
       // lower portion: keeping its top edge clear is safer than centering

@@ -190,8 +190,12 @@ test.describe("accessibility", () => {
     }
     await expect(page.locator("#player-directions-button")).toBeHidden();
     if (test.info().project.name === "desktop-chrome") {
-      // Nel pannello accanto alla mappa la mascotte sta davanti alla foto.
-      await expect(page.locator("#player-overlay .is-mascot-layer")).toBeVisible();
+      // Un posto solo: nel pannello con il 3D, sulla mappa se il 3D non parte (per esempio senza scheda grafica).
+      await expect(async () => {
+        const inPanel = await page.locator("#player-overlay .is-mascot-layer").isVisible();
+        const onMap = await page.locator(".map-explore-mascot").isVisible();
+        expect(inPanel).not.toBe(onMap);
+      }).toPass({ timeout: 10_000 });
     } else {
       await expect(page.locator("#player-overlay .is-mascot-layer")).toBeHidden();
       await expect(page.locator(".map-explore-mascot")).toBeVisible();
