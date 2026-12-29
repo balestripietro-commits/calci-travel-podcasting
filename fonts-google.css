@@ -1,11 +1,11 @@
 /* Font Google (Material Symbols Rounded, Roboto Flex) serviti dal sito: licenza Apache 2.0 / OFL. Scaricati il 25/11/2026. */
-/* fallback */
+/* Icone: ridotto ai soli disegni usati dal sito. Per aggiungerne uno: rigenerarlo da Material Symbols Rounded, peso 500. */
 @font-face {
   font-family: 'Material Symbols Rounded';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(assets/fonts/materialsymbolsrounded-1.woff2) format('woff2');
+  src: url(assets/fonts/icone-sito.woff2) format('woff2');
 }
 /* cyrillic-ext */
 @font-face {

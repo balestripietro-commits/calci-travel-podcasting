@@ -2,11 +2,11 @@
 <html lang="it" data-tp-theme="calci">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; font-src 'self'; media-src 'self' blob:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     <script src="tp-dominio.js?v=20261210"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Travel Podcasting Comune di Calci</title>
-    <link rel="icon" type="image/png" href="logo_calci.png" />
+    <link rel="icon" type="image/png" href="assets/icone/favicon-96.png" />
     <meta name="description" content="Percorso audio a tappe nel Comune di Calci, raccontato da Padre Bruno. Si apre dal telefono, senza app." />
     <link rel="canonical" href="https://travelpodcasting.it/calci/" />
     <meta name="theme-color" content="#0d4f7b" />
@@ -16,18 +16,19 @@
     <meta property="og:description" content="Percorso audio a tappe nel Comune di Calci, raccontato da Padre Bruno. Si apre dal telefono, senza app." />
     <meta property="og:url" content="https://travelpodcasting.it/calci/" />
     <meta property="og:locale" content="it_IT" />
-    <meta property="og:image" content="https://travelpodcasting.it/calci/assets/og-calci.jpg?v=5" />
+    <meta property="og:image" content="https://travelpodcasting.it/calci/assets/og-calci.jpg?v=6" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Calci si racconta passo dopo passo. Percorso audio di sette tappe con Padre Bruno, con mappa e tracciato." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="assets/leaflet/leaflet.css?v=1.9.4" />
-    <link rel="stylesheet" href="fonts-google.css?v=20261125-revisione" />
+    <link rel="stylesheet" href="fonts-google.css?v=20261229-ufficiale" />
     <link rel="stylesheet" href="design-system.css?v=20261224-blu" />
     <link rel="stylesheet" href="theme-calci.css?v=20261029-etichette" />
     <link rel="stylesheet" href="style.css?v=20261225-virgolette" />
-    <link rel="stylesheet" href="tp-controlli.css?v=20261224-blu" />
+    <link rel="stylesheet" href="tp-controlli.css?v=20261229-ufficiale" />
+    <link rel="stylesheet" href="mascotte-3d.css?v=20261229-ufficiale" />
   </head>
   <body class="tp-theme-calci">
 <div class="tp-splash" id="tp-splash" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-136.9 50 473.7 100" role="img" aria-label="Comune di Calci"><style>
@@ -40,8 +41,9 @@
 .tps-t0{animation-name:tps-t0;clip-path:inset(-8px 50% -8px 50%)}
 @keyframes tps-dx{0%{transform:translateX(0.0px)}12.5%{transform:translateX(0.0px)}30.0%{transform:translateX(137.4px)}75.0%{transform:translateX(137.4px)}87.5%{transform:translateX(0.0px)}100%{transform:translateX(0.0px)}}@keyframes tps-sx{0%{transform:translateX(0.0px)}12.5%{transform:translateX(0.0px)}30.0%{transform:translateX(-137.4px)}75.0%{transform:translateX(-137.4px)}87.5%{transform:translateX(0.0px)}100%{transform:translateX(0.0px)}}@keyframes tps-dot{0%{transform:scale(1);opacity:1}3.75%{transform:scale(1);opacity:1}12.5%{transform:scale(0);opacity:0}87.5%{transform:scale(0);opacity:0}96.25%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}@keyframes tps-t0{0%{clip-path:inset(-8px 50% -8px 50%)}12.5%{clip-path:inset(-8px 50% -8px 50%)}30.0%{clip-path:inset(-8px -3% -8px -3%)}75.0%{clip-path:inset(-8px -3% -8px -3%)}87.5%{clip-path:inset(-8px 50% -8px 50%)}100%{clip-path:inset(-8px 50% -8px 50%)}}
 @media (prefers-reduced-motion:reduce){.tps .a{animation:none}.tps [class*="tps-t"]{display:none}}
-</style><g class="tps"><g class="a tps-sx"><path class="ch" d="M52 62 L30 88 Q22 100 30 112 L52 138 M82 62 L60 88 Q52 100 60 112 L82 138"/></g><g class="a tps-dx"><path class="ch" transform="matrix(-1 0 0 1 200 0)" d="M52 62 L30 88 Q22 100 30 112 L52 138 M82 62 L60 88 Q52 100 60 112 L82 138"/></g><circle class="a tps-dot" cx="100" cy="100" r="15"/><g class="a tps-t0"><image href="logo_calci.png" x="-34.359999999999985" y="50.0" width="80" height="100" preserveAspectRatio="xMidYMid meet"/><text x="53.640000000000015" y="93.5">Comune di</text><text x="53.640000000000015" y="130.2">Calci</text></g></g></svg></svg></div>
+</style><g class="tps"><g class="a tps-sx"><path class="ch" d="M52 62 L30 88 Q22 100 30 112 L52 138 M82 62 L60 88 Q52 100 60 112 L82 138"/></g><g class="a tps-dx"><path class="ch" transform="matrix(-1 0 0 1 200 0)" d="M52 62 L30 88 Q22 100 30 112 L52 138 M82 62 L60 88 Q52 100 60 112 L82 138"/></g><circle class="a tps-dot" cx="100" cy="100" r="15"/><g class="a tps-t0"><image href="assets/icone/logo-calci-240.webp" x="-34.359999999999985" y="50.0" width="80" height="100" preserveAspectRatio="xMidYMid meet"/><text x="53.640000000000015" y="93.5">Comune di</text><text x="53.640000000000015" y="130.2">Calci</text></g></g></svg></svg></div>
 <script src="tp-avvio.js?v=20261125-csp"></script>
+<script src="mascotte-3d-avvio.js?v=20261229-ufficiale"></script>
     <div class="announcement-strip" aria-hidden="true">
       <div id="announcement-track" class="announcement-track"></div>
     </div>
@@ -130,7 +132,7 @@
 .tph-t0{animation-name:tph-t0;clip-path:inset(-8px 100% -8px 0)}.tph-t1{animation-name:tph-t1;clip-path:inset(-8px 100% -8px 0)}
 @keyframes tph-dx{0%{transform:translateX(0.0px)}12.083%{transform:translateX(0.0px)}20.0%{transform:translateX(280.7px)}27.5%{transform:translateX(280.7px)}35.417%{transform:translateX(0.0px)}62.083%{transform:translateX(0.0px)}70.0%{transform:translateX(194.9px)}77.5%{transform:translateX(194.9px)}85.417%{transform:translateX(0.0px)}100%{transform:translateX(0.0px)}}@keyframes tph-dot{0%{transform:scale(1);opacity:1}10.417%{transform:scale(1);opacity:1}12.083%{transform:scale(0);opacity:0}35.417%{transform:scale(0);opacity:0}37.083%{transform:scale(1);opacity:1}60.417%{transform:scale(1);opacity:1}62.083%{transform:scale(0);opacity:0}85.417%{transform:scale(0);opacity:0}87.083%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}@keyframes tph-t0{0%{clip-path:inset(-8px 100% -8px 0)}12.083%{clip-path:inset(-8px 100% -8px 0)}20.0%{clip-path:inset(-8px -3% -8px -3%)}27.5%{clip-path:inset(-8px -3% -8px -3%)}35.417%{clip-path:inset(-8px 100% -8px 0)}100%{clip-path:inset(-8px 100% -8px 0)}}@keyframes tph-t1{0%{clip-path:inset(-8px 100% -8px 0)}62.083%{clip-path:inset(-8px 100% -8px 0)}70.0%{clip-path:inset(-8px -3% -8px -3%)}77.5%{clip-path:inset(-8px -3% -8px -3%)}85.417%{clip-path:inset(-8px 100% -8px 0)}100%{clip-path:inset(-8px 100% -8px 0)}}
 @media (prefers-reduced-motion:reduce){.tph .a{animation:none}.tph [class*="tph-t"]{display:none}}
-</style><g class="tph"><g><path class="ch" d="M52 62 L30 88 Q22 100 30 112 L52 138 M82 62 L60 88 Q52 100 60 112 L82 138"/></g><g class="a tph-dx"><path class="ch" transform="matrix(-1 0 0 1 200 0)" d="M52 62 L30 88 Q22 100 30 112 L52 138 M82 62 L60 88 Q52 100 60 112 L82 138"/></g><circle class="a tph-dot" cx="100" cy="100" r="15"/><g class="a tph-t0"><image href="logo_calci.png" x="102" y="50.0" width="80" height="100" preserveAspectRatio="xMidYMid meet"/><text x="190" y="93.5">Comune di</text><text x="190" y="130.2">Calci</text></g><g class="a tph-t1"><text x="102" y="93.5">Travel</text><text x="102" y="130.2">Podcasting</text></g></g></svg></a></div>
+</style><g class="tph"><g><path class="ch" d="M52 62 L30 88 Q22 100 30 112 L52 138 M82 62 L60 88 Q52 100 60 112 L82 138"/></g><g class="a tph-dx"><path class="ch" transform="matrix(-1 0 0 1 200 0)" d="M52 62 L30 88 Q22 100 30 112 L52 138 M82 62 L60 88 Q52 100 60 112 L82 138"/></g><circle class="a tph-dot" cx="100" cy="100" r="15"/><g class="a tph-t0"><image href="assets/icone/logo-calci-240.webp" x="102" y="50.0" width="80" height="100" preserveAspectRatio="xMidYMid meet"/><text x="190" y="93.5">Comune di</text><text x="190" y="130.2">Calci</text></g><g class="a tph-t1"><text x="102" y="93.5">Travel</text><text x="102" y="130.2">Podcasting</text></g></g></svg></a></div>
           <span class="brand-sr" id="brand-name">Travel podcasting</span>
           <span class="brand-sr" id="brand-tag">Comune di Calci</span>
         </div>
@@ -158,20 +160,18 @@
                   <img
                     id="hero-mascot"
                     class="intro-portrait"
-                    src="assets/mascotte-mouth/mascotte_B.webp?v=20261225-mascot-bocca"
+                    src="assets/mascotte-mouth/mascotte_B.webp?v=20261229-ufficiale"
                     alt=""
                   />
                 </div>
               </div>
             </div>
             <div class="intro-copy">
-              <p class="eyebrow" id="eyebrow-text">Comune di Calci</p>
+              <p class="eyebrow" id="eyebrow-text"></p>
               <h1 id="landing-title" lang="it" translate="no">Buondì!</h1>
               <div class="intro-quote-block" id="intro-quote-block">
                 <p class="intro intro-lead intro-quote-title" id="intro-lead-text">Sono Padre Bruno.</p>
-                <p class="intro intro-quote" id="intro-text">
-                  Dalla Certosa alle vie di Calci, ti accompagnerò tra pievi, stemmi e racconti, tappa dopo tappa.
-                </p>
+                <p class="intro intro-quote" id="intro-text">Dalla Certosa alle vie di Calci, ti accompagnerò tra pievi, stemmi e racconti, tappa dopo tappa.</p>
               </div>
             </div>
           </div>
@@ -210,7 +210,7 @@
                     <img
                       id="map-explore-mascot-image"
                       class="map-explore-mascot-image"
-                      src="assets/mascotte-mouth/mascotte_B.webp?v=20261225-mascot-bocca"
+                      src="assets/mascotte-mouth/mascotte_B.webp?v=20261229-ufficiale"
                       alt=""
                     />
                   </div>
@@ -275,7 +275,7 @@
         <img
           id="mini-player-artwork"
           class="mini-player-artwork"
-          src="mascotte_calci.webp?v=20261225-mascot-bocca"
+          src="mascotte_calci.webp?v=20261229-ufficiale"
           alt="Artwork della traccia"
         />
         <span class="mini-player-text">
@@ -401,7 +401,7 @@
             <img
               id="detail-artwork-image"
               class="detail-artwork-image player-artwork-layer is-photo-layer"
-              src="mascotte_calci.webp?v=20261225-mascot-bocca"
+              src="mascotte_calci.webp?v=20261229-ufficiale"
               alt="Immagine della traccia"
             />
             <div
@@ -412,7 +412,7 @@
                 <img
                   id="detail-mascot-image"
                   class="detail-mascot-image"
-                  src="assets/mascotte-mouth/mascotte_B.webp?v=20261225-mascot-bocca"
+                  src="assets/mascotte-mouth/mascotte_B.webp?v=20261229-ufficiale"
                   alt="Padre Bruno, guida dell’itinerario"
                 />
               </div>
@@ -580,9 +580,10 @@
 
     <script src="assets/leaflet/leaflet.js?v=1.9.4"></script>
     <script src="tp-sito.js?v=20261225-chiusura"></script>
-    <script src="app.js?v=20261226-chiusura"></script>
+    <script src="app.js?v=20261229-ufficiale"></script>
     <script src="brand-extras.js?v=20261118-brand"></script>
     <script src="brand-guide.js?v=20261209-testo-normale"></script>
     <script src="tp-controlli.js?v=20261125-r9"></script>
+    <script type="module" src="mascotte-3d.js?v=20261229-ufficiale"></script>
   </body>
 </html>

@@ -1,0 +1,142 @@
+/* Mascotte 3D sopra le immagini: vedi mascotte-3d.js. */
+/* Non reagisce al clic: niente manina. */
+.mascot-motion-shell, .map-explore-mascot-image, .mascot-motion-shell img { cursor: default; }
+.mascot-breathing-shell { position: relative; }
+.mascotte-3d-tela { position: absolute; max-width: none; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
+.mascotte-3d .mascotte-3d-tela { opacity: 1; }
+/* La tela compare sopra l'immagine, che si spegne solo dopo: lo scambio non si vede. */
+.mascotte-3d .mascot-breathing-shell > img { opacity: 0; transition: opacity 0s 0.3s; }
+/* All'arrivo: niente immagine ferma, a meno che il 3D non tardi. Vedi mascotte-3d-avvio.js. */
+.arrivo-3d .mascot-breathing-shell > img { opacity: 0; transition: none; }
+.arrivo-fermo:not(.mascotte-3d) .mascot-breathing-shell > img { animation: mascotte-comparsa 0.5s ease-out; }
+@keyframes mascotte-comparsa { from { opacity: 0; transform: translateY(10px); } }
+/* L'ombra a terra è già nell'immagine, come nel 3D: niente alone attorno. */
+.mascot-breathing-shell > img { filter: none !important; }
+/* Il modello respira e saluta da solo: niente doppio movimento. */
+.mascotte-3d .mascot-motion-shell,
+.mascotte-3d .mascot-breathing-shell { animation: none !important; }
+
+/* Versione 3D: la mascotte è la protagonista della prima schermata. */
+@media (min-width: 1181px) {
+  .intro-portrait { width: 500px; max-height: 500px; }
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .intro-portrait { width: min(100%, 380px); max-height: 420px; }
+}
+@media (max-width: 860px) {
+  .intro-portrait { width: 100%; max-height: 320px; }
+  .intro-visual { justify-content: center; }
+  .mascot-motion-shell--hero { flex: none; width: clamp(200px, 62vw, 320px); margin-inline: auto; }
+}
+/* Spazio riservato prima che l'immagine arrivi: la pagina non salta. */
+.intro-portrait { aspect-ratio: 1; }
+
+/* Lettore sul telefono: a mezzo busto davanti alla foto. Il fondo del lettore sale come un velo su foto e mascotte insieme:
+   se sfumasse solo la mascotte, la foto si vedrebbe attraverso la tunica. */
+@media (max-width: 1023px) {
+  .mascotte-3d body:not(.is-transition-audio) .TPPlayerSheet .player-artwork .is-mascot-layer,
+  .mascotte-3d body:not(.is-transition-audio) .TPPlayerSheet .player-artwork.is-mascot-mode .is-mascot-layer {
+    /* Padre Bruno apre le braccia più di Brunelleschi: un po' più a destra, così le dita non escono dallo schermo. */
+    inset: auto auto -4% -13%;
+    width: 62%;
+    height: 99%;
+  }
+  .mascotte-3d body:not(.is-transition-audio) .TPPlayerSheet .player-artwork { translate: 14% 0; }
+  .mascotte-3d body:not(.is-transition-audio) .TPPlayerSheet .player-artwork-stack:has(.a-busto)::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    inset: auto -45% -9%;
+    height: 43%;
+    pointer-events: none;
+    --velo: var(--tp-player-surface-sheet-deep, #092f2c);
+    background: linear-gradient(to top,
+      var(--velo) 32%,
+      color-mix(in srgb, var(--velo) 93%, transparent) 39%,
+      color-mix(in srgb, var(--velo) 74%, transparent) 49%,
+      color-mix(in srgb, var(--velo) 48%, transparent) 60%,
+      color-mix(in srgb, var(--velo) 22%, transparent) 73%,
+      color-mix(in srgb, var(--velo) 6%, transparent) 86%,
+      transparent);
+  }
+  /* Mappa durante l'ascolto: intera e più grande. */
+  body.is-mobile-map-player-mode .map-explore-mascot { width: clamp(150px, 46vw, 200px); left: 0; }
+}
+
+/* Pannello accanto alla mappa, da computer: stesso mezzo busto davanti alla foto. Nel passaggio fra due tappe la mascotte torna sulla mappa, intera. */
+@media (min-width: 1024px) {
+  .mascotte-3d body.is-map-player-panel:not(.is-transition-audio) .map-explore-mascot { display: none; }
+  .mascotte-3d body:not(.is-transition-audio) .player-overlay.TPPlayerSheet.is-map-panel .player-sheet {
+    --alta: clamp(210px, calc(100dvh - 520px), 430px);
+    grid-template-rows: 44px var(--alta) minmax(0, 1fr);
+  }
+  .mascotte-3d body:not(.is-transition-audio) .player-overlay.TPPlayerSheet.is-map-panel .player-artwork {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    aspect-ratio: auto;
+  }
+  .mascotte-3d body:not(.is-transition-audio) .player-overlay.TPPlayerSheet.is-map-panel .player-artwork-stack {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+  }
+  .mascotte-3d body:not(.is-transition-audio) .player-overlay.TPPlayerSheet.is-map-panel .player-artwork .is-photo-layer {
+    inset: 0 0 auto auto;
+    width: min(84%, calc(var(--alta) * 0.97));
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .mascotte-3d body:not(.is-transition-audio) .player-overlay.TPPlayerSheet.is-map-panel .player-artwork .is-mascot-layer {
+    display: grid !important;
+    grid-template-rows: minmax(0, 1fr);
+    inset: auto auto 0 -9%;
+    width: 88%;
+    height: 82%;
+    opacity: 1;
+  }
+  .mascotte-3d body:not(.is-transition-audio) .player-overlay.TPPlayerSheet.is-map-panel .player-artwork-stack:has(.a-busto)::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    inset: auto -6% -1px;
+    height: 34%;
+    pointer-events: none;
+    --velo: var(--tp-player-surface-sheet-deep, #092f2c);
+    background: linear-gradient(to top,
+      var(--velo) 24%,
+      color-mix(in srgb, var(--velo) 92%, transparent) 33%,
+      color-mix(in srgb, var(--velo) 72%, transparent) 45%,
+      color-mix(in srgb, var(--velo) 46%, transparent) 58%,
+      color-mix(in srgb, var(--velo) 21%, transparent) 72%,
+      color-mix(in srgb, var(--velo) 6%, transparent) 86%,
+      transparent);
+  }
+}
+
+/* Lingua dei segni: pulsante accanto alla misura del testo e in cima al lettore; il segno in corso è scritto sopra la testa della mascotte. */
+.lis-bottone {
+  flex: none; min-width: 44px; height: 44px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--tp-color-primary, #0d4f7b); background: var(--tp-color-surface-container-low, #fff); color: var(--tp-color-primary, #0d4f7b);
+  font: 800 0.92rem/1 var(--tp-font-ui, system-ui, sans-serif); letter-spacing: 0.02em;
+}
+.lis-bottone:hover { background: var(--tp-color-primary, #0d4f7b); color: #fff; }
+.lis-bottone[aria-pressed="true"] { background: var(--tp-color-primary, #0d4f7b); color: #fff; }
+.lis-bottone:focus-visible { outline: 3px solid #e8c36d; outline-offset: 3px; }
+.lis-scritte { position: absolute; display: none; justify-content: center; pointer-events: none; z-index: 2; }
+.lis-in-corso .lis-scritte { display: flex; }
+.lis-scritte p { position: absolute; left: 50%; translate: -50%; margin: 0; width: max-content; text-align: center; white-space: nowrap; }
+.lis-segno { bottom: 90%; font: 800 clamp(1rem, 2.2vw, 1.35rem)/1.2 var(--tp-font-ui, system-ui, sans-serif); letter-spacing: 0.05em; }
+.lis-segno:empty { display: none; }
+.lis-segno b, .lis-segno i { display: inline-block; font-style: normal; padding: 5px 11px; }
+.lis-segno i { padding-inline: 5px; font-weight: 600; opacity: 0.6; color: var(--tp-color-primary, #0d4f7b); }
+.lis-segno b { border-radius: 10px; background: var(--tp-color-primary, #0d4f7b); color: #fff; }
+.lis-segno i + b, .lis-segno b:not(:only-child) { padding-inline: 8px; }
+.mascotte-3d-tela.in-lis { -webkit-mask-image: linear-gradient(to top, transparent, #000 16%); mask-image: linear-gradient(to top, transparent, #000 16%); }
+@media (max-width: 480px) { .lis-bottone { padding: 0 9px; } }
+.player-topbar .lis-bottone { border-color: currentColor; background: transparent; color: #fff; }
+.player-topbar .lis-bottone:hover, .player-topbar .lis-bottone[aria-pressed="true"] { background: #e8c36d; border-color: #e8c36d; color: #0b2f2c; }
+.mascotte-3d .player-artwork-stack:has(.in-lis)::after { display: none !important; }
