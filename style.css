@@ -1699,6 +1699,18 @@ body.is-map-fullscreen .map-explore-stop {
   animation-delay: 1s;
 }
 
+/* Il titolo lungo scorre: ai due lati sfuma invece di essere tagliato a metà lettera */
+.mini-player-text strong#mini-player-title.has-overflow {
+  direction: ltr;
+  width: calc(100% + 8px);
+  margin-left: -8px;
+  padding-left: 8px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8px, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8px, #000 calc(100% - 18px), transparent);
+}
+
+.mini-player-text strong#mini-player-title.has-overflow .mini-player-title-track { padding-right: 26px; }
+
 @keyframes mini-player-title-scroll {
   0%, 12% { transform: translateX(0); }
   58%, 68% { transform: translateX(calc(-1 * var(--mini-title-distance, 0px))); }
@@ -10027,7 +10039,7 @@ html[dir="rtl"] .player-timeline,
 html[dir="rtl"] .player-controls,
 html[dir="rtl"] .player-transport-group,
 html[dir="rtl"] .mini-player-controls,
-html[dir="rtl"] .brand-anim,
+html[dir="rtl"] .brand-anim svg,
 html[dir="rtl"] .stop-collection-segs,
 html[dir="rtl"] .mini-player-timeline,
 html[dir="rtl"] .mini-player-center,

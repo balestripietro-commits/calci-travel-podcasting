@@ -11,8 +11,9 @@ import {
   stopButton,
   watchClass,
 } from "./helpers.mjs";
+import { attive } from "./sito.mjs";
 
-const languageChecks = ["it", "en", "de", "fr", "es", "pt", "ru"];
+const languageChecks = attive(["it", "en", "de", "fr", "es", "pt", "ru"]);
 
 for (const code of languageChecks) {
   test(`interface localization is complete in ${languageNames[code]}`, async ({ page }, testInfo) => {

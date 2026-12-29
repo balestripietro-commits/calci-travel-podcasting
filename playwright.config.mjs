@@ -40,6 +40,7 @@ export default defineConfig({
   use: {
     baseURL,
     storageState,
+    serviceWorkers: "block", // l'ascolto senza rete ha una prova sua (senza-rete.spec.mjs)
     channel: process.env.PLAYWRIGHT_BROWSER_CHANNEL || "chrome",
     headless: true,
     locale: "it-IT",

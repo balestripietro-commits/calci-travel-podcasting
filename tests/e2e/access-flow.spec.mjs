@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { lingue, slug } from "./sito.mjs";
 
 test("first access asks for language and later access remembers it", async ({ page }) => {
   test.setTimeout(90_000);
@@ -22,11 +23,11 @@ test("first access asks for language and later access remembers it", async ({ pa
   await page.locator("#guide-skip-button").click();
   await expect(page.locator("#guide-layer")).toBeHidden();
 
-  const savedState = await page.evaluate(() => ({
-    onboardingCompleted: localStorage.getItem("vicopisano-onboarding-completed"),
-    language: localStorage.getItem("vicopisano-language"),
+  const savedState = await page.evaluate((s) => ({
+    onboardingCompleted: localStorage.getItem(`${s}-onboarding-completed`),
+    language: localStorage.getItem(`${s}-language`),
     savedValues: Object.values(localStorage),
-  }));
+  }), slug);
   expect(savedState.onboardingCompleted).toBe("true");
   expect(savedState.language).toBe("IT");
   expect(savedState.savedValues.some((value) => value.includes("@"))).toBe(false);
@@ -42,9 +43,10 @@ test("first access asks for language and later access remembers it", async ({ pa
 
 test.describe("browser in English", () => {
   test.use({ locale: "en-US" });
+  test.skip(!lingue.includes("en"), "Il percorso non è ancora in inglese.");
 
   test("opens in the remembered available language", async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("vicopisano-language", "EN"));
+    await page.addInitScript((s) => localStorage.setItem(`${s}-language`, "EN"), slug);
     await page.goto("./", { waitUntil: "domcontentloaded" });
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("#onboarding-title")).toHaveText("Choose your language to start the route");

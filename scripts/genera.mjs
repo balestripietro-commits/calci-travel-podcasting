@@ -23,15 +23,15 @@ export function datiSito() {
   const mondo = vm.createContext({ Map, console });
   mondo.window = mondo;
   for (const f of [...sito.moduliLingue, "tp-sito.js"]) vm.runInContext(leggi(f), mondo, { filename: f });
-  vm.runInContext(`${leggi("comune.js")}\n;Object.assign(window, { tappe, stopTitles, stopDescriptions, creditiFoto, STOP_ARTWORKS, testiComune });`, mondo, { filename: "comune.js" });
+  vm.runInContext(`${leggi("comune.js")}\n;Object.assign(window, { tappe, stopTitles, stopDescriptions, creditiFoto, STOP_ARTWORKS, testiComune, intermezziItaliani });`, mondo, { filename: "comune.js" });
   if (mondo.TPLangExtra) {
     const vuoto = () => new Proxy({}, { get: (o, k) => (o[k] ??= {}) });
     mondo.TPLangExtra.apply({ siteLanguages: [], uiStrings: vuoto(), onboardingUiStrings: {}, statusMessages: {}, stopTitles: mondo.stopTitles, stopDescriptions: mondo.stopDescriptions });
   }
-  const { tappe, stopTitles, stopDescriptions, creditiFoto, STOP_ARTWORKS, testiComune, TP_SITE, TP_MULTILINGUAL } = mondo;
+  const { tappe, stopTitles, stopDescriptions, creditiFoto, STOP_ARTWORKS, testiComune, intermezziItaliani, TP_SITE, TP_MULTILINGUAL } = mondo;
   if (TP_SITE.slug !== sito.slug || TP_SITE.name !== sito.nome) throw new Error("tp-sito.js e sito/dati.json non parlano dello stesso Comune.");
   const pronte = (l) => l === "it" || (TP_MULTILINGUAL?.readyLanguages || []).includes(l.toUpperCase());
-  return { ...sito, lingue: sito.lingue.filter(pronte), tappe, stopTitles, stopDescriptions, creditiFoto, STOP_ARTWORKS, testiComune, TP_SITE, tracce: TP_MULTILINGUAL?.tracks || [] };
+  return { ...sito, lingue: sito.lingue.filter(pronte), tappe, stopTitles, stopDescriptions, creditiFoto, STOP_ARTWORKS, testiComune, intermezziItaliani, TP_SITE, tracce: TP_MULTILINGUAL?.tracks || [] };
 }
 
 export function genera(uscita) {

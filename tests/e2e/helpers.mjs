@@ -1,4 +1,5 @@
 import { expect } from "@playwright/test";
+import { slug } from "./sito.mjs";
 
 export const languageNames = {
   it: "Italiano",
@@ -32,7 +33,7 @@ export function collectRuntimeErrors(page, { responseOrigin } = {}) {
 
 export async function enterSite(page, { language = "it", guide = false, stop = 1 } = {}) {
   // L'apertura con il logo ha una prova sua (access-flow): qui si salta.
-  await page.addInitScript(() => localStorage.setItem("tp-splash-vicopisano", String(Date.now())));
+  await page.addInitScript((s) => localStorage.setItem(`tp-splash-${s}`, String(Date.now())), slug);
   await page.goto(`/?tappa=${stop}&lang=${language}`, { waitUntil: "domcontentloaded" });
   const onboarding = page.locator("#onboarding-overlay");
   // Reopen the first-visit chooser when a test reuses a page that already

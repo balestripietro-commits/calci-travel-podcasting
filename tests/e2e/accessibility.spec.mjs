@@ -7,6 +7,7 @@ import {
   openFullPlayer,
   speedMenu,
 } from "./helpers.mjs";
+import { attive, lingue, titolo, titoloLungo } from "./sito.mjs";
 
 function formatViolations(violations) {
   return violations
@@ -150,7 +151,8 @@ test.describe("accessibility", () => {
     test.setTimeout(150_000);
     await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
     await ensureOnboardingVisible(page);
-    const availableLanguages = ["EN", "DE", "FR", "ES", "PT", "RU"];
+    const availableLanguages = attive(["en", "de", "fr", "es", "pt", "ru"]).map((l) => l.toUpperCase());
+    test.skip(!availableLanguages.length, "Il percorso è solo in italiano.");
     let axeChecked = false;
     for (const code of availableLanguages) {
       await page.goto(`/?tappa=1&lang=${code.toLowerCase()}`, { waitUntil: "domcontentloaded" });
@@ -164,6 +166,35 @@ test.describe("accessibility", () => {
         await expectNoAxeViolations(page, ".global-language-selector");
         axeChecked = true;
       }
+    }
+  });
+
+  test("unavailable language feedback is a readable modal", async ({ page }) => {
+    test.setTimeout(150_000);
+    const unavailableLanguages = [
+      ["EN", "Language unavailable", "Close"],
+      ["DE", "Sprache nicht verfügbar", "Schließen"],
+      ["FR", "Langue indisponible", "Fermer"],
+      ["ES", "Idioma no disponible", "Cerrar"],
+      ["PT", "Idioma indisponível", "Fechar"],
+      ["RU", "Язык недоступен", "Закрыть"],
+    ].filter(([code]) => !lingue.includes(code.toLowerCase()));
+    test.skip(!unavailableLanguages.length, "Tutte le lingue sono pronte.");
+    await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
+    await ensureOnboardingVisible(page);
+    let axeChecked = false;
+    for (const [code, title, closeLabel] of unavailableLanguages) {
+      await page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: new RegExp(`^${code}\\s`) }).click();
+      await expect(page.locator("#language-unavailable-modal")).toBeVisible({ timeout: 20_000 });
+      await expect(page.locator("#language-unavailable-title")).toHaveText(title);
+      await expect(page.locator("#language-unavailable-close")).toHaveAttribute("aria-label", closeLabel);
+      await expect(page.locator("#language-unavailable-close .material-symbols-rounded")).toHaveText("close");
+      if (!axeChecked) {
+        await expectNoAxeViolations(page, "#language-unavailable-modal .language-unavailable-card");
+        axeChecked = true;
+      }
+      await page.locator("#language-unavailable-close").click();
+      await expect(page.locator("#language-unavailable-modal")).toBeHidden();
     }
   });
 
@@ -401,23 +432,21 @@ test.describe("accessibility", () => {
   test("long listening titles remain readable with reduced motion", async ({ page }, testInfo) => {
     test.setTimeout(120_000);
     test.skip(testInfo.project.name !== "desktop-chrome", "Responsive reduced-motion audit runs once.");
-    // Dopo la revisione dei titoli, solo «Torre e Camminamento del Soccorso» è abbastanza lungo
-    // da attivare lo scorrimento, e solo alla larghezza di 320 px.
     for (const width of [320]) {
       await page.setViewportSize({ width, height: 667 });
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/?tappa=2&lang=it", { waitUntil: "domcontentloaded" });
+      await page.goto(`/?tappa=${titoloLungo}&lang=it`, { waitUntil: "domcontentloaded" });
       await ensureOnboardingVisible(page);
       await page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: /^IT\s/ }).click();
       await page.locator("#onboarding-guide-yes").click();
       await page.locator("#guide-skip-button").click();
-      await page.locator(".stop-button").nth(1).click();
+      await page.locator(".stop-button").nth(titoloLungo - 1).click();
       await page.locator("#mini-player-open").click();
       await page.locator("#player-map-button").click();
 
       const title = page.locator("#detail-title");
       // Dal 18/11/2026 il titolo va a capo su due righe: niente scorrimento, niente testo tagliato.
-      await expect(page.locator("#detail-title-text")).toHaveText("Torre e Camminamento del Soccorso");
+      await expect(page.locator("#detail-title-text")).toHaveText(titolo(titoloLungo));
       const box = await title.evaluate((element) => ({
         clientWidth: element.clientWidth,
         scrollWidth: element.scrollWidth,
