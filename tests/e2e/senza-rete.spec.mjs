@@ -1,12 +1,34 @@
+import { spawn } from "node:child_process";
 import { expect, test } from "@playwright/test";
 import { enterSite, expectAudioPlaying, stopButton } from "./helpers.mjs";
-import { numeri } from "./sito.mjs";
+import { numeri, slug } from "./sito.mjs";
 
-test.use({ serviceWorkers: "allow" });
+// "Senza rete" qui vuol dire che il sito non risponde più: un server tutto suo, che la prova spegne e riaccende.
+// (Il finto "offline" di Playwright, con il motore di Safari, blocca anche ciò che il telefono ha già in memoria.)
+const porta = Number(process.env.E2E_PORT || 4173) + 700;
+const sito = `http://127.0.0.1:${porta}`;
+test.use({
+  serviceWorkers: "allow",
+  baseURL: sito,
+  storageState: { cookies: [], origins: [{ origin: sito, localStorage: [{ name: `${slug}-email-step-done`, value: "true" }] }] },
+});
 
-test("the downloaded route opens and plays without a connection", async ({ page, context }, testInfo) => {
+let server;
+const accendi = async () => {
+  server = spawn("node", ["dev-server.mjs", String(porta)], { env: { ...process.env, E2E_STATIC_ROOT: process.env.E2E_STATIC_ROOT || "dist" }, stdio: "ignore" });
+  await expect.poll(() => fetch(sito).then((r) => r.ok, () => false)).toBe(true);
+};
+const spegni = async () => {
+  server?.kill("SIGKILL");
+  await expect.poll(() => fetch(sito).then(() => false, () => true)).toBe(true);
+};
+test.afterEach(() => server?.kill("SIGKILL"));
+
+test("the downloaded route opens and plays without a connection", async ({ page }, testInfo) => {
   test.skip(!["mobile-chrome", "iphone-safari"].includes(testInfo.project.name), "Si scarica solo sul telefono.");
   test.setTimeout(120_000);
+  test.skip(Boolean(process.env.E2E_BASE_URL), "Serve un server da spegnere.");
+  await accendi();
   await enterSite(page);
   const box = page.locator(".tp-scarica");
   await expect(box).toBeVisible({ timeout: 15_000 });
@@ -14,7 +36,9 @@ test("the downloaded route opens and plays without a connection", async ({ page,
   await box.locator("button").click();
   await expect(box).toHaveAttribute("data-stato", "fatto", { timeout: 60_000 });
 
-  await context.setOffline(true);
+  await spegni();
+  await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#detail-number")).toHaveText("1");
   // Anche il codice QR di una tappa si apre: porta alla pagina scaricata.
   await page.goto("/tappa/3/?lang=it", { waitUntil: "domcontentloaded" });
   await expect(page).toHaveURL(/\?tappa=3&lang=it/);
@@ -29,7 +53,7 @@ test("the downloaded route opens and plays without a connection", async ({ page,
     await expect(page.locator("#map-live-caption")).toContainText(/\S/);
   }
 
-  await context.setOffline(false);
+  await accendi();
   await page.goto("/?lang=it", { waitUntil: "domcontentloaded" });
   await expect(box).toHaveAttribute("data-stato", "fatto", { timeout: 15_000 });
   await box.locator("button").click();
