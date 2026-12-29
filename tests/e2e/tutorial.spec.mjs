@@ -20,6 +20,7 @@ test("initial transcript stays hidden through onboarding and tutorial until audi
   });
 
   await page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: /^IT\s/ }).click();
+  await page.locator("#onboarding-guide-yes").click();
   await expect(page.locator("#guide-layer")).toBeVisible();
   await page.waitForTimeout(3_000);
   expect(await page.evaluate(() => window.__initialCaptionFlashed)).toBe(false);
@@ -56,7 +57,7 @@ test("tutorial keeps desktop in the map experience and mobile in the full player
   await expect(text).not.toHaveText(firstText);
   await expect(guide).toHaveClass(/is-pointing-/);
   await expect(guide).not.toHaveClass(/is-repositioning/);
-  await expectInsideViewport(guide, page);
+  await expect(() => expectInsideViewport(guide, page)).toPass({ timeout: 6_000 }); // la pagina scorre fino al bersaglio
   if (testInfo.project.name !== "desktop-chrome") {
     await expect(text).toContainText("ricentra");
     await expect(page.locator("#map-recenter-button")).toHaveClass(/is-guide-highlighted/);
@@ -396,17 +397,17 @@ test("tutorial blocks pointer, keyboard and assistive access to background contr
   await expect(page.locator("#guide-next-button")).toBeFocused();
 
   // Un controllo sempre visibile sotto la guida (lo zoom della mappa): la lista tappe ora è sotto la piega.
-  const stop = page.locator(".map-stage-frame .leaflet-control-zoom a").first();
+  const stop = testInfo.project.name === "desktop-chrome"
+    ? page.locator(".map-stage-frame .leaflet-control-zoom a").first()
+    : page.locator("#map-recenter-button"); // sul telefono lo zoom è nascosto
   const stopBox = await stop.boundingBox();
   expect(stopBox).not.toBeNull();
   await page.mouse.click(stopBox.x + stopBox.width / 2, stopBox.y + stopBox.height / 2);
   await expect(page.locator('.stop-button[aria-current="true"] .stop-index')).toHaveText("1");
 
-  if (testInfo.project.name === "desktop-chrome") {
-    await expect(page.locator("#guide-exit-confirm")).toBeVisible();
-    await page.locator("#guide-exit-confirm-cancel").click();
-    await expect(page.locator("#guide-exit-confirm")).toBeHidden();
-  }
+  await expect(page.locator("#guide-exit-confirm")).toBeVisible();
+  await page.locator("#guide-exit-confirm-cancel").click();
+  await expect(page.locator("#guide-exit-confirm")).toBeHidden();
   await page.locator("#guide-skip-button").click();
   await expect(page.locator(".app-shell")).toHaveJSProperty("inert", false);
   await expect(page.locator("#mini-player")).toHaveJSProperty("inert", false);

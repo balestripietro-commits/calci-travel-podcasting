@@ -2,11 +2,12 @@ import { expect, test } from "@playwright/test";
 import {
   collectRuntimeErrors,
   enterSite,
-  expectInsideViewport,
   expectClassObserved,
+  expectInsideViewport,
   expectNoRuntimeErrors,
   languageNames,
   openFullPlayer,
+  speedMenu,
   stopButton,
   watchClass,
 } from "./helpers.mjs";
@@ -42,7 +43,7 @@ test("full player fits the viewport without horizontal overflow", async ({ page 
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).overflowX)).toBe("hidden");
   await expect.poll(() => page.locator("#player-overlay").evaluate((element) => element.scrollHeight <= element.clientHeight + 1)).toBe(true);
   await expectInsideViewport(page.locator("#player-play-button"), page);
-  await expectInsideViewport(page.locator("#player-speed-button"), page);
+  await expectInsideViewport(speedMenu(page, "full"), page);
   await expectInsideViewport(page.locator("#player-close-button"), page);
   await expect(page.locator("#player-close-button .material-symbols-rounded")).toHaveText("close");
   if (test.info().project.name === "mobile-chrome") {
@@ -56,7 +57,6 @@ test("full player fits the viewport without horizontal overflow", async ({ page 
       page.locator("#player-prev-button").boundingBox(),
       page.locator("#player-play-button").boundingBox(),
       page.locator("#player-next-button").boundingBox(),
-      page.locator("#player-speed-button").boundingBox(),
     ]);
     controlBoxes.forEach((box) => expect(box).not.toBeNull());
 

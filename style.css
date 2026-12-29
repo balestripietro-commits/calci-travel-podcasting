@@ -10450,3 +10450,36 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible), [tabindex]:focus:
     margin-inline: auto;
   }
 }
+
+/* Telefoni bassi: la scheda della guida sta tutta tra i tasti della mappa e il pannello. */
+@media (max-width: 767px) and (max-height: 640px) {
+  .player-context-guide.is-map-guide .player-context-guide-card { padding: 8px 14px; border-radius: 18px; }
+  .player-context-guide.is-map-guide .player-context-guide-progress { position: absolute; bottom: 22px; left: 14px; margin: 0; }
+  .player-context-guide.is-map-guide #player-context-guide-text { margin-bottom: 6px; font-size: 0.95rem; line-height: 1.25; }
+}
+
+/* Primo ingresso, secondo passo: guida sì o no. */
+.onboarding-guide-choice { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.onboarding-guide-choice[hidden], .onboarding-language-chips[hidden] { display: none; }
+.onboarding-guide-button { flex: 1 1 200px; max-width: 280px; min-height: 54px; padding: 12px 20px; border-radius: 999px; font: 700 1.05rem/1.2 var(--tp-font-ui); cursor: pointer; }
+
+/* Testata sul telefono: il logo ha lo spazio che merita, la lingua resta come mondo e freccia. */
+@media (max-width: 480px) {
+  .site-header .header-actions { flex: none; gap: 6px; }
+  .site-header .global-language-current { width: 60px; min-height: 44px; justify-content: center; gap: 2px; padding: 0 4px; }
+  .site-header .global-language-selector { display: flex; align-items: center; }
+  .site-header #global-language-current-label { display: none; }
+  .site-header .global-language-current-icon { display: inline-block; }
+  .brand-anim { flex: 1 1 auto; min-width: 0; }
+  .brand-anim svg { width: 100%; height: auto; max-height: 40px; }
+}
+/* Schermi strettissimi: il logo ha una riga sua. */
+@media (max-width: 350px) {
+  .site-header { flex-wrap: wrap; }
+  .brand-lockup { flex: 1 0 100%; }
+  .brand-anim svg { max-height: 34px; width: auto; height: 34px; }
+}
+/* L'apertura con il logo passa davanti a tutto, anche alla scelta della lingua. */
+.tp-splash { z-index: 100000; cursor: pointer; }
+/* Da tastiera: il tasto a fuoco non resta a filo del bordo dello schermo. */
+.map-floating-controls > .map-action-button { scroll-margin: 16px; }

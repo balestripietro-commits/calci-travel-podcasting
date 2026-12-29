@@ -16,9 +16,19 @@ concurrency:
 
 jobs:
   test:
-    name: Playwright E2E
+    name: Playwright E2E (${{ matrix.nome }})
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    # In parallelo: tutti insieme superavano i 25 minuti e venivano annullati.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nome: computer-1, prove: "--project=desktop-chrome --fully-parallel --shard=1/2" }
+          - { nome: computer-2, prove: "--project=desktop-chrome --fully-parallel --shard=2/2" }
+          - { nome: telefono-1, prove: "--project=mobile-chrome --fully-parallel --shard=1/2" }
+          - { nome: telefono-2, prove: "--project=mobile-chrome --fully-parallel --shard=2/2" }
+          - { nome: telefono-piccolo, prove: "--project=mobile-low-chrome" }
     env:
       CI: "true"
       PLAYWRIGHT_BROWSER_CHANNEL: chromium
@@ -40,14 +50,14 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Build and run E2E tests
-        run: npm run test:e2e:dist
+        run: npm run test:e2e:dist -- ${{ matrix.prove }}
 
       - name: Upload Playwright diagnostics
         if: failure()
         continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
-          name: playwright-diagnostics-${{ github.run_attempt }}
+          name: playwright-diagnostics-${{ matrix.nome }}-${{ github.run_attempt }}
           path: work/e2e-results/**/trace.zip
           if-no-files-found: ignore
           retention-days: 3

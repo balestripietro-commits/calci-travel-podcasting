@@ -117,7 +117,7 @@
   }
 }
 
-/* Lingua dei segni: pulsante accanto alla misura del testo e in cima al lettore; il segno in corso è scritto sopra la testa della mascotte. */
+/* Lingua dei segni: pulsante accanto alla misura del testo e in cima al lettore; il segno in corso è scritto sulla tunica, in basso: non copre viso, mani, né le tappe sulla mappa. */
 .lis-bottone {
   flex: none; min-width: 44px; height: 44px; padding: 0 12px; border-radius: 999px; cursor: pointer;
   border: 1.5px solid var(--tp-color-primary, #0d4f7b); background: var(--tp-color-surface-container-low, #fff); color: var(--tp-color-primary, #0d4f7b);
@@ -129,12 +129,15 @@
 .lis-scritte { position: absolute; display: none; justify-content: center; pointer-events: none; z-index: 2; }
 .lis-in-corso .lis-scritte { display: flex; }
 .lis-scritte p { position: absolute; left: 50%; translate: -50%; margin: 0; width: max-content; text-align: center; white-space: nowrap; }
-.lis-segno { bottom: 90%; font: 800 clamp(1rem, 2.2vw, 1.35rem)/1.2 var(--tp-font-ui, system-ui, sans-serif); letter-spacing: 0.05em; }
+.lis-segno { bottom: 5%; font: 800 clamp(1rem, 2.2vw, 1.35rem)/1.2 var(--tp-font-ui, system-ui, sans-serif); letter-spacing: 0.05em; }
 .lis-segno:empty { display: none; }
 .lis-segno b, .lis-segno i { display: inline-block; font-style: normal; padding: 5px 11px; }
-.lis-segno i { padding-inline: 5px; font-weight: 600; opacity: 0.6; color: var(--tp-color-primary, #0d4f7b); }
 .lis-segno b { border-radius: 10px; background: var(--tp-color-primary, #0d4f7b); color: #fff; }
-.lis-segno i + b, .lis-segno b:not(:only-child) { padding-inline: 8px; }
+/* Parola sillabata con le dita: un solo cartellino, la lettera in corso è in oro. */
+.lis-segno:has(i) { padding: 5px 9px; border-radius: 10px; background: var(--tp-color-primary, #0d4f7b); color: #fff; font-size: clamp(0.9rem, 2vw, 1.25rem); letter-spacing: 0.02em; }
+.lis-segno i, .lis-segno:has(i) b { padding: 0 1px; }
+.lis-segno i { font-weight: 700; opacity: 0.72; }
+.lis-segno:has(i) b { border-radius: 0; background: none; color: #f3cf7a; font-weight: 900; box-shadow: 0 2px currentColor; }
 .mascotte-3d-tela.in-lis { -webkit-mask-image: linear-gradient(to top, transparent, #000 16%); mask-image: linear-gradient(to top, transparent, #000 16%); }
 @media (max-width: 480px) { .lis-bottone { padding: 0 9px; } }
 .player-topbar .lis-bottone { border-color: currentColor; background: transparent; color: #fff; }

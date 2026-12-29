@@ -26,9 +26,9 @@
     <link rel="stylesheet" href="fonts-google.css?v=20261229-ufficiale" />
     <link rel="stylesheet" href="design-system.css?v=20261224-blu" />
     <link rel="stylesheet" href="theme-calci.css?v=20261029-etichette" />
-    <link rel="stylesheet" href="style.css?v=20261225-virgolette" />
+    <link rel="stylesheet" href="style.css?v=20261229-guida" />
     <link rel="stylesheet" href="tp-controlli.css?v=20261229-ufficiale" />
-    <link rel="stylesheet" href="mascotte-3d.css?v=20261229-ufficiale" />
+    <link rel="stylesheet" href="mascotte-3d.css?v=20261229-guida" />
   </head>
   <body class="tp-theme-calci">
 <div class="tp-splash" id="tp-splash" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-136.9 50 473.7 100" role="img" aria-label="Comune di Calci"><style>
@@ -42,8 +42,8 @@
 @keyframes tps-dx{0%{transform:translateX(0.0px)}12.5%{transform:translateX(0.0px)}30.0%{transform:translateX(137.4px)}75.0%{transform:translateX(137.4px)}87.5%{transform:translateX(0.0px)}100%{transform:translateX(0.0px)}}@keyframes tps-sx{0%{transform:translateX(0.0px)}12.5%{transform:translateX(0.0px)}30.0%{transform:translateX(-137.4px)}75.0%{transform:translateX(-137.4px)}87.5%{transform:translateX(0.0px)}100%{transform:translateX(0.0px)}}@keyframes tps-dot{0%{transform:scale(1);opacity:1}3.75%{transform:scale(1);opacity:1}12.5%{transform:scale(0);opacity:0}87.5%{transform:scale(0);opacity:0}96.25%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}@keyframes tps-t0{0%{clip-path:inset(-8px 50% -8px 50%)}12.5%{clip-path:inset(-8px 50% -8px 50%)}30.0%{clip-path:inset(-8px -3% -8px -3%)}75.0%{clip-path:inset(-8px -3% -8px -3%)}87.5%{clip-path:inset(-8px 50% -8px 50%)}100%{clip-path:inset(-8px 50% -8px 50%)}}
 @media (prefers-reduced-motion:reduce){.tps .a{animation:none}.tps [class*="tps-t"]{display:none}}
 </style><g class="tps"><g class="a tps-sx"><path class="ch" d="M52 62 L30 88 Q22 100 30 112 L52 138 M82 62 L60 88 Q52 100 60 112 L82 138"/></g><g class="a tps-dx"><path class="ch" transform="matrix(-1 0 0 1 200 0)" d="M52 62 L30 88 Q22 100 30 112 L52 138 M82 62 L60 88 Q52 100 60 112 L82 138"/></g><circle class="a tps-dot" cx="100" cy="100" r="15"/><g class="a tps-t0"><image href="assets/icone/logo-calci-240.webp" x="-34.359999999999985" y="50.0" width="80" height="100" preserveAspectRatio="xMidYMid meet"/><text x="53.640000000000015" y="93.5">Comune di</text><text x="53.640000000000015" y="130.2">Calci</text></g></g></svg></svg></div>
-<script src="tp-avvio.js?v=20261125-csp"></script>
-<script src="mascotte-3d-avvio.js?v=20261229-ufficiale"></script>
+<script src="tp-avvio.js?v=20261229-guida"></script>
+<script src="mascotte-3d-avvio.js?v=20261229-guida"></script>
     <div class="announcement-strip" aria-hidden="true">
       <div id="announcement-track" class="announcement-track"></div>
     </div>
@@ -66,6 +66,10 @@
           class="language-chips onboarding-language-chips"
           aria-label="Seleziona lingua"
         ></div>
+        <div id="onboarding-guide-choice" class="onboarding-guide-choice" hidden>
+          <button type="button" id="onboarding-guide-yes" class="guide-button guide-button-primary onboarding-guide-button">Sì, mostrami</button>
+          <button type="button" id="onboarding-guide-no" class="guide-button guide-button-secondary onboarding-guide-button">No, inizio subito</button>
+        </div>
         <form id="onboarding-email-form" class="onboarding-email-form" hidden novalidate>
           <label id="onboarding-email-label" class="onboarding-email-label" for="onboarding-email-input">La tua email</label>
           <input id="onboarding-email-input" class="onboarding-email-input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="nome@esempio.it" required />
@@ -580,10 +584,10 @@
 
     <script src="assets/leaflet/leaflet.js?v=1.9.4"></script>
     <script src="tp-sito.js?v=20261225-chiusura"></script>
-    <script src="app.js?v=20261229-ufficiale"></script>
+    <script src="app.js?v=20261229-guida"></script>
     <script src="brand-extras.js?v=20261118-brand"></script>
     <script src="brand-guide.js?v=20261209-testo-normale"></script>
     <script src="tp-controlli.js?v=20261125-r9"></script>
-    <script type="module" src="mascotte-3d.js?v=20261229-ufficiale"></script>
+    <script type="module" src="mascotte-3d.js?v=20261229-guida"></script>
   </body>
 </html>

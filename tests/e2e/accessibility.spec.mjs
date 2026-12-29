@@ -1,6 +1,12 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { enterSite, openFullPlayer } from "./helpers.mjs";
+import {
+  chooseSpeed,
+  enterSite,
+  expectInsideViewport,
+  openFullPlayer,
+  speedMenu,
+} from "./helpers.mjs";
 
 function formatViolations(violations) {
   return violations
@@ -173,6 +179,7 @@ test.describe("accessibility", () => {
     await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
     await ensureOnboardingVisible(page);
     await page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: /^IT\s/ }).click();
+    await page.locator("#onboarding-guide-yes").click();
     await page.locator("#guide-skip-button").click();
     await page.locator("#mini-player-open").click();
     await expect(page.locator("#player-overlay")).toBeVisible();
@@ -183,8 +190,12 @@ test.describe("accessibility", () => {
     }
     await expect(page.locator("#player-directions-button")).toBeHidden();
     if (test.info().project.name === "desktop-chrome") {
-      await expect(page.locator("#player-overlay .is-mascot-layer")).toBeHidden();
-      await expect(page.locator(".map-explore-mascot")).toBeVisible();
+      // Un posto solo: nel pannello con il 3D, sulla mappa se il 3D non parte (per esempio senza scheda grafica).
+      await expect(async () => {
+        const inPanel = await page.locator("#player-overlay .is-mascot-layer").isVisible();
+        const onMap = await page.locator(".map-explore-mascot").isVisible();
+        expect(inPanel).not.toBe(onMap);
+      }).toPass({ timeout: 10_000 });
     } else {
       await expect(page.locator("#player-overlay .is-mascot-layer")).toBeHidden();
       await expect(page.locator(".map-explore-mascot")).toBeVisible();
@@ -195,7 +206,12 @@ test.describe("accessibility", () => {
       const sheet = overlay.querySelector(".player-sheet");
       const side = overlay.querySelector(".player-side");
       return {
-        sheetOverflowX: sheet ? sheet.scrollWidth - sheet.clientWidth : 0,
+        // La tela della mascotte 3D è più larga dell'immagine ed è tagliata dal pannello: conta il resto.
+      sheetOverflowX: sheet
+        ? Math.max(0, ...[...sheet.querySelectorAll(":not(canvas)")]
+          .filter((element) => element.getClientRects().length && !element.closest(".is-mascot-layer, .visually-hidden, .sr-only"))
+          .map((element) => element.getBoundingClientRect().right - sheet.getBoundingClientRect().right))
+        : 0,
         sideOverflowY: side ? side.scrollHeight - side.clientHeight : 0,
       };
     });
@@ -203,8 +219,7 @@ test.describe("accessibility", () => {
     if (test.info().project.name === "desktop-chrome") {
       expect(desktopPanelLayout.sideOverflowY).toBeLessThanOrEqual(1);
     }
-    await page.locator("#player-speed-button").click();
-    await expect(page.locator("#player-speed-button")).toHaveText("x1,25");
+    await chooseSpeed(page, "full", 1.25);
     await expectNoAxeViolations(page, "#player-overlay");
   });
 
@@ -213,6 +228,7 @@ test.describe("accessibility", () => {
     await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
     await ensureOnboardingVisible(page);
     await page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: /^IT\s/ }).click();
+    await page.locator("#onboarding-guide-yes").click();
     await page.locator("#guide-skip-button").click();
     await page.locator(".stop-button").nth(1).click();
     await expect(page.locator('.stop-button[aria-current="true"] .stop-index')).toHaveText("2");
@@ -220,8 +236,7 @@ test.describe("accessibility", () => {
       await page.locator("#mini-player-toggle").click();
     }
     await expect.poll(() => page.locator("audio").evaluate((audio) => audio.paused)).toBe(true);
-    await page.locator("#mini-player-speed-button").click();
-    await expect(page.locator("#mini-player-speed-button")).toHaveText("x1,25");
+    await chooseSpeed(page, "mini", 1.25);
     // On mobile, Axe's contrast pass over the entire live map page can stall
     // while Leaflet is repainting. Scan the authored surfaces separately and
     // keep the rendered map (which has its own UI tests) out of this pass.
@@ -239,6 +254,7 @@ test.describe("accessibility", () => {
     await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
     await ensureOnboardingVisible(page);
     await page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: /^IT\s/ }).click();
+    await page.locator("#onboarding-guide-yes").click();
     await page.locator("#guide-skip-button").click();
     await page.locator("#mini-player-open").click();
     await expect(page.locator("#player-map-button")).toBeVisible();
@@ -256,6 +272,9 @@ test.describe("accessibility", () => {
 
     const italian = page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: /^IT\s/ });
     await italian.focus();
+    await page.keyboard.press("Enter");
+    // Da tastiera: la domanda sulla guida riceve subito il focus su «Sì».
+    await expect(page.locator("#onboarding-guide-yes")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("#guide-layer")).toBeVisible();
 
@@ -306,6 +325,7 @@ test.describe("accessibility", () => {
       await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
       await ensureOnboardingVisible(page);
       await page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: /^IT\s/ }).click();
+      await page.locator("#onboarding-guide-yes").click();
       await page.locator("#guide-skip-button").click();
       await page.locator("#mini-player-open").click();
       await expect(page.locator("#player-overlay")).toBeVisible();
@@ -319,7 +339,6 @@ test.describe("accessibility", () => {
         page.locator("#player-prev-button").boundingBox(),
         page.locator("#player-play-button").boundingBox(),
         page.locator("#player-next-button").boundingBox(),
-        page.locator("#player-speed-button").boundingBox(),
       ]);
       controlBoxes.forEach((box) => expect(box).not.toBeNull());
       for (let index = 1; index < controlBoxes.length; index += 1) {
@@ -336,6 +355,7 @@ test.describe("accessibility", () => {
       await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
       await ensureOnboardingVisible(page);
       await page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: /^IT\s/ }).click();
+      await page.locator("#onboarding-guide-yes").click();
       await page.locator("#guide-skip-button").click();
 
       const controls = await page.locator("#mini-player .mini-player-controls button").evaluateAll((buttons) =>
@@ -344,7 +364,8 @@ test.describe("accessibility", () => {
           return { id: button.id, left: rect.left, right: rect.right, width: rect.width, height: rect.height, centerY: rect.top + rect.height / 2 };
         }),
       );
-      expect(controls).toHaveLength(6);
+      expect(controls).toHaveLength(5);
+      await expectInsideViewport(speedMenu(page, "mini"), page);
       for (const control of controls) {
         expect(control.left, control.id).toBeGreaterThanOrEqual(0);
         expect(control.right, control.id).toBeLessThanOrEqual(width);
@@ -376,7 +397,7 @@ test.describe("accessibility", () => {
     await page.setViewportSize({ width: 320, height: 667 });
     await enterSite(page);
     await expectUnclippedKeyboardFocus(page, "#map-recenter-button");
-    await expectUnclippedKeyboardFocus(page, "#mini-player-speed-button");
+    await expectUnclippedKeyboardFocus(page, ".tp-speed--mini .tp-speed-select");
     await openFullPlayer(page);
     await expectUnclippedKeyboardFocus(page, "#player-map-help-button");
     await page.locator("#player-map-help-button").click();
@@ -393,6 +414,7 @@ test.describe("accessibility", () => {
       await page.goto("/?tappa=4&lang=it", { waitUntil: "domcontentloaded" });
       await ensureOnboardingVisible(page);
       await page.locator("#onboarding-language-chips .onboarding-language-option").filter({ hasText: /^IT\s/ }).click();
+      await page.locator("#onboarding-guide-yes").click();
       await page.locator("#guide-skip-button").click();
       await page.locator(".stop-button").nth(3).click();
       await page.locator("#mini-player-open").click();

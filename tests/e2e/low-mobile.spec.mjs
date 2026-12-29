@@ -42,7 +42,7 @@ test("low mobile viewport keeps the full player controls and stop navigation on 
     "#player-previous-track",
     "#player-play-button",
     "#player-next-track",
-    "#player-speed-button",
+    ".tp-speed--full .tp-speed-select",
     "#player-previous-preview",
     "#player-next-preview",
     "#player-mobile-live-transcript",
@@ -68,7 +68,6 @@ test("low mobile viewport keeps the full player controls and stop navigation on 
     page.locator("#player-play-button").boundingBox(),
     page.locator("#player-next-button").boundingBox(),
     page.locator("#player-next-track").boundingBox(),
-    page.locator("#player-speed-button").boundingBox(),
   ]);
   controlBoxes.forEach((box) => expect(box).not.toBeNull());
 
