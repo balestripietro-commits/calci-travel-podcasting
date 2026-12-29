@@ -54,6 +54,24 @@ const BUSTO = { visto: 0.77, taglio: 0.275, largo: 1.85 };
 const telefono = window.matchMedia("(max-width: 1023px)");
 
 const url = (nome) => `${BASE}${nome}?v=${VERSIONE}`;
+/* Sul telefono i modelli sono compressi (gzip e meshopt): si aprono qui. Se qualcosa non va, si usa il file pieno. */
+async function caricaModello(T, nome) {
+  if (document.documentElement.dataset.modello === "telefono") {
+    try {
+      const [risposta, { MeshoptDecoder }] = await Promise.all([fetch(url(`telefono/${nome}.gz`)), import(`./${url("decodifica.js")}`)]);
+      if (!risposta.ok) throw new Error(`${nome}: ${risposta.status}`);
+      let dati = await risposta.arrayBuffer();
+      const [a, b] = new Uint8Array(dati, 0, 2);
+      if (a === 0x1f && b === 0x8b) dati = await new Response(new Blob([dati]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+      const apri = new T.GLTFLoader();
+      apri.setMeshoptDecoder(MeshoptDecoder);
+      return await apri.parseAsync(dati, "");
+    } catch (errore) {
+      console.info("Modello leggero non disponibile, uso quello pieno:", errore);
+    }
+  }
+  return new T.GLTFLoader().loadAsync(url(nome));
+}
 const movimentoRidotto = window.matchMedia("(prefers-reduced-motion: reduce)");
 const stringi = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const morbido = (x) => x * x * (3 - 2 * x);
@@ -83,7 +101,7 @@ async function avvia() {
     import(`./${url("three-ridotto.js")}`),
     import(`./${url("bocca-disegnata.js")}`),
   ]);
-  const gltf = await new T.GLTFLoader().loadAsync(url("mascotte.glb"));
+  const gltf = await caricaModello(T, "mascotte.glb");
 
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
   renderer.outputColorSpace = T.SRGBColorSpace;
@@ -730,7 +748,7 @@ async function avvia() {
       const nome = traccia.replace(/\.json$/, "");
       const lingua = nome.match(STRANIERE)?.[1];
       const file = lingua ? `is/${nome.replace(STRANIERE, "")}` : `lis/${nome}`;
-      const promessa = Promise.all([new T.GLTFLoader().loadAsync(url(`${file}.glb`)), scarica(`${file}.json`), lingua && (nomi ??= scarica("is/nomi.json"))]).then(
+      const promessa = Promise.all([caricaModello(T, `${file}.glb`), scarica(`${file}.json`), lingua && (nomi ??= scarica("is/nomi.json"))]).then(
         ([moto, { segni, frasi = [], tempi }, tabella]) => ({
           clip: ammorbidisci(moto.animations.find((a) => a.name === "lis")),
           segni,
@@ -898,7 +916,7 @@ async function avvia() {
     if (fermo) return;
     requestAnimationFrame(ciclo);
     const dt = (ora - ultimo) / 1000;
-    if (document.hidden || dt < 1 / FPS - 0.004) return;
+    if (sospeso || document.hidden || dt < 1 / FPS - 0.004) return;
     ultimo = ora;
     if (troppoLento(dt)) return spegni();
     if (entrata !== null) entra(Math.min(dt, 0.1));
@@ -919,7 +937,35 @@ async function avvia() {
     posti.forEach((p) => p.tela.remove());
     renderer.dispose();
   }
-  renderer.domElement.addEventListener("webglcontextlost", spegni);
+  /* Il telefono può riprendersi la scheda grafica (molte app aperte, schermo bloccato): intanto si vede l'immagine ferma,
+     poi il 3D riprende da dove era. Se la scheda non torna entro qualche secondo, si riparte da capo. */
+  let sospeso = false;
+  let attesaScheda = 0;
+  const daCapo = () => {
+    if (!sospeso || fermo) return;
+    if (document.hidden) return void document.addEventListener("visibilitychange", aspettaScheda, { once: true });
+    spegni();
+    riparti();
+  };
+  function aspettaScheda() {
+    clearTimeout(attesaScheda);
+    attesaScheda = setTimeout(daCapo, 4000);
+  }
+  renderer.domElement.addEventListener("webglcontextlost", () => {
+    if (fermo) return;
+    sospeso = true;
+    pagina.classList.remove("mascotte-3d");
+    aspettaScheda();
+  });
+  renderer.domElement.addEventListener("webglcontextrestored", () => {
+    if (fermo || !sospeso) return;
+    clearTimeout(attesaScheda);
+    sospeso = false;
+    ultimo = performance.now();
+    renderer.shadowMap.needsUpdate = true;
+    posti.forEach((p) => p.lato && disegna(p));
+    pagina.classList.add("mascotte-3d");
+  });
   movimentoRidotto.addEventListener("change", (e) => e.matches && spegni());
 
   renderer.shadowMap.needsUpdate = true;
@@ -960,7 +1006,7 @@ async function avvia() {
   posti.forEach((p) => p.lato && disegna(p));
   await schedaPronta();
   if (fermo) return;
-  pagina.classList.add("mascotte-3d");
+  if (!sospeso) pagina.classList.add("mascotte-3d");
   pagina.classList.remove("arrivo-3d");
   pulsantiLis();
   requestAnimationFrame(ciclo);
@@ -1030,11 +1076,16 @@ liberaSpillo(); // serve anche quando la mascotte resta un'immagine
 const mostraFerma = () => {
   document.documentElement.classList.remove("arrivo-3d");
 };
-if (adatto()) {
-  const parti = () => avvia().catch((errore) => {
+let ripartenze = 0;
+const riparti = () => {
+  ripartenze += 1;
+  if (ripartenze <= 3 && adatto()) setTimeout(parti, 600);
+};
+const parti = () => avvia().catch((errore) => {
     mostraFerma();
     console.warn("Mascotte 3D non disponibile:", errore);
   });
+if (adatto()) {
   if ("requestIdleCallback" in window) requestIdleCallback(parti, { timeout: 500 });
   else setTimeout(parti, 150);
 } else mostraFerma();
