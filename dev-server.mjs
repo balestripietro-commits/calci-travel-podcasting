@@ -1,4 +1,4 @@
-import { createReadStream, realpathSync, statSync } from "node:fs";
+import { createReadStream, readFileSync, realpathSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
@@ -117,6 +117,11 @@ createServer((request, response) => {
   response.writeHead(range ? 206 : 200, headers);
   if (request.method === "HEAD") {
     response.end();
+    return;
+  }
+  // Safari passa a https anche in locale, dove https non c'è: per le prove si toglie la richiesta (stessa lunghezza).
+  if (process.env.E2E_SAFARI && !range && filePath.endsWith(".html")) {
+    response.end(readFileSync(filePath, "utf8").replace("upgrade-insecure-requests", " ".repeat(25)));
     return;
   }
   createReadStream(filePath, range || undefined).on("error", () => response.destroy()).pipe(response);

@@ -1,6 +1,6 @@
 {
  "_nota": "File comuni: la fonte è vicopisano-travel-podcasting. Non modificarli qui: vedi SITO_COMUNE.md in quel repo.",
- "commit": "4a1b5b0",
+ "commit": "6770d4c",
  "file": {
   ".github/workflows/deploy-pages.yml": "6e80ebb877d429f13713ecac996b517da8c9f86f0130b868205c4a73cd3c5716",
   ".github/workflows/e2e.yml": "710ab75263569fdf53b4e883b019c14d44a35ea15a4c3a628ad5284cf4599a33",
@@ -31,7 +31,7 @@
   "scripts/alleggerisci-3d.mjs": "f72793323c737ebddfd322a24147ab9d5076964de0698fed07fa46b9ca77b5f0",
   "scripts/genera-riserva-mappa.mjs": "13b9e38f139fca7572abc1b97460fd2405efe71198ab7b970ebb2bbb6ca21b27",
   "build-static.mjs": "f4f92706d3d25b329bba0ce49ae03be337f040588cd1ac55619441bcb76bb255",
-  "dev-server.mjs": "367bb180dcd461c4d04632047029f3dc2bb11b1022607b4a8aa187a48fdf9d43",
+  "dev-server.mjs": "2a6cadfd6b72818586053590426ec970272826d87c106a85e28f28014f1afdab",
   "playwright.config.mjs": "1690dc982929c2722c4542e09ff137aae5704fc44458f269cd3ed4ac3b56c2ff",
   "package.json": "5b7799e4f3f69cf6c43cf23bbb4c17db78ae720b550ddced5d937e1505895892",
   "package-lock.json": "0e69ea719a1d33094761fc549c66c0326513452dd0d0a4e526d1fbf5764c6140",
