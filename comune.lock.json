@@ -1,9 +1,9 @@
 {
  "_nota": "File comuni: la fonte è vicopisano-travel-podcasting. Non modificarli qui: vedi SITO_COMUNE.md in quel repo.",
- "commit": "bc04b6c",
+ "commit": "1f13fc8",
  "file": {
   ".github/workflows/deploy-pages.yml": "6e80ebb877d429f13713ecac996b517da8c9f86f0130b868205c4a73cd3c5716",
-  ".github/workflows/e2e.yml": "211afde8733133e5d75d26680c74240a727da77e551b9d01244f9c49ad33a0cd",
+  ".github/workflows/e2e.yml": "710ab75263569fdf53b4e883b019c14d44a35ea15a4c3a628ad5284cf4599a33",
   ".gitignore": "333039860e094c7317ab8b6f2d7fb77e0cae77ffaaa7399b775121debf4f1494",
   "app.js": "5320ddcf3a15b0536ef88f7fc425da5b9c6e1f141ab27538e1d7b3459faa3846",
   "brand-extras.js": "9d6dc56e1beb49191c48b435ec1534e003e6de2defb98da6f72015d5f6a0cb36",
@@ -24,7 +24,7 @@
   "modello/guida.css": "d83fb9270931da37ff363923219afde549dc6a4ba9a83d5a590aeb1f97e89381",
   "modello/index.html": "ea79e0c6509ce114a311d1201717f21909914e9ddd0eabdb4c21c72e7321ff4c",
   "modello/tappa.html": "340308429b311f37362f8e05baca05065c53c088af6d1afcfdb94b78221a8a74",
-  "scripts/genera.mjs": "32c23f3dd60377b0ce10c6b6e53f9b2ba4bab0ba4fc64f0a7151747491878e77",
+  "scripts/genera.mjs": "c170c13bcc3bb304634ad637af4936e179e5716455040de6adae9c07bf92e5f2",
   "scripts/testi-guida.mjs": "a640ad2e431f7f5e5699778d74f18fed5aac8b336d8710bc2dca63d50e1f8874",
   "scripts/check-links.mjs": "b4908745d34a2f23d1099cc9bb32df187029fae7a8d60345cfc255bc0bfbc5bb",
   "scripts/verifica-comuni.mjs": "49128f3a1ed44dbf76a1020adc2eb738c73874aa845dd7f0e88f956e9a5e06e3",
@@ -32,7 +32,7 @@
   "scripts/genera-riserva-mappa.mjs": "13b9e38f139fca7572abc1b97460fd2405efe71198ab7b970ebb2bbb6ca21b27",
   "build-static.mjs": "f4f92706d3d25b329bba0ce49ae03be337f040588cd1ac55619441bcb76bb255",
   "dev-server.mjs": "367bb180dcd461c4d04632047029f3dc2bb11b1022607b4a8aa187a48fdf9d43",
-  "playwright.config.mjs": "f415237d6f573f34b3788a918c367f158808e24a07bace3baaca1fd19b3a234c",
+  "playwright.config.mjs": "10da168f9c901d45cb216e882451fe47eb23e6505153d60cf74a58cb6c4b7cdc",
   "package.json": "5b7799e4f3f69cf6c43cf23bbb4c17db78ae720b550ddced5d937e1505895892",
   "package-lock.json": "0e69ea719a1d33094761fc549c66c0326513452dd0d0a4e526d1fbf5764c6140",
   "netlify.toml": "66d1f80fe07441d35fe7467f7e4e0005722da73926a307abf2bc232482b4eff9",
@@ -71,7 +71,7 @@
   "tests/e2e/mobile-layout.spec.mjs": "41757de46d769e0b3082e2089db727015703d0c83fd8656780c365b0cc4ded2d",
   "tests/e2e/player-map.spec.mjs": "c494233ed26c0e2a9229f47d9f645905bb7d122799df7e95fac005dfa670f48b",
   "tests/e2e/production-smoke.spec.mjs": "fd0ea2ed65a909d89bc8ca028ad87f3749b5d26b49b4ecb33f404afe57f987a3",
-  "tests/e2e/senza-rete.spec.mjs": "a9a7e95de779c3195a38ad458e642e6ce7f9429bb9ba850eb76190b6193a3642",
+  "tests/e2e/senza-rete.spec.mjs": "0be0d1ce405ebbd5db452b544e0727a68f10cbe20f4a6147dff32f40ebbdfbfe",
   "tests/e2e/sito.mjs": "45cf67c1b92ef9dc23ac421a7a55d0b3b5aee0ae0ebeb4ee7732070407536849",
   "tests/e2e/tutorial.spec.mjs": "ba737ae5ce3f77c84a90578569747565f54457c178aef397c8b1b036e1784581"
  }

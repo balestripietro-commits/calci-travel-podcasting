@@ -86,5 +86,9 @@ export default defineConfig({
         channel: process.env.PLAYWRIGHT_BROWSER_CHANNEL || "chrome",
       },
     },
+    // Il motore di Safari: su iPhone l'audio scaricato segue regole più severe. Gira su GitHub (E2E_SAFARI=1).
+    ...(process.env.E2E_SAFARI
+      ? [{ name: "iphone-safari", testMatch: [/senza-rete\.spec\.mjs/, /access-flow\.spec\.mjs/], use: { ...devices["iPhone 14"], channel: undefined, launchOptions: {} } }]
+      : []),
   ],
 });

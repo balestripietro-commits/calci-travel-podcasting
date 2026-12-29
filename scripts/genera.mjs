@@ -104,9 +104,14 @@ export function genera(uscita) {
     scrivi(`tappa/${t.numero}/index.html`, riempi(leggi("modello/tappa.html"), { n: t.numero, tappe: d.tappe.length, titolo: scappa(d.stopTitles[t.numero].IT), pagina: pagina[t.numero] }));
 
   // Pagine da leggere, una per tappa e per lingua
-  const testoItaliano = (t) =>
-    t.audioVarianti?.find((v) => v.codice === "IT")?.trascrizione ||
-    JSON.parse(leggi(t.fileAudio.replace("audio/it/", "audio/transcripts/").replace(".mp3", "_it.json"))).segments.map((x) => x.text.trim()).join(" ");
+  const testoItaliano = (t) => {
+    const scritto = t.audioVarianti?.find((v) => v.codice === "IT")?.trascrizione;
+    if (scritto) return scritto;
+    const f = t.fileAudio.replace("audio/it/", "audio/transcripts/").replace(".mp3", "_it.json");
+    if (existsSync(f)) return JSON.parse(leggi(f)).segments.map((x) => x.text.trim()).join(" ");
+    console.warn(`Tappa ${t.numero}: manca ${f}, la pagina da leggere usa la descrizione.`); // sito ancora in costruzione
+    return d.stopDescriptions[t.numero].IT;
+  };
   const voci = [];
   const alternative = (coda) => [...d.lingue.map((l) => [l === "zh" ? "zh-Hans" : l, `${sito}guida/${l}/${coda}`]), ["x-default", `${sito}guida/it/${coda}`]];
   const cornice = ({ l, coda, titolo, descrizione, immagine, dati, corpo }) => {

@@ -5,7 +5,7 @@ import { numeri } from "./sito.mjs";
 test.use({ serviceWorkers: "allow" });
 
 test("the downloaded route opens and plays without a connection", async ({ page, context }, testInfo) => {
-  test.skip(testInfo.project.name !== "mobile-chrome", "Si scarica solo sul telefono.");
+  test.skip(!["mobile-chrome", "iphone-safari"].includes(testInfo.project.name), "Si scarica solo sul telefono.");
   test.setTimeout(120_000);
   await enterSite(page);
   const box = page.locator(".tp-scarica");

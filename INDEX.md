@@ -21,7 +21,7 @@
 - `audio/subtitles/` — sottotitoli SRT, bozza automatica.
 - `audio/cues/` — cue labiali Rhubarb.
 - `tappa_N_<nome>.webp` (radice) — foto delle tappe 1–7 caricate da Iacopo il 31/10/2026, collegate in `STOP_ARTWORKS` di `app.js`. `assets/stops/` contiene le foto provvisorie precedenti, non più usate.
-- `scripts/genera-tracciato.mjs` — genera il tracciato pedonale OSM (`npm run tracciato`); vincoli in `data/tracciato-vincoli.json`, esito in `data/tracciato-report.md` e `data/tracciato.geojson`.
+- `scripts/genera-tracciato.mjs` — genera il tracciato pedonale OSM (`node scripts/genera-tracciato.mjs`); vincoli in `data/tracciato-vincoli.json`, esito in `data/tracciato-report.md` e `data/tracciato.geojson`.
 - `assets/mascotte-mouth/` — maschere temporanee della mascotte.
 - `SOSTITUZIONE_ASSET.md` — procedura di aggiornamento dei file.
 - `ASSET_E_FONTI.md` — materiali, crediti e palette.
