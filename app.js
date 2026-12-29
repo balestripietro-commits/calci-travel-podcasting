@@ -230,6 +230,20 @@ const DEFAULT_PLAYBACK_RATE = 1;
 const CONTENT_VERSION = document.documentElement.dataset.vContenuti || "";
 const withContentVersion = (filePath) => (!CONTENT_VERSION || filePath.includes("?") ? filePath : `${filePath}?v=${CONTENT_VERSION}`);
 const TRANSITION_ARTWORK_PATH = (window.TP_SITE && window.TP_SITE.logo) || "";
+
+// Sotto le tessere c'è una mappa ferma del percorso: resta visibile se OpenStreetMap non risponde o manca la rete,
+// e copre le righe chiare tra una tessera e l'altra. Si carica a pagina pronta, o subito se una tessera manca.
+const fallbackMapLayer = (() => {
+  if (typeof mappaDiRiserva === "undefined") return null;
+  map.createPane("riserva").style.zIndex = 150;
+  const layer = L.imageOverlay(withContentVersion(mappaDiRiserva.file), mappaDiRiserva.limiti, { pane: "riserva", interactive: false, alt: "" });
+  const show = () => { if (!map.hasLayer(layer)) layer.addTo(map); };
+  baseTileLayer.once("tileerror", show);
+  if (navigator.onLine) window.addEventListener("load", () => setTimeout(show, 2500));
+  else show();
+  return layer;
+})();
+
 // Narrations, subtitles and the two reusable interludes are supplied together.
 // A language is enabled only when its complete route has been prepared.
 const multilingualCatalog = window.TP_MULTILINGUAL || { tracks: [], interludes: {}, readyLanguages: [] };
@@ -1627,6 +1641,11 @@ function showMapSelectionLabel(tappa, marker) {
 function getStatusMessage(statusKey) {
   if (!statusKey) {
     return "";
+  }
+
+  // Con il percorso scaricato la mancanza di rete non è un problema: lo si dice.
+  if (statusKey === "offlineStatus" && window.TPSenzaRete?.pronto()) {
+    return window.TPSenzaRete.avviso();
   }
 
   const localizedStatusMessages = statusMessages[currentLanguage] || statusMessages.IT;

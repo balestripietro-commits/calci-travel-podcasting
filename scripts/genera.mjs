@@ -61,7 +61,7 @@ export function genera(uscita) {
   const schema = (o) => `    <script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>\n`;
 
   const versioneMascotte = improntaDi("assets/mascotte-3d", "assets/mascotte-mouth");
-  const versioneContenuti = improntaDi("audio/it", "audio/cues", "audio/transcripts", "assets/lock");
+  const versioneContenuti = improntaDi("audio/it", "audio/cues", "audio/transcripts", "assets/lock", "assets/mappa");
   const pagina = Object.fromEntries(d.tappe.map((t) => [t.numero, `${t.numero}-${slugDi(d.stopTitles[t.numero]?.IT || t.titolo)}`]));
   const foto = (n) => d.STOP_ARTWORKS[n];
   const durata = (n) => d.TP_SITE.stopSeconds[n];
@@ -179,6 +179,11 @@ ${paragrafi.map((p) => `<p>${scappa(p)}</p>`).join("\n")}
       });
     });
   }
+  // Per l'ascolto senza rete (tp-scarica.js): quanto pesa ogni file e quali file citano la pagina e gli stili
+  const stili = readdirSync(uscita).filter((f) => f.endsWith(".css")).flatMap((f) => [...leggi(path.join(uscita, f)).matchAll(/url\((?!["']?(?:data|https?):)["']?([^"')]+)["']?\)/g)].map((m) => m[1]));
+  const citati = [...leggi(path.join(uscita, "index.html")).matchAll(/\b(?:src|href)="(?!https?:|#|\/\/|guida\/)([^"]+\.\w+(?:\?[^"]*)?)"/g)].map((m) => m[1]);
+  const pesi = Object.fromEntries(fila(uscita).filter((f) => !/\/(guida|tappa|condivisione)\//.test(f)).map((f) => [path.relative(uscita, f), statSync(f).size]));
+  scrivi("percorso.json", JSON.stringify({ citati: [...new Set([...citati, ...stili])], pesi }));
   scrivi("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url><loc>${sito}</loc></url>

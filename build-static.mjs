@@ -17,6 +17,6 @@ await rm(uscita, { recursive: true, force: true });
 await mkdir(uscita, { recursive: true });
 for (const f of radice) await cp(f, path.join(uscita, f));
 await cp("modello/guida.css", path.join(uscita, "guida.css"));
-for (const d of ["assets", "audio", "condivisione"]) if (existsSync(d)) await cp(d, path.join(uscita, d), { recursive: true });
+for (const d of ["assets", "audio", "condivisione"]) if (existsSync(d)) await cp(d, path.join(uscita, d), { recursive: true, filter: (f) => f !== path.join("assets", "stops") }); // le foto originali restano solo nel repo
 const { pagine } = genera(uscita);
 console.log(`Sito di ${slug} pronto in ${path.relative(process.cwd(), uscita) || "."}: ${pagine} pagine indicizzabili.`);
