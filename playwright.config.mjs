@@ -41,7 +41,7 @@ export default defineConfig({
     baseURL,
     storageState,
     serviceWorkers: "block", // l'ascolto senza rete ha una prova sua (senza-rete.spec.mjs)
-    channel: process.env.PLAYWRIGHT_BROWSER_CHANNEL || "chrome",
+    ...(process.env.E2E_SAFARI ? {} : { channel: process.env.PLAYWRIGHT_BROWSER_CHANNEL || "chrome" }),
     headless: true,
     locale: "it-IT",
     screenshot: "only-on-failure",
@@ -88,7 +88,7 @@ export default defineConfig({
     },
     // Il motore di Safari: su iPhone l'audio scaricato segue regole più severe. Gira su GitHub (E2E_SAFARI=1).
     ...(process.env.E2E_SAFARI
-      ? [{ name: "iphone-safari", testMatch: [/senza-rete\.spec\.mjs/, /access-flow\.spec\.mjs/], use: { ...devices["iPhone 14"], channel: undefined, launchOptions: {} } }]
+      ? [{ name: "iphone-safari", testMatch: [/senza-rete\.spec\.mjs/, /access-flow\.spec\.mjs/], use: { ...devices["iPhone 14"], launchOptions: { args: [] } } }]
       : []),
   ],
 });
