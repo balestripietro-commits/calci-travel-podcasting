@@ -18,7 +18,7 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   /* ---- icone nel brand: sostituisce le icone Material con quelle del segno ---- */
-  var BRAND_ICONS = ["help", "language", "expand_more", "my_location", "location_on", "fullscreen", "fullscreen_exit", "open_in_full", "map", "headphones", "article", "swap_horiz", "photo", "close", "arrow_back", "arrow_forward"];
+  var BRAND_ICONS = ["help", "language", "expand_more", "my_location", "location_on", "fullscreen", "fullscreen_exit", "open_in_full", "map", "headphones", "article", "swap_horiz", "photo", "close", "arrow_back", "arrow_forward", "download", "download_done"];
   function tagIcon(s) {
     var name = s.textContent.trim();
     s.setAttribute("data-icon", name);

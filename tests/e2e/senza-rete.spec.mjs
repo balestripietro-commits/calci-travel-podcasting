@@ -30,11 +30,24 @@ test("the downloaded route opens and plays without a connection", async ({ page 
   test.skip(Boolean(process.env.E2E_BASE_URL), "Serve un server da spegnere.");
   await accendi();
   await enterSite(page);
-  const box = page.locator(".tp-scarica");
-  await expect(box).toBeVisible({ timeout: 15_000 });
-  await expect(box.locator("p")).toContainText(/\d+\sMB/);
-  await box.locator("button").click();
-  await expect(box).toHaveAttribute("data-stato", "fatto", { timeout: 60_000 });
+  // La finestra si apre solo dal tasto sulla mappa.
+  const tasto = page.locator("#map-download-button");
+  const domanda = page.locator(".tp-scarica-domanda");
+  await tasto.click();
+  await expect(domanda).toContainText(/\d+\sMB/);
+  await expect(domanda.locator(".si")).toHaveAccessibleName("Sì, scarica");
+  // Lo scaricamento mostra a che punto è.
+  await page.evaluate(() => {
+    window.__passi = [];
+    const barra = document.querySelector(".tp-scarica-domanda progress");
+    new MutationObserver(() => { if (!barra.hidden) window.__passi.push(barra.value); }).observe(barra, { attributes: true });
+  });
+  await domanda.locator(".si").click();
+  await expect(tasto).toHaveAttribute("data-stato", "fatto", { timeout: 60_000 });
+  await expect(domanda).toHaveAttribute("data-stato", "fatto");
+  expect(await page.evaluate(() => new Set(window.__passi).size)).toBeGreaterThan(5);
+  await domanda.locator(".no").click();
+  await expect(domanda).toHaveCount(0);
 
   await spegni();
   await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
@@ -66,8 +79,11 @@ test("the downloaded route opens and plays without a connection", async ({ page 
 
   await accendi();
   await page.goto("/?lang=it", { waitUntil: "domcontentloaded" });
-  await expect(box).toHaveAttribute("data-stato", "fatto", { timeout: 15_000 });
-  await box.locator("button").click();
-  await expect(box).toHaveAttribute("data-stato", "invito");
+  await expect(tasto).toHaveAttribute("data-stato", "fatto", { timeout: 15_000 });
+  // Dalla stessa finestra si elimina dal telefono.
+  await page.waitForTimeout(2_500);
+  await tasto.click();
+  await domanda.locator(".via").click();
+  await expect(tasto).toHaveAttribute("data-stato", "invito");
   await expect.poll(() => page.evaluate(async () => (await caches.keys()).filter((k) => k.endsWith(":percorso")).length)).toBe(0);
 });

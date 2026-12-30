@@ -14,18 +14,21 @@ test("low mobile viewport keeps the full player controls and stop navigation on 
   await enterSite(page);
   await stopButton(page, 6).click();
 
-  const [miniTitle, miniTimeline, miniControls, miniArtwork, stopPreviewImage] = await Promise.all([
+  const [miniTitle, miniTimeline, miniControls, miniArtwork] = await Promise.all([
     page.locator("#mini-player-title").boundingBox(),
     page.locator(".TPMiniPlayer .mini-player-timeline").boundingBox(),
     page.locator(".TPMiniPlayer .mini-player-controls").boundingBox(),
     page.locator("#mini-player-artwork").boundingBox(),
-    page.locator("#stop-preview-image").boundingBox(),
   ]);
-  [miniTitle, miniTimeline, miniControls, miniArtwork, stopPreviewImage].forEach((box) => expect(box).not.toBeNull());
+  [miniTitle, miniTimeline, miniControls, miniArtwork].forEach((box) => expect(box).not.toBeNull());
   expect(miniTimeline.y).toBeGreaterThan(miniTitle.y + miniTitle.height - 1);
   expect(miniTimeline.y + miniTimeline.height).toBeLessThanOrEqual(miniControls.y + 1);
   expect(Math.abs(miniArtwork.width - miniArtwork.height)).toBeLessThanOrEqual(1);
-  expect(Math.abs(stopPreviewImage.width / stopPreviewImage.height - 1)).toBeLessThanOrEqual(0.08);
+  // La foto entra con un'animazione: conta la forma a cui si ferma.
+  await expect.poll(async () => {
+    const box = await page.locator("#stop-preview-image").boundingBox();
+    return Math.abs(box.width / box.height - 1);
+  }).toBeLessThanOrEqual(0.08);
 
   await openFullPlayer(page);
   await page.locator("#player-map-button").click();
@@ -93,6 +96,7 @@ test("low mobile viewport keeps the mini-player tutorial callout visible and sep
   const miniPlayer = page.locator("#mini-player");
   const next = page.locator("#guide-next-button");
 
+  await next.click();
   await next.click();
   await next.click();
   await next.click();

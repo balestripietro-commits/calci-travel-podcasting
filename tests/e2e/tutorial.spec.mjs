@@ -59,7 +59,7 @@ test("tutorial keeps desktop in the map experience and mobile in the full player
   await expect(guide).not.toHaveClass(/is-repositioning/);
   await expect(() => expectInsideViewport(guide, page)).toPass({ timeout: 6_000 }); // la pagina scorre fino al bersaglio
   if (testInfo.project.name !== "desktop-chrome") {
-    await expect(text).toContainText("ricentra");
+    await expect(text).toContainText("trova la tua posizione");
     await expect(page.locator("#map-recenter-button")).toHaveClass(/is-guide-highlighted/);
     await expect(page.locator(".map-floating-controls")).toHaveCSS("z-index", "4250");
 
@@ -82,9 +82,19 @@ test("tutorial keeps desktop in the map experience and mobile in the full player
 
     const directionsText = await text.textContent();
     await previous.click();
-    await expect(text).toContainText("ricentra");
+    await expect(text).toContainText("trova la tua posizione");
     await next.click();
     await expect(text).toHaveText(directionsText);
+    await next.click();
+    await expect(text).toContainText("scarichi il percorso");
+    await expect(page.locator("#map-download-button")).toHaveClass(/is-guide-highlighted/);
+    await expect(guide).not.toHaveClass(/is-repositioning/);
+    await expectInsideViewport(guide, page);
+    const separati = await page.evaluate(() => {
+      const [a, b] = ["#guide-card", "#map-download-button"].map((s) => document.querySelector(s).getBoundingClientRect());
+      return a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom;
+    });
+    expect(separati).toBe(true);
     await next.click();
   }
 
