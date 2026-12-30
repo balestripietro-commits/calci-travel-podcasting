@@ -9,8 +9,6 @@
     es: { easy: "Lectura fácil", gTitle: "Guía en ruta", gText: "Te aviso con una notificación cuando llegues a una etapa y te muestro dirección y distancia.", on: "Activar", off: "Desactivar", toward: "Hacia la etapa {n}", aTitle: "Has llegado: {t}", aBody: "Toca para escuchar la etapa {n}.", denied: "Permite la ubicación y las notificaciones en los ajustes del navegador.", north: "Flecha respecto al norte" },
     pt: { easy: "Leitura fácil", gTitle: "Guia a caminho", gText: "Aviso-o com uma notificação quando chegar a uma etapa e mostro direção e distância.", on: "Ativar", off: "Desativar", toward: "Rumo à etapa {n}", aTitle: "Chegou: {t}", aBody: "Toque para ouvir a etapa {n}.", denied: "Permita a localização e as notificações nas definições do navegador.", north: "Seta em relação ao norte" },
     ru: { easy: "Простое чтение", gTitle: "Гид в пути", gText: "Я пришлю уведомление, когда вы дойдёте до остановки, и покажу направление и расстояние.", on: "Включить", off: "Выключить", toward: "К остановке {n}", aTitle: "Вы пришли: {t}", aBody: "Нажмите, чтобы прослушать остановку {n}.", denied: "Разрешите геолокацию и уведомления в настройках браузера.", north: "Стрелка относительно севера" },
-    zh: { easy: "轻松阅读", gTitle: "沿途向导", gText: "到达站点时会通知你，并显示方向和距离。", on: "开启", off: "关闭", toward: "前往第{n}站", aTitle: "你已到达：{t}", aBody: "点按收听第{n}站。", denied: "请在浏览器设置中允许定位和通知。", north: "箭头相对于正北" },
-    ar: { easy: "قراءة ميسّرة", gTitle: "مرشد الطريق", gText: "سأنبّهك بإشعار عند وصولك إلى محطة وأعرض لك الاتجاه والمسافة.", on: "تشغيل", off: "إيقاف", toward: "نحو المحطة {n}", aTitle: "لقد وصلت: {t}", aBody: "اضغط للاستماع إلى المحطة {n}.", denied: "اسمح بالموقع والإشعارات من إعدادات المتصفح.", north: "السهم بالنسبة للشمال" }
   };
   function code() { return String((typeof currentLanguage !== "undefined" ? currentLanguage : document.documentElement.lang) || "it").toLowerCase(); }
   function L() { return T[code()] || T.it; }
@@ -47,7 +45,7 @@
   /* ---- lettura facile: tre livelli di testo (100%, 118%, 136%) ---- */
   var LEVELS = ["A", "A+", "A++"];
   var NAMES = {
-    it: "Dimensione del testo: {l}", en: "Text size: {l}", de: "Textgröße: {l}", fr: "Taille du texte : {l}", es: "Tamaño del texto: {l}", pt: "Tamanho do texto: {l}", ru: "Размер текста: {l}", zh: "文字大小：{l}", ar: "حجم النص: {l}"
+    it: "Dimensione del testo: {l}", en: "Text size: {l}", de: "Textgröße: {l}", fr: "Taille du texte : {l}", es: "Tamaño del texto: {l}", pt: "Tamanho do texto: {l}", ru: "Размер текста: {l}"
   };
   /* Alla prima visita parte sempre il testo normale (livello 0). Si salva solo una scelta fatta
      dalla persona nel menu, con una chiave nuova: le chiavi vecchie ("tp-text", "tp-easy") potevano
@@ -77,8 +75,7 @@
     it: ["Testo normale", "Testo grande", "Testo molto grande"], en: ["Normal text", "Large text", "Extra large text"],
     de: ["Normaler Text", "Großer Text", "Sehr großer Text"], fr: ["Texte normal", "Grand texte", "Très grand texte"],
     es: ["Texto normal", "Texto grande", "Texto muy grande"], pt: ["Texto normal", "Texto grande", "Texto muito grande"],
-    ru: ["Обычный текст", "Крупный текст", "Очень крупный текст"], zh: ["标准文字", "大号文字", "特大文字"],
-    ar: ["نص عادي", "نص كبير", "نص كبير جدًا"]
+    ru: ["Обычный текст", "Крупный текст", "Очень крупный текст"],
   };
   function addEasyButton() {
     var box = document.querySelector(".header-actions");
@@ -101,8 +98,6 @@
     es: { label: "Solo audio", hint: "Puedes bloquear la pantalla: el audio continúa y los controles quedan en la pantalla de bloqueo.", stop: "Etapa {n}", close: "Cerrar", back: "Retroceder 10 segundos", fwd: "Avanzar 10 segundos", prev: "Etapa anterior", next: "Etapa siguiente", play: "Reproducir", pause: "Pausa", speed: "Velocidad", pos: "Posición" },
     pt: { label: "Só áudio", hint: "Pode bloquear o ecrã: o áudio continua e os controlos ficam no ecrã de bloqueio.", stop: "Etapa {n}", close: "Fechar", back: "Recuar 10 segundos", fwd: "Avançar 10 segundos", prev: "Etapa anterior", next: "Etapa seguinte", play: "Reproduzir", pause: "Pausa", speed: "Velocidade", pos: "Posição" },
     ru: { label: "Только аудио", hint: "Можно заблокировать экран: звук продолжится, а управление останется на экране блокировки.", stop: "Остановка {n}", close: "Закрыть", back: "Назад на 10 секунд", fwd: "Вперёд на 10 секунд", prev: "Предыдущая остановка", next: "Следующая остановка", play: "Воспроизвести", pause: "Пауза", speed: "Скорость", pos: "Позиция" },
-    zh: { label: "纯音频", hint: "你可以锁屏：音频会继续播放，控制按钮保留在锁屏界面。", stop: "第{n}站", close: "关闭", back: "后退10秒", fwd: "前进10秒", prev: "上一站", next: "下一站", play: "播放", pause: "暂停", speed: "播放速度", pos: "播放位置" },
-    ar: { label: "صوت فقط", hint: "يمكنكم قفل الشاشة: يستمر الصوت وتبقى أزرار التحكم على شاشة القفل.", stop: "المحطة {n}", close: "إغلاق", back: "رجوع 10 ثوانٍ", fwd: "تقديم 10 ثوانٍ", prev: "المحطة السابقة", next: "المحطة التالية", play: "تشغيل", pause: "إيقاف مؤقت", speed: "السرعة", pos: "موضع المقطع" }
   };
   function code() { return String((typeof currentLanguage !== "undefined" ? currentLanguage : document.documentElement.lang) || "it").toLowerCase(); }
   function SL() { return TS[code()] || TS.it; }

@@ -731,17 +731,16 @@ test("mobile contextual guides spotlight one control and preserve player state",
   };
 
   await page.locator("#player-map-help-button").click();
-  await checkStep("1/6", null);
+  await checkStep("1/5", null);
   await page.locator("#player-context-guide-next").click();
-  await checkStep("2/6", "#map-recenter-button");
+  await checkStep("2/5", "#map-recenter-button");
   await page.locator("#player-context-guide-prev").click();
-  await checkStep("1/6", null);
+  await checkStep("1/5", null);
   for (const [progress, target] of [
-    ["2/6", "#map-recenter-button"],
-    ["3/6", "#map-directions-button"],
-    ["4/6", "#map-download-button"],
-    ["5/6", "#player-map-button"],
-    ["6/6", "#player-close-button"],
+    ["2/5", "#map-recenter-button"],
+    ["3/5", "#map-directions-button"],
+    ["4/5", "#player-map-button"],
+    ["5/5", "#player-close-button"],
   ]) {
     await page.locator("#player-context-guide-next").click();
     await checkStep(progress, target);
@@ -781,24 +780,23 @@ test("mobile contextual guides spotlight one control and preserve player state",
   for (const width of [320, 375, 430]) {
     await page.setViewportSize({ width, height: 667 });
     const controlBoxes = await Promise.all([
-      "#player-map-button", "#player-map-help-button", "#player-close-button", "#map-recenter-button", "#map-directions-button", "#map-download-button",
+      "#player-map-button", "#player-map-help-button", "#player-close-button", "#map-recenter-button", "#map-directions-button",
     ].map((selector) => page.locator(selector).boundingBox()));
     for (const box of controlBoxes) {
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
     }
-    const [viewSwitch, help, close, recenter, directions, download] = controlBoxes;
+    const [viewSwitch, help, close, recenter, directions] = controlBoxes;
     expect(viewSwitch.x).toBeLessThan(help.x);
     expect(help.x + help.width).toBeLessThanOrEqual(close.x);
-    // Posizione, indicazioni e scarica: uno sotto l'altro, sulla mappa.
+    // Posizione e indicazioni: uno sotto l'altro, sulla mappa.
     expect(recenter.y + recenter.height).toBeLessThanOrEqual(directions.y);
-    expect(directions.y + directions.height).toBeLessThanOrEqual(download.y);
-    expect(download.y + download.height).toBeLessThanOrEqual(close.y);
+    expect(directions.y + directions.height).toBeLessThanOrEqual(close.y);
   }
   await page.setViewportSize({ width: 320, height: 568 });
   await page.locator("#player-map-help-button").click();
-  for (let index = 0; index < 6; index += 1) {
-    await expect(page.locator("#player-context-guide-progress")).toHaveText(`${index + 1}/6`);
+  for (let index = 0; index < 5; index += 1) {
+    await expect(page.locator("#player-context-guide-progress")).toHaveText(`${index + 1}/5`);
     const card = await page.locator("#player-context-guide-card").boundingBox();
     const dock = await page.locator("#player-overlay .player-sheet").boundingBox();
     expect(card.y + card.height).toBeLessThanOrEqual(dock.y - 8);

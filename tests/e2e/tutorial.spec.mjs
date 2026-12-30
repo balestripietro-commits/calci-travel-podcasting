@@ -86,16 +86,6 @@ test("tutorial keeps desktop in the map experience and mobile in the full player
     await next.click();
     await expect(text).toHaveText(directionsText);
     await next.click();
-    await expect(text).toContainText("scarichi il percorso");
-    await expect(page.locator("#map-download-button")).toHaveClass(/is-guide-highlighted/);
-    await expect(guide).not.toHaveClass(/is-repositioning/);
-    await expectInsideViewport(guide, page);
-    const separati = await page.evaluate(() => {
-      const [a, b] = ["#guide-card", "#map-download-button"].map((s) => document.querySelector(s).getBoundingClientRect());
-      return a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom;
-    });
-    expect(separati).toBe(true);
-    await next.click();
   }
 
   await expect(guide).not.toHaveClass(/is-repositioning/);
@@ -157,6 +147,21 @@ test("tutorial keeps desktop in the map experience and mobile in the full player
       caption.classList.remove("is-visible");
       caption.hidden = true;
     });
+  }
+  if (testInfo.project.name !== "desktop-chrome") {
+    await next.click();
+    await expect(text).toContainText("scarichi il percorso");
+    await expect(page.locator(".tp-scarica")).toHaveClass(/is-guide-highlighted/);
+    await expect(guide).not.toHaveClass(/is-repositioning/);
+    await expect(guide).not.toHaveClass(/is-arriving/);
+    await expectInsideViewport(guide, page);
+    const separati = await page.evaluate(() => {
+      const [a, b] = ["#guide-card", ".tp-scarica"].map((s) => document.querySelector(s).getBoundingClientRect());
+      return a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom;
+    });
+    expect(separati).toBe(true);
+  } else {
+    await expect(page.locator(".tp-scarica")).toHaveCount(0); // si scarica solo da telefoni e tablet
   }
   if (testInfo.project.name === "desktop-chrome") {
     expect(stopsGuideGeometry.isAbove).toBe(true);

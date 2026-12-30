@@ -76,7 +76,6 @@ const landingTitle = document.getElementById("landing-title");
 const mapStageNote = document.getElementById("map-stage-note");
 const mapRecenterButton = document.getElementById("map-recenter-button");
 const mapDirectionsButton = document.getElementById("map-directions-button");
-const mapDownloadButton = document.getElementById("map-download-button"); // solo telefoni e tablet: lo accende tp-scarica.js
 const mapFullscreenButton = document.getElementById("map-fullscreen-button");
 const mapStageFrame = document.querySelector(".map-stage-frame");
 const mapLoadStatus = document.getElementById("map-load-status");
@@ -2390,7 +2389,6 @@ function getPlayerContextGuideSteps(mode) {
       { text: copy.map[0] },
       { text: copy.map[1], target: firstVisibleControl(playerRecenterButton, mapRecenterButton) },
       { text: copy.map[2], target: firstVisibleControl(playerMapDirectionsButton, mapDirectionsButton) },
-      ...(mapDownloadButton && !mapDownloadButton.hidden ? [{ text: getUiStrings(currentLanguage).guideDownload, target: mapDownloadButton }] : []),
       { text: copy.map[3], target: playerMapButton },
       { text: copy.map[4], target: playerCloseButton },
     ];
@@ -5608,11 +5606,12 @@ function getGuideSteps() {
   if (!window.matchMedia("(min-width: 1024px)").matches) {
     steps.push({ target: mapRecenterButton, text: (playerContextGuideCopy[currentLanguage] || playerContextGuideCopy.IT).map[1] });
     steps.push({ target: mapDirectionsButton, text: strings.guideDirections });
-    if (mapDownloadButton && !mapDownloadButton.hidden) steps.push({ target: mapDownloadButton, text: strings.guideDownload });
   }
 
   steps.push(
     { target: getStopsGuideTarget(), text: strings.guideStops, placement: "stopsTitleRight" },
+    // Il riquadro per scaricare c'è solo su telefoni e tablet (tp-scarica.js).
+    ...[...document.querySelectorAll(".tp-scarica")].map((target) => ({ target, text: strings.guideDownload })),
     { target: miniPlayer, text: strings.guidePlayer },
   );
 
@@ -5761,6 +5760,11 @@ function scrollGuideTargetIntoView(target) {
     return;
   }
 
+  if (target.matches?.(".tp-scarica")) { // in alto, così la scheda ci sta sotto senza coprirlo
+    window.scrollTo({ top: Math.max(0, targetTop - safeTop - 10), behavior: "auto" });
+    return;
+  }
+
   const targetCenter = targetTop + rect.height / 2;
   const safeCenter = safeTop + (safeBottom - safeTop) / 2;
   const nextScrollTop = Math.max(0, targetCenter - safeCenter);
@@ -5823,7 +5827,7 @@ function positionGuideCard(target, step = null) {
   const cardWidth = Math.min(360, window.innerWidth - 32);
   const isMobile = window.matchMedia("(max-width: 760px)").matches;
   const isMiniPlayerGuideTarget = target === miniPlayer;
-  const isDirectionsGuideTarget = [mapRecenterButton, mapDirectionsButton, mapDownloadButton].includes(target);
+  const isDirectionsGuideTarget = [mapRecenterButton, mapDirectionsButton].includes(target) || target.matches?.(".tp-scarica");
   const isStopsTitleGuideTarget = step?.placement === "stopsTitleRight";
   const isMiniPlayerExpandGuideTarget = step?.placement === "miniPlayerExpand";
   const isExploreMapGuideTarget = step?.placement === "exploreMapBottom";
@@ -5931,8 +5935,9 @@ function positionGuideCard(target, step = null) {
       return;
     }
 
-    const belowTop = rect.bottom + 12;
-    const aboveTop = rect.top - cardHeight - 12;
+    const gapY = target.matches?.(".tp-scarica") ? 24 : 12; // il riquadro ha un alone largo
+    const belowTop = rect.bottom + gapY;
+    const aboveTop = rect.top - cardHeight - gapY;
     const canPlaceBelow = belowTop + cardHeight <= safeBottom;
     const canPlaceAbove = aboveTop >= 16;
     const placeBelow = canPlaceBelow || !canPlaceAbove;
@@ -6021,7 +6026,7 @@ function renderGuideStep() {
   clearGuideHighlight();
   document.body.classList.toggle(
     "guide-map-control-focus",
-    guideTarget === mapRecenterButton || guideTarget === mapDirectionsButton || guideTarget === mapDownloadButton,
+    guideTarget === mapRecenterButton || guideTarget === mapDirectionsButton,
   );
   document.body.classList.toggle(
     "guide-map-intro-focus",
