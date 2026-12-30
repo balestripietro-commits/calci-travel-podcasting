@@ -390,14 +390,21 @@ async function avvia() {
 
   /* Entrando e uscendo dalla lingua dei segni si zooma sulla testa, che resta ferma: niente salti. */
   function zooma(p, inLis, scala, x, y) {
-    const prima = p.quadro;
-    p.quadro = { inLis, scala, x, y };
+    /* Sul telefono, con i segni, anche il riquadro si sposta: si contano le posizioni nella pagina. */
+    const da = nellaPagina(p);
+    const prima = p.quadro && { ...p.quadro, x: p.quadro.x + p.quadro.da.x - da.x, y: p.quadro.y + p.quadro.da.y - da.y };
+    p.quadro = { inLis, scala, x, y, da };
     if (!prima || prima.inLis === inLis || !p.inVista || !p.tela.animate) return;
     p.tela.style.transformOrigin = `${x - parseFloat(p.tela.style.left)}px ${y - parseFloat(p.tela.style.top)}px`;
     p.tela.animate(
       [{ transform: `translate(${prima.x - x}px, ${prima.y - y}px) scale(${prima.scala / scala})` }, { transform: "none" }],
       { duration: 450, easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
     );
+  }
+
+  function nellaPagina(p) {
+    const r = p.tela.parentElement.getBoundingClientRect();
+    return { x: r.left + scrollX, y: r.top + scrollY };
   }
 
   function misura(p, larga, alta) {
@@ -780,7 +787,11 @@ async function avvia() {
   function scrivi(testo) {
     if (testo === scritto) return;
     scritto = testo;
-    for (const p of posti) p.cartello.firstChild.innerHTML = testo;
+    const lettere = Math.max(1, ...testo.replace(/<[^>]+>/g, "").split(/\s/).map((parola) => [...parola].length)); // le parole lunghe si scrivono più piccole
+    for (const p of posti) {
+      p.cartello.firstChild.innerHTML = testo;
+      p.cartello.style.setProperty("--lettere", lettere);
+    }
   }
   const viva = () => audio && audio.isConnected && !audio.ended;
   function cambiaTraccia(traccia) {
@@ -791,7 +802,7 @@ async function avvia() {
       window.setTimeout(() => (vecchia.stop(), mixer.uncacheClip(vecchia.getClip())), 900); // dopo la sfumatura
     }
     const mia = (lis = { traccia, dati: null, tempo: 0 });
-    posti.forEach(disponi);
+    mostraLis(); // prima la pagina, poi la mascotte: così lo zoom parte da dov'era
     if (!traccia) return;
     caricaSegni(traccia).then(
       (dati) => {
@@ -841,6 +852,11 @@ async function avvia() {
     passaA(base(), 0.4);
   }
   function mostraLis() {
+    if (pagina.classList.contains("lis-in-corso") !== Boolean(lis)) {
+      for (const p of posti) if (p.quadro) p.quadro.da = nellaPagina(p);
+      /* Il saluto cambia posto: ricompare quando la mascotte è arrivata. */
+      if (window.innerWidth <= 860) document.querySelector(".intro-hero-row .intro-copy")?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], 800);
+    }
     pagina.classList.toggle("lis-in-corso", Boolean(lis));
     for (const b of pulsanti) b.setAttribute("aria-pressed", String(Boolean(lis)));
     posti.forEach(disponi);
@@ -860,7 +876,6 @@ async function avvia() {
     if (!voce) return;
     audio = voce;
     cambiaTraccia(nomeTraccia(voce));
-    mostraLis();
     if (inCasa) {
       if (eroe.img.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (typeof setDetailArtworkMode === "function") setDetailArtworkMode("mascot");
