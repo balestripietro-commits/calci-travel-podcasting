@@ -22,21 +22,23 @@
 }
 @media (min-width: 861px) and (max-width: 1180px) {
   .intro-portrait { width: min(100%, 380px); max-height: 420px; }
+  .intro-copy .intro-quote { white-space: normal; font-size: 1.5rem; line-height: 1.6; }
+  .intro-copy .intro-quote-title { font-size: 1.6rem; }
 }
 /* Sul telefono il saluto sta accanto alla mascotte, non sotto (idea di Iacopo, scelta il 30/12/2026). */
 @media (max-width: 860px) {
   .intro-panel .intro-hero-row {
     --mascotte: clamp(236px, 70vw, 380px); /* altezza del riquadro; la figura ne occupa circa quattro decimi in larghezza */
     display: grid;
-    grid-template-columns: calc(var(--mascotte) * 0.47) minmax(0, 1fr);
+    grid-template-columns: calc(var(--mascotte) * 0.485) minmax(0, 1fr);
     align-items: center;
     gap: clamp(8px, 2.6vw, 24px);
   }
   .intro-hero-row .intro-visual { display: flex; justify-content: center; width: 100%; min-width: 0; margin: 0; }
-  .intro-hero-row .mascot-motion-shell--hero { flex: none; width: var(--mascotte); margin-inline: calc(var(--mascotte) * -0.265); }
+  .intro-hero-row .mascot-motion-shell--hero { flex: none; width: var(--mascotte); margin-inline: calc(var(--mascotte) * -0.28) calc(var(--mascotte) * -0.235); } /* un po' indietro: salutando, la mano non tocca il testo */
   .intro-hero-row .intro-portrait { width: 100%; max-height: var(--mascotte); }
-  .intro-hero-row .intro-copy { width: 100%; max-width: none; margin: 0; padding: 0; text-align: start; --intro-quote-mark-size: 2rem; gap: 0; }
-  .intro-hero-row .intro-copy::before { position: static; display: block; height: 0.62em; }
+  .intro-hero-row .intro-copy { width: 100%; max-width: none; margin: 0; padding: 0; text-align: start; gap: 0; }
+  .intro-hero-row .intro-copy h1::before { position: static; margin-inline-end: 0.06em; }
   .intro-hero-row .intro-copy h1 { margin: 0 0 6px; font-size: clamp(2rem, 9.6vw, 3.4rem); line-height: 1; }
   .intro-hero-row .intro-quote-block { margin: 0; }
   .intro-hero-row .intro-quote-title { margin: 0 0 8px; font-size: clamp(1rem, 4.3vw, 1.5rem); line-height: 1.25; font-weight: 600; }
