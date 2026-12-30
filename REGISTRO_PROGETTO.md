@@ -49,7 +49,7 @@
 
 Tracciato rigenerato il 03/11/2026 con `node scripts/genera-tracciato.mjs` (OSRM foot su OSM): 1.480 m, segue Via Roma tra Certosa e centro; nessun avviso (marker entro 15 m dalla strada). Controllo visivo desktop a zoom 16 e 18 eseguito; prova sul posto e conferma del Comune ancora da fare. Report in `data/tracciato-report.md`. Non presentare i punti 1 e 7 come confermati.
 
-Foto: 2, 5 e 7 di Iacopo (la 5 ritoccata il 24/12/2026 su richiesta del Comune: tolto l’intonaco scrostato in alto). Per 1, 3, 4 e 6 autore e autorizzazione sono da verificare (la 6 viene dal web); i crediti vanno in `creditiFoto` di `app.js`. Le foto 1, 2 e 4 sono state sostituite il 23/12/2026 con quelle del copione approvato.
+Foto: 2, 5 e 7 di Iacopo (la 5 ritoccata il 24/12/2026 su richiesta del Comune: tolto l’intonaco scrostato in alto). Origine ricostruita il 30/12/2026: la 3 è di Iacopo (ne è abbastanza sicuro); la 1 e la 4 le ha mandate il Comune, autore e permesso da confermare; la 6 è presa da [Terre di Pisa](https://www.terredipisa.it/events/gioco-del-mulino-calci/), che non indica fotografo né licenza: permesso da chiedere. I crediti vanno in `creditiFoto` di `comune.js`. Le immagini in `condivisione/` sono state rifatte lo stesso giorno con le foto attuali: prima contenevano ancora quelle vecchie di Certosa, Via Roma e Pieve. Le foto 1, 2 e 4 sono state sostituite il 23/12/2026 con quelle del copione approvato.
 
 ## Audio, trascrizioni e QA
 

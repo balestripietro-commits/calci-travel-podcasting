@@ -268,7 +268,15 @@ const stopTitles = {
 };
 
 // Crediti delle foto delle tappe: stessi campi di Vicopisano (autore, fonte, url, licenza, licenzaUrl, modificata).
-const creditiFoto = {};
+// Come a Vicopisano, le tappe senza voce qui non mostrano crediti:
+// provenienza di ogni foto in data/tappe.json (imageStatus).
+const creditiFoto = {
+  6: {
+    autore: "Terre di Pisa",
+    url: "https://www.terredipisa.it/events/gioco-del-mulino-calci/",
+    modificata: true,
+  },
+};
 
 // Immagini delle tappe.
 const STOP_ARTWORKS = {
