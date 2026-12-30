@@ -1,6 +1,6 @@
 {
  "_nota": "File comuni: la fonte è vicopisano-travel-podcasting. Non modificarli qui: vedi SITO_COMUNE.md in quel repo.",
- "commit": "6a7505f",
+ "commit": "512ec7f",
  "file": {
   ".github/workflows/deploy-pages.yml": "6e80ebb877d429f13713ecac996b517da8c9f86f0130b868205c4a73cd3c5716",
   ".github/workflows/e2e.yml": "710ab75263569fdf53b4e883b019c14d44a35ea15a4c3a628ad5284cf4599a33",
@@ -71,7 +71,7 @@
   "tests/e2e/mobile-layout.spec.mjs": "41757de46d769e0b3082e2089db727015703d0c83fd8656780c365b0cc4ded2d",
   "tests/e2e/player-map.spec.mjs": "c494233ed26c0e2a9229f47d9f645905bb7d122799df7e95fac005dfa670f48b",
   "tests/e2e/production-smoke.spec.mjs": "fd0ea2ed65a909d89bc8ca028ad87f3749b5d26b49b4ecb33f404afe57f987a3",
-  "tests/e2e/senza-rete.spec.mjs": "0ccb23235ddcff7468d390577d87b444485684f3698ff141217fe796d1cf5181",
+  "tests/e2e/senza-rete.spec.mjs": "7317faa2388fc2855f65423e0725b0bc0639de102c93e9394c4fddf898220cca",
   "tests/e2e/sito.mjs": "45cf67c1b92ef9dc23ac421a7a55d0b3b5aee0ae0ebeb4ee7732070407536849",
   "tests/e2e/tutorial.spec.mjs": "5a9effbc3c75650444d155f7b866d3bc489755911a77975e9a7c51bccdfd55a1"
  }
