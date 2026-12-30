@@ -106,3 +106,19 @@
 body.is-transition-audio .player-artwork.is-transition-artwork,
 body.is-transition-audio .player-artwork.is-transition-artwork .player-artwork-stack,
 html[data-tp-theme="calci"] body.is-transition-audio .player-artwork.is-transition-artwork .is-photo-layer { background: #ffffff; }
+
+/* Saluto accanto alla mascotte, sul telefono: le virgolette stanno fuori dal testo, come sul computer.
+   Quella che apre è all'altezza di «Buondì!»; titolo, nome e frase partono dallo stesso filo; quella che chiude segue l'ultima parola. */
+@media (max-width: 860px) {
+  .tp-theme-calci .intro-hero-row .intro-copy {
+    --saluto-titolo: clamp(2rem, 9.6vw, 3.4rem);
+    --intro-quote-mark-size: calc(var(--saluto-titolo) * 1.05);
+    padding-inline-start: calc(var(--saluto-titolo) * 0.5);
+  }
+  .tp-theme-calci .intro-hero-row .intro-copy::before { position: absolute; inset-inline-start: 0; top: 0; height: auto; line-height: 1; }
+  .tp-theme-calci .intro-hero-row .intro-copy h1 { font-size: var(--saluto-titolo); margin-inline-start: -0.03em; }
+  .tp-theme-calci .intro-hero-row .intro-quote-block { gap: 0; padding: 0; max-width: 30rem; }
+  .tp-theme-calci .intro-hero-row .intro-quote-title { letter-spacing: 0; }
+  .tp-theme-calci .intro-hero-row .intro-quote { display: block; overflow: visible; text-wrap: balance; }
+  .tp-theme-calci .intro-hero-row .intro-quote::after { top: 0.35em; margin-inline-start: 0.06em; }
+}
