@@ -33,7 +33,16 @@ test("the downloaded route opens and plays without a connection", async ({ page 
   const box = page.locator(".tp-scarica");
   await expect(box).toBeVisible({ timeout: 15_000 });
   await expect(box.locator("p")).toContainText(/\d+\sMB/);
-  // Il pop-up lo propone da solo; alla fine del percorso scaricato non torna.
+  // Prima un po' di ascolto: finché la voce parla il pop-up non c'è, alla prima pausa sì.
+  await page.evaluate((s) => localStorage.removeItem(`${s}-scarica-chiesto`), slug);
+  await page.waitForTimeout(3_500);
+  await expect(page.locator(".tp-scarica-domanda")).toHaveCount(0);
+  await stopButton(page, 1).click();
+  await expectAudioPlaying(page);
+  await page.locator("audio").evaluate((a) => { a.playbackRate = 12; });
+  await expect.poll(() => page.locator("audio").evaluate((a) => a.currentTime), { timeout: 40_000 }).toBeGreaterThan(64);
+  await expect(page.locator(".tp-scarica-domanda")).toHaveCount(0);
+  await page.locator("audio").evaluate((a) => a.pause());
   const domanda = page.locator(".tp-scarica-domanda");
   await expect(domanda).toBeVisible({ timeout: 15_000 });
   await expect(domanda).toContainText(/\d+\sMB/);
@@ -42,6 +51,7 @@ test("the downloaded route opens and plays without a connection", async ({ page 
   await expect(domanda).toHaveAttribute("data-stato", "fatto");
   await domanda.locator(".no").click();
   await expect(domanda).toHaveCount(0);
+  await expect(page.locator("#map-download-button")).toHaveAttribute("data-stato", "fatto");
 
   await spegni();
   await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });

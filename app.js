@@ -76,6 +76,7 @@ const landingTitle = document.getElementById("landing-title");
 const mapStageNote = document.getElementById("map-stage-note");
 const mapRecenterButton = document.getElementById("map-recenter-button");
 const mapDirectionsButton = document.getElementById("map-directions-button");
+const mapDownloadButton = document.getElementById("map-download-button"); // solo telefoni e tablet: lo accende tp-scarica.js
 const mapFullscreenButton = document.getElementById("map-fullscreen-button");
 const mapStageFrame = document.querySelector(".map-stage-frame");
 const mapLoadStatus = document.getElementById("map-load-status");
@@ -995,8 +996,8 @@ const onboardingUiStrings = {
     guideExitContinue: "Continua",
     guideExitAccept: "Interrompi",
     guideMap: "Al termine della guida, potrai toccare un numero sulla mappa per aprire la tappa e ascoltarne il racconto.",
-    guideLocation: "Questo pulsante ti permetterà di ricentrare la mappa sulle tappe e ritrovare il percorso.",
     guideDirections: "Da qui potrai aprire Google Maps e ottenere le indicazioni a piedi verso la tappa selezionata.",
+    guideDownload: "Con questo tasto scarichi il percorso sul telefono, per ascoltarlo anche senza rete.",
     guideStops: "Potrai scegliere una tappa anche da questa lista.",
     guidePlayer: "Il player resterà sempre disponibile in basso.",
     guideExplore: "Da questo pulsante potrai aprire la mappa estesa, con i controlli audio e le tappe a fianco.",
@@ -1027,8 +1028,8 @@ const onboardingUiStrings = {
     guideExitContinue: "Continue",
     guideExitAccept: "Stop",
     guideMap: "The map shows the route stops. Tap a number to open the stop and start the player.",
-    guideLocation: "Use this button to recenter the map on the stops and find the route again.",
     guideDirections: "This button opens Google Maps with walking directions to the selected stop.",
+    guideDownload: "This button downloads the trail to your phone, so you can listen even without a connection.",
     guideStops: "You can also choose a stop from the list: the site centers the map and prepares the audio.",
     guidePlayer: "The player stays available at the bottom during your visit.",
     guideExplore: "On desktop, use this button to open the expanded map, with audio controls and stops alongside it.",
@@ -1059,8 +1060,8 @@ const onboardingUiStrings = {
     guideExitContinue: "Fortsetzen",
     guideExitAccept: "Beenden",
     guideMap: "Die Karte zeigt die Stationen der Route. Tippe auf eine Nummer, um die Station zu öffnen und den Player zu starten.",
-    guideLocation: "Mit dieser Taste zentrierst du die Karte auf den Stationen und findest die Route wieder.",
     guideDirections: "Diese Taste öffnet Google Maps mit Fußweg-Hinweisen zur ausgewählten Station.",
+    guideDownload: "Mit dieser Taste lädst du die Route auf dein Handy, um sie auch ohne Netz zu hören.",
     guideStops: "Du kannst eine Station auch aus der Liste wählen: Die Karte wird zentriert und das Audio vorbereitet.",
     guidePlayer: "Der Player bleibt während des Besuchs unten verfügbar.",
     guideExplore: "Öffne auf dem Desktop mit dieser Taste die erweiterte Karte mit Audiosteuerung und Stationen daneben.",
@@ -1091,8 +1092,8 @@ const onboardingUiStrings = {
     guideExitContinue: "Continuer",
     guideExitAccept: "Arrêter",
     guideMap: "La carte affiche les étapes du parcours. Touchez un numéro pour ouvrir l’étape et lancer le lecteur.",
-    guideLocation: "Cette touche recentre la carte sur les étapes et vous aide à retrouver le parcours.",
     guideDirections: "Ce bouton ouvre Google Maps avec l’itinéraire à pied vers l’étape sélectionnée.",
+    guideDownload: "Ce bouton télécharge le parcours sur votre téléphone, pour l’écouter même sans réseau.",
     guideStops: "Vous pouvez aussi choisir une étape dans la liste : le site centre la carte et prépare l’audio.",
     guidePlayer: "Le lecteur reste disponible en bas pendant la visite.",
     guideExplore: "Sur ordinateur, ce bouton ouvre la carte étendue avec les commandes audio et les étapes à côté.",
@@ -1123,8 +1124,8 @@ const onboardingUiStrings = {
     guideExitContinue: "Continuar",
     guideExitAccept: "Interrumpir",
     guideMap: "El mapa muestra las paradas del recorrido. Toca un número para abrir la parada e iniciar el reproductor.",
-    guideLocation: "Este botón centra el mapa en las paradas y te ayuda a volver a encontrar el recorrido.",
     guideDirections: "Este botón abre Google Maps con indicaciones a pie hacia la parada seleccionada.",
+    guideDownload: "Este botón descarga el recorrido en el teléfono, para escucharlo también sin conexión.",
     guideStops: "También puedes elegir una parada desde la lista: el sitio centra el mapa y prepara el audio.",
     guidePlayer: "El reproductor permanece disponible abajo durante la visita.",
     guideExplore: "En ordenador, este botón abre el mapa ampliado con los controles de audio y las paradas al lado.",
@@ -1155,8 +1156,8 @@ const onboardingUiStrings = {
     guideExitContinue: "Continuar",
     guideExitAccept: "Interromper",
     guideMap: "O mapa mostra as paragens do percurso. Toca num número para abrir a paragem e iniciar o leitor.",
-    guideLocation: "Este botão centra o mapa nas paragens e ajuda-te a reencontrar o percurso.",
     guideDirections: "Este botão abre o Google Maps com indicações a pé até à paragem selecionada.",
+    guideDownload: "Este botão descarrega o percurso para o telemóvel, para o ouvir também sem rede.",
     guideStops: "Também podes escolher uma paragem na lista: o site centra o mapa e prepara o áudio.",
     guidePlayer: "O leitor fica disponível em baixo durante a visita.",
     guideExplore: "No computador, este botão abre o mapa ampliado com os controlos de áudio e as etapas ao lado.",
@@ -1187,8 +1188,8 @@ const onboardingUiStrings = {
     guideExitContinue: "Продолжить",
     guideExitAccept: "Прервать",
     guideMap: "Карта показывает остановки маршрута. Нажмите на номер, чтобы открыть остановку и запустить проигрыватель.",
-    guideLocation: "Эта кнопка центрирует карту на остановках и помогает снова найти маршрут.",
     guideDirections: "Эта кнопка открывает Google Maps с пешим маршрутом до выбранной остановки.",
+    guideDownload: "Эта кнопка скачивает маршрут на телефон, чтобы слушать его и без интернета.",
     guideStops: "Остановку также можно выбрать в списке: сайт отцентрирует карту и подготовит аудио.",
     guidePlayer: "Проигрыватель остается доступным внизу во время прогулки.",
     guideExplore: "На компьютере эта кнопка открывает карту с элементами управления аудио и остановками рядом.",
@@ -2389,6 +2390,7 @@ function getPlayerContextGuideSteps(mode) {
       { text: copy.map[0] },
       { text: copy.map[1], target: firstVisibleControl(playerRecenterButton, mapRecenterButton) },
       { text: copy.map[2], target: firstVisibleControl(playerMapDirectionsButton, mapDirectionsButton) },
+      ...(mapDownloadButton && !mapDownloadButton.hidden ? [{ text: getUiStrings(currentLanguage).guideDownload, target: mapDownloadButton }] : []),
       { text: copy.map[3], target: playerMapButton },
       { text: copy.map[4], target: playerCloseButton },
     ];
@@ -2406,6 +2408,7 @@ function positionPlayerContextGuideSpotlight() {
   const rect = step?.target?.getBoundingClientRect();
   const hasTarget = Boolean(rect && rect.width && rect.height && !step.target.hidden);
   playerContextGuideCard.style.removeProperty("top");
+  playerContextGuideCard.classList.remove("is-beside");
   if (contextGuideMode === "map") {
     const dockTop = playerOverlay?.querySelector(".player-sheet")?.getBoundingClientRect().top || window.innerHeight;
     // I tasti sulla mappa stanno in alto: la scheda scende sotto, senza coprirli.
@@ -2413,6 +2416,13 @@ function positionPlayerContextGuideSpotlight() {
     const cardTop = floating ? floating.bottom + 8 : 76;
     if (floating) playerContextGuideCard.style.top = `${cardTop}px`;
     playerContextGuideCard.style.setProperty("--context-guide-card-max-height", `${Math.max(100, dockTop - cardTop - 8)}px`);
+    // Telefoni piccoli: se sotto i tasti il testo non ci sta tutto, la scheda va accanto ai tasti.
+    if (floating && playerContextGuideText.scrollHeight > playerContextGuideText.clientHeight + 1) {
+      playerContextGuideCard.classList.add("is-beside");
+      playerContextGuideCard.style.top = "12px";
+      playerContextGuideCard.style.setProperty("--context-guide-card-width", `${floating.left - 20}px`);
+      playerContextGuideCard.style.setProperty("--context-guide-card-max-height", `${dockTop - 20}px`);
+    }
   } else {
     playerContextGuideCard.style.removeProperty("--context-guide-card-max-height");
   }
@@ -5596,8 +5606,9 @@ function getGuideSteps() {
   const steps = [{ target: mapStageFrame, text: strings.guideMap }];
 
   if (!window.matchMedia("(min-width: 1024px)").matches) {
-    steps.push({ target: mapRecenterButton, text: strings.guideLocation });
+    steps.push({ target: mapRecenterButton, text: (playerContextGuideCopy[currentLanguage] || playerContextGuideCopy.IT).map[1] });
     steps.push({ target: mapDirectionsButton, text: strings.guideDirections });
+    if (mapDownloadButton && !mapDownloadButton.hidden) steps.push({ target: mapDownloadButton, text: strings.guideDownload });
   }
 
   steps.push(
@@ -5812,7 +5823,7 @@ function positionGuideCard(target, step = null) {
   const cardWidth = Math.min(360, window.innerWidth - 32);
   const isMobile = window.matchMedia("(max-width: 760px)").matches;
   const isMiniPlayerGuideTarget = target === miniPlayer;
-  const isDirectionsGuideTarget = target === mapDirectionsButton;
+  const isDirectionsGuideTarget = [mapRecenterButton, mapDirectionsButton, mapDownloadButton].includes(target);
   const isStopsTitleGuideTarget = step?.placement === "stopsTitleRight";
   const isMiniPlayerExpandGuideTarget = step?.placement === "miniPlayerExpand";
   const isExploreMapGuideTarget = step?.placement === "exploreMapBottom";
@@ -6010,7 +6021,7 @@ function renderGuideStep() {
   clearGuideHighlight();
   document.body.classList.toggle(
     "guide-map-control-focus",
-    guideTarget === mapRecenterButton || guideTarget === mapDirectionsButton,
+    guideTarget === mapRecenterButton || guideTarget === mapDirectionsButton || guideTarget === mapDownloadButton,
   );
   document.body.classList.toggle(
     "guide-map-intro-focus",

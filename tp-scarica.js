@@ -125,15 +125,16 @@
     for (var r of await cassa.keys()) if (!servono.has(r.url)) await cassa.delete(r);
   }
 
-  /* --- riquadro sopra l'elenco delle tappe --- */
+  /* --- riquadro sotto l'elenco delle tappe: qui si può anche eliminare --- */
   var box = null, stato = "invito", parte = 0;
   var pronto = function (l) { return salvate.indexOf(l || lingua()) >= 0; };
   function mostra() {
-    disegnaDomanda();
-    if (!box) return;
+    disegnaTasto();
+    if (!box) return disegnaDomanda();
     var t = testi(), l = lingua();
     if (stato !== "corso" || !lavoro || lavoro.lingua !== l) stato = pronto() ? "fatto" : stato === "errore" || stato === "spazio" ? stato : "invito";
     box.dataset.stato = stato;
+    disegnaDomanda();
     box.querySelector("strong").textContent = t.titolo;
     var riga = box.querySelector("p"), b = box.querySelector("button"), barra = box.querySelector("progress");
     barra.hidden = stato !== "corso";
@@ -178,23 +179,37 @@
     box.querySelector("button").addEventListener("click", function () {
       if (stato === "corso") { if (lavoro) lavoro.stop.abort(); } else if (stato === "fatto") togli().catch(function () {}); else vai();
     });
-    lista.parentNode.insertBefore(box, lista.parentNode.querySelector(".stop-collection") || lista);
+    lista.after(box); // in fondo: in alto c'è già il tasto sulla mappa
     mostra();
     new MutationObserver(mostra).observe(radice, { attributes: true, attributeFilter: ["lang"] });
   }
 
-  /* --- pop-up: chi non ha ancora scaricato il percorso se lo sente proporre, dopo le domande iniziali e mai sopra un ascolto.
-     Una volta ogni 12 ore: con i QR ogni tappa apre una pagina nuova, e chiederlo otto volte in una passeggiata sarebbe troppo. --- */
-  var domanda = null, CHIESTO = (SITO.slug || "sito") + "-scarica-chiesto";
+  /* --- pop-up: si apre dal tasto sulla mappa; da solo, si propone una volta alla prima pausa dopo un minuto di ascolto.
+     Mai mentre la voce parla. Dopo un «no» non torna per 12 ore: con i QR ogni tappa apre una pagina nuova. --- */
+  var domanda = null, CHIESTO = (SITO.slug || "sito") + "-scarica-chiesto", tasto = document.getElementById("map-download-button");
   function chiestoDaPoco() {
     try { return Date.now() - Number(localStorage.getItem(CHIESTO) || 0) < 12 * 36e5; } catch (e) { return false; }
   }
+  var voce = function () { return typeof currentAudio !== "undefined" ? currentAudio : null; };
+  function ascoltati() { // secondi di racconto sentiti davvero, senza contare i salti
+    var a = voce(), s = 0;
+    for (var i = 0; a && i < a.played.length; i++) s += a.played.end(i) - a.played.start(i);
+    return s;
+  }
   function libero() {
-    var aperto = function (id) { var e = document.getElementById(id); return e && !e.classList.contains("is-hidden"); };
-    var lettore = document.getElementById("player-overlay"), voce = typeof getActiveAudio === "function" && getActiveAudio();
-    return document.visibilityState === "visible" && !radice.classList.contains("tp-splash-lock") && !radice.classList.contains("lis-in-corso")
-      && !aperto("onboarding-overlay") && !aperto("guide-layer") && !document.querySelector(".language-unavailable-modal:not(.is-hidden), dialog[open]")
-      && !(lettore && lettore.getAttribute("aria-hidden") === "false") && !(voce && !voce.paused);
+    var aperto = function (id) { var e = document.getElementById(id); return e && !e.classList.contains("is-hidden"); }, a = voce();
+    return document.visibilityState === "visible" && !radice.classList.contains("tp-splash-lock") && !(a && !a.paused)
+      && !(typeof isTransitionAudioActive !== "undefined" && isTransitionAudioActive)
+      && !aperto("onboarding-overlay") && !aperto("guide-layer") && !aperto("player-context-guide")
+      && !document.querySelector(".language-unavailable-modal:not(.is-hidden), dialog[open]");
+  }
+  function disegnaTasto() {
+    if (!tasto) return;
+    var s = lavoro ? "corso" : pronto() ? "fatto" : "invito", icona = tasto.querySelector(".map-action-icon"), nome = s === "fatto" ? "download_done" : "download";
+    tasto.dataset.stato = s;
+    tasto.style.setProperty("--parte", parte);
+    tasto.setAttribute("aria-label", s === "fatto" ? testi().fatto : testi().titolo);
+    if (icona.textContent.trim() !== nome) icona.textContent = nome;
   }
   function disegnaDomanda() {
     if (!domanda || !domanda.open) return;
@@ -208,21 +223,26 @@
     si.textContent = s === "invito" ? p[2] : t.riprova;
     no.textContent = s === "corso" ? p[4] : s === "fatto" ? p[5] : p[3];
   }
-  async function proponi() {
-    if (typeof HTMLDialogElement === "undefined" || pronto() || lavoro || !navigator.onLine || chiestoDaPoco()) return;
-    var calma = 0; // la pagina dev'essere libera per due secondi di fila: prima la mascotte arriva e saluta
-    while (calma < 5) {
-      await new Promise(function (r) { setTimeout(r, 400); });
-      calma = libero() ? calma + 1 : 0;
-    }
-    if (pronto() || lavoro || chiestoDaPoco()) return;
+  function proponi() {
+    if (pronto() || chiestoDaPoco()) return;
+    var abbastanza = false, calma = 0, battito = setInterval(function () {
+      if (ascoltati() >= 60) abbastanza = true;
+      calma = abbastanza && libero() ? calma + 1 : 0;
+      if (calma < 3) return; // ferma da due secondi: è una pausa vera
+      clearInterval(battito);
+      if (!pronto() && !lavoro && navigator.onLine && !chiestoDaPoco()) apri(true);
+    }, 1000);
+  }
+  async function apri(daSolo) {
+    if (domanda || typeof HTMLDialogElement === "undefined") return;
     var dati = await pesi().catch(function () { return null; });
-    if (!dati || !libero()) return dati && proponi();
+    if (domanda || (daSolo && (!dati || !libero()))) return;
+    if (!dati && !pronto()) stato = "errore";
     domanda = document.createElement("dialog");
     domanda.className = "tp-scarica-domanda";
     domanda.setAttribute("aria-labelledby", "tp-scarica-titolo");
     domanda.innerHTML = '<h2 id="tp-scarica-titolo"></h2><p role="status"></p><progress max="1" value="0" hidden></progress><div><button type="button" class="si"></button><button type="button" class="no"></button></div>';
-    domanda.dataset.mb = Math.max(1, Math.round(peso(elenco(lingua(), dati), dati) / 1e6));
+    domanda.dataset.mb = dati ? Math.max(1, Math.round(peso(elenco(lingua(), dati), dati) / 1e6)) : "";
     domanda.querySelector(".si").addEventListener("click", vai);
     domanda.querySelector(".no").addEventListener("click", function () { domanda.close(); });
     domanda.addEventListener("click", function (e) { if (e.target === domanda) domanda.close(); }); // tocco fuori
@@ -230,11 +250,17 @@
     document.body.append(domanda);
     try { localStorage.setItem(CHIESTO, String(Date.now())); } catch (e) { /* ignora */ }
     domanda.showModal();
-    disegnaDomanda();
+    mostra();
   }
 
   /* app.js chiede che cosa dire quando manca la rete. */
   window.TPSenzaRete = { pronto: pronto, avviso: function () { return testi().senza; } };
+
+  if (tasto) { // subito, così c'è già quando parte la guida
+    tasto.hidden = false;
+    disegnaTasto();
+    tasto.addEventListener("click", function () { apri(false); });
+  }
 
   async function parti() {
     crea();
