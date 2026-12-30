@@ -1,4 +1,4 @@
-/* Ascolto senza rete: un pulsante scarica sul telefono il percorso nella lingua scelta (pagina, audio, sottotitoli, mappa ferma,
+/* Ascolto senza rete: il tasto con la freccia sulla mappa scarica sul telefono il percorso nella lingua scelta (pagina, audio, sottotitoli, mappa ferma,
    mascotte e lingua dei segni). Senza rete li serve sw.js. Quando il sito cambia, i file nuovi si scaricano da soli alla visita dopo. */
 (function () {
   "use strict";
@@ -11,15 +11,15 @@
   var CASSA = "tp:" + CARTELLA + ":percorso";
   var CHIAVE = (SITO.slug || "sito") + "-scaricato";
   var T = {
-    it: { titolo: "Ascolta anche senza rete", testo: "Scarica il percorso prima di partire: {mb} MB.", scarica: "Scarica", corso: "Scarico… {p}%", ferma: "Annulla", fatto: "Percorso scaricato: funziona anche senza rete.", togli: "Elimina dal telefono", errore: "Scaricamento interrotto. Riprova quando hai campo.", riprova: "Riprova", spazio: "Sul telefono non c’è abbastanza spazio.", senza: "Sei senza rete: stai usando il percorso scaricato." },
-    en: { titolo: "Listen without a connection", testo: "Download the trail before you set off: {mb} MB.", scarica: "Download", corso: "Downloading… {p}%", ferma: "Cancel", fatto: "Trail downloaded: it also works offline.", togli: "Remove from phone", errore: "Download interrupted. Try again when you have signal.", riprova: "Try again", spazio: "There isn’t enough space on your phone.", senza: "You are offline: you’re using the downloaded trail." },
-    de: { titolo: "Auch ohne Netz anhören", testo: "Lade die Route vor dem Start herunter: {mb} MB.", scarica: "Herunterladen", corso: "Wird geladen… {p} %", ferma: "Abbrechen", fatto: "Route geladen: Sie funktioniert auch ohne Netz.", togli: "Vom Handy löschen", errore: "Download unterbrochen. Versuche es mit besserem Empfang erneut.", riprova: "Erneut versuchen", spazio: "Auf dem Handy ist nicht genug Speicherplatz.", senza: "Du bist offline und nutzt die geladene Route." },
-    fr: { titolo: "Écouter même sans réseau", testo: "Téléchargez le parcours avant de partir : {mb} Mo.", scarica: "Télécharger", corso: "Téléchargement… {p} %", ferma: "Annuler", fatto: "Parcours téléchargé : il fonctionne aussi sans réseau.", togli: "Supprimer du téléphone", errore: "Téléchargement interrompu. Réessayez quand vous aurez du réseau.", riprova: "Réessayer", spazio: "Il n’y a pas assez d’espace sur le téléphone.", senza: "Vous êtes hors ligne : vous utilisez le parcours téléchargé." },
-    es: { titolo: "Escuchar también sin conexión", testo: "Descarga el recorrido antes de salir: {mb} MB.", scarica: "Descargar", corso: "Descargando… {p} %", ferma: "Cancelar", fatto: "Recorrido descargado: también funciona sin conexión.", togli: "Eliminar del móvil", errore: "Descarga interrumpida. Inténtalo de nuevo cuando tengas cobertura.", riprova: "Reintentar", spazio: "No hay suficiente espacio en el móvil.", senza: "Estás sin conexión: usas el recorrido descargado." },
-    pt: { titolo: "Ouvir também sem rede", testo: "Descarregue o percurso antes de partir: {mb} MB.", scarica: "Descarregar", corso: "A descarregar… {p}%", ferma: "Cancelar", fatto: "Percurso descarregado: funciona também sem rede.", togli: "Eliminar do telemóvel", errore: "Descarga interrompida. Tente de novo quando tiver rede.", riprova: "Tentar de novo", spazio: "Não há espaço suficiente no telemóvel.", senza: "Está sem rede: está a usar o percurso descarregado." },
-    ru: { titolo: "Слушайте и без интернета", testo: "Скачайте маршрут перед прогулкой: {mb} МБ.", scarica: "Скачать", corso: "Загрузка… {p}%", ferma: "Отмена", fatto: "Маршрут скачан: он работает и без интернета.", togli: "Удалить с телефона", errore: "Загрузка прервана. Повторите, когда появится связь.", riprova: "Повторить", spazio: "На телефоне недостаточно места.", senza: "Нет сети: вы слушаете скачанный маршрут." },
-    zh: { titolo: "没有网络也能听", testo: "出发前先下载路线：{mb} MB。", scarica: "下载", corso: "正在下载… {p}%", ferma: "取消", fatto: "路线已下载，没有网络也能使用。", togli: "从手机中删除", errore: "下载中断。有信号时请重试。", riprova: "重试", spazio: "手机存储空间不足。", senza: "当前没有网络，正在使用已下载的路线。" },
-    ar: { titolo: "استمعوا حتى من دون شبكة", testo: "حمّلوا المسار قبل الانطلاق: {mb} ميغابايت.", scarica: "تحميل", corso: "جارٍ التحميل… {p}%", ferma: "إلغاء", fatto: "تم تحميل المسار: يعمل أيضًا من دون شبكة.", togli: "حذف من الهاتف", errore: "انقطع التحميل. أعيدوا المحاولة عند توفر الشبكة.", riprova: "إعادة المحاولة", spazio: "لا توجد مساحة كافية على الهاتف.", senza: "أنتم من دون شبكة: تستخدمون المسار المحمّل." }
+    it: { titolo: "Ascolta anche senza rete", corso: "Scarico… {p}%", ferma: "Annulla", fatto: "Percorso scaricato: funziona anche senza rete.", togli: "Elimina dal telefono", errore: "Scaricamento interrotto. Riprova quando hai campo.", riprova: "Riprova", spazio: "Sul telefono non c’è abbastanza spazio.", senza: "Sei senza rete: stai usando il percorso scaricato." },
+    en: { titolo: "Listen without a connection", corso: "Downloading… {p}%", ferma: "Cancel", fatto: "Trail downloaded: it also works offline.", togli: "Remove from phone", errore: "Download interrupted. Try again when you have signal.", riprova: "Try again", spazio: "There isn’t enough space on your phone.", senza: "You are offline: you’re using the downloaded trail." },
+    de: { titolo: "Auch ohne Netz anhören", corso: "Wird geladen… {p} %", ferma: "Abbrechen", fatto: "Route geladen: Sie funktioniert auch ohne Netz.", togli: "Vom Handy löschen", errore: "Download unterbrochen. Versuche es mit besserem Empfang erneut.", riprova: "Erneut versuchen", spazio: "Auf dem Handy ist nicht genug Speicherplatz.", senza: "Du bist offline und nutzt die geladene Route." },
+    fr: { titolo: "Écouter même sans réseau", corso: "Téléchargement… {p} %", ferma: "Annuler", fatto: "Parcours téléchargé : il fonctionne aussi sans réseau.", togli: "Supprimer du téléphone", errore: "Téléchargement interrompu. Réessayez quand vous aurez du réseau.", riprova: "Réessayer", spazio: "Il n’y a pas assez d’espace sur le téléphone.", senza: "Vous êtes hors ligne : vous utilisez le parcours téléchargé." },
+    es: { titolo: "Escuchar también sin conexión", corso: "Descargando… {p} %", ferma: "Cancelar", fatto: "Recorrido descargado: también funciona sin conexión.", togli: "Eliminar del móvil", errore: "Descarga interrumpida. Inténtalo de nuevo cuando tengas cobertura.", riprova: "Reintentar", spazio: "No hay suficiente espacio en el móvil.", senza: "Estás sin conexión: usas el recorrido descargado." },
+    pt: { titolo: "Ouvir também sem rede", corso: "A descarregar… {p}%", ferma: "Cancelar", fatto: "Percurso descarregado: funciona também sem rede.", togli: "Eliminar do telemóvel", errore: "Descarga interrompida. Tente de novo quando tiver rede.", riprova: "Tentar de novo", spazio: "Não há espaço suficiente no telemóvel.", senza: "Está sem rede: está a usar o percurso descarregado." },
+    ru: { titolo: "Слушайте и без интернета", corso: "Загрузка… {p}%", ferma: "Отмена", fatto: "Маршрут скачан: он работает и без интернета.", togli: "Удалить с телефона", errore: "Загрузка прервана. Повторите, когда появится связь.", riprova: "Повторить", spazio: "На телефоне недостаточно места.", senza: "Нет сети: вы слушаете скачанный маршрут." },
+    zh: { titolo: "没有网络也能听", corso: "正在下载… {p}%", ferma: "取消", fatto: "路线已下载，没有网络也能使用。", togli: "从手机中删除", errore: "下载中断。有信号时请重试。", riprova: "重试", spazio: "手机存储空间不足。", senza: "当前没有网络，正在使用已下载的路线。" },
+    ar: { titolo: "استمعوا حتى من دون شبكة", corso: "جارٍ التحميل… {p}%", ferma: "إلغاء", fatto: "تم تحميل المسار: يعمل أيضًا من دون شبكة.", togli: "حذف من الهاتف", errore: "انقطع التحميل. أعيدوا المحاولة عند توفر الشبكة.", riprova: "إعادة المحاولة", spazio: "لا توجد مساحة كافية على الهاتف.", senza: "أنتم من دون شبكة: تستخدمون المسار المحمّل." }
   };
   /* Domanda del pop-up: titolo, testo, sì, no, chiudi mentre scarica, chiudi alla fine. */
   var P = {
@@ -125,37 +125,22 @@
     for (var r of await cassa.keys()) if (!servono.has(r.url)) await cassa.delete(r);
   }
 
-  /* --- riquadro sotto l'elenco delle tappe: qui si può anche eliminare --- */
-  var box = null, stato = "invito", parte = 0;
+  var stato = "invito", parte = 0, chiesta = null; // chiesta: lingua che la persona sta scaricando adesso
   var pronto = function (l) { return salvate.indexOf(l || lingua()) >= 0; };
   function mostra() {
+    stato = chiesta === lingua() ? "corso" : pronto() ? "fatto" : stato === "errore" || stato === "spazio" ? stato : "invito";
     disegnaTasto();
-    if (!box) return disegnaDomanda();
-    var t = testi(), l = lingua();
-    if (stato !== "corso" || !lavoro || lavoro.lingua !== l) stato = pronto() ? "fatto" : stato === "errore" || stato === "spazio" ? stato : "invito";
-    box.dataset.stato = stato;
     disegnaDomanda();
-    box.querySelector("strong").textContent = t.titolo;
-    var riga = box.querySelector("p"), b = box.querySelector("button"), barra = box.querySelector("progress");
-    barra.hidden = stato !== "corso";
-    barra.value = parte;
-    b.textContent = { invito: t.scarica, corso: t.ferma, fatto: t.togli, errore: t.riprova, spazio: t.riprova }[stato];
-    if (stato === "corso") riga.textContent = t.corso.replace("{p}", Math.floor(parte * 100));
-    else if (stato !== "invito") riga.textContent = t[stato];
-    else pesi().then(function (dati) {
-      if (stato !== "invito" || l !== lingua()) return;
-      riga.textContent = t.testo.replace("{mb}", Math.max(1, Math.round(peso(elenco(l, dati), dati) / 1e6)));
-      box.hidden = false;
-    }).catch(function () { box.hidden = !salvate.length; });
-    if (stato !== "invito") box.hidden = false;
   }
   function vai() {
     var l = lingua();
-    stato = "corso"; parte = 0; mostra();
+    if (chiesta) return;
+    chiesta = l; parte = 0; mostra();
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
     navigator.serviceWorker.register("sw.js").then(function () {
-      return scarica(l, function (p) { parte = p; if (stato === "corso") mostra(); });
-    }).then(function () { stato = "fatto"; mostra(); }, function (e) {
+      return scarica(l, function (p) { parte = p; mostra(); });
+    }).then(function () { chiesta = null; mostra(); }, function (e) {
+      chiesta = null;
       stato = e && e.name === "QuotaExceededError" ? "spazio" : e && e.name === "AbortError" ? "invito" : "errore";
       if (stato === "errore") console.info("Scaricamento interrotto:", e);
       mostra();
@@ -169,43 +154,11 @@
     else await caches.delete(CASSA);
     mostra();
   }
-  function crea() {
-    var lista = document.getElementById("stops-list");
-    if (!lista || typeof tappe === "undefined") return;
-    box = document.createElement("div");
-    box.className = "tp-scarica";
-    box.hidden = true;
-    box.innerHTML = '<div><strong></strong><p role="status"></p><progress max="1" value="0" hidden></progress></div><button type="button"></button>';
-    box.querySelector("button").addEventListener("click", function () {
-      if (stato === "corso") { if (lavoro) lavoro.stop.abort(); } else if (stato === "fatto") togli().catch(function () {}); else vai();
-    });
-    lista.after(box); // in fondo: in alto c'è già il tasto sulla mappa
-    mostra();
-    new MutationObserver(mostra).observe(radice, { attributes: true, attributeFilter: ["lang"] });
-  }
-
-  /* --- pop-up: si apre dal tasto sulla mappa; da solo, si propone una volta alla prima pausa dopo un minuto di ascolto.
-     Mai mentre la voce parla. Dopo un «no» non torna per 12 ore: con i QR ogni tappa apre una pagina nuova. --- */
-  var domanda = null, CHIESTO = (SITO.slug || "sito") + "-scarica-chiesto", tasto = document.getElementById("map-download-button");
-  function chiestoDaPoco() {
-    try { return Date.now() - Number(localStorage.getItem(CHIESTO) || 0) < 12 * 36e5; } catch (e) { return false; }
-  }
-  var voce = function () { return typeof currentAudio !== "undefined" ? currentAudio : null; };
-  function ascoltati() { // secondi di racconto sentiti davvero, senza contare i salti
-    var a = voce(), s = 0;
-    for (var i = 0; a && i < a.played.length; i++) s += a.played.end(i) - a.played.start(i);
-    return s;
-  }
-  function libero() {
-    var aperto = function (id) { var e = document.getElementById(id); return e && !e.classList.contains("is-hidden"); }, a = voce();
-    return document.visibilityState === "visible" && !radice.classList.contains("tp-splash-lock") && !(a && !a.paused)
-      && !(typeof isTransitionAudioActive !== "undefined" && isTransitionAudioActive)
-      && !aperto("onboarding-overlay") && !aperto("guide-layer") && !aperto("player-context-guide")
-      && !document.querySelector(".language-unavailable-modal:not(.is-hidden), dialog[open]");
-  }
+  /* --- il tasto sulla mappa e la finestra che apre. Il sito non la propone mai da solo (scelta di Pietro). --- */
+  var domanda = null, tasto = document.getElementById("map-download-button");
   function disegnaTasto() {
     if (!tasto) return;
-    var s = lavoro ? "corso" : pronto() ? "fatto" : "invito", icona = tasto.querySelector(".map-action-icon"), nome = s === "fatto" ? "download_done" : "download";
+    var s = chiesta === lingua() ? "corso" : pronto() ? "fatto" : "invito", icona = tasto.querySelector(".map-action-icon"), nome = s === "fatto" ? "download_done" : "download";
     tasto.dataset.stato = s;
     tasto.style.setProperty("--parte", parte);
     tasto.setAttribute("aria-label", s === "fatto" ? testi().fatto : testi().titolo);
@@ -213,42 +166,39 @@
   }
   function disegnaDomanda() {
     if (!domanda || !domanda.open) return;
-    var p = P[lingua()] || P.it, t = testi(), s = stato === "fatto" && !pronto() ? "invito" : stato, si = domanda.querySelector(".si"), no = domanda.querySelector(".no"), barra = domanda.querySelector("progress");
+    var p = P[lingua()] || P.it, t = testi(), s = stato, si = domanda.querySelector(".si"), no = domanda.querySelector(".no"), via = domanda.querySelector(".via"), barra = domanda.querySelector("progress");
     domanda.dataset.stato = s;
     domanda.querySelector("h2").textContent = s === "invito" ? p[0] : t.titolo;
     domanda.querySelector("p").textContent = s === "invito" ? p[1].replace("{mb}", domanda.dataset.mb) : s === "corso" ? t.corso.replace("{p}", Math.floor(parte * 100)) : t[s];
     barra.hidden = s !== "corso";
     barra.value = parte;
     si.hidden = s === "corso" || s === "fatto";
-    si.textContent = s === "invito" ? p[2] : t.riprova;
+    si.setAttribute("aria-label", s === "invito" ? p[2] : t.riprova);
     no.textContent = s === "corso" ? p[4] : s === "fatto" ? p[5] : p[3];
+    via.hidden = s !== "corso" && s !== "fatto";
+    via.textContent = s === "corso" ? t.ferma : t.togli;
   }
-  function proponi() {
-    if (pronto() || chiestoDaPoco()) return;
-    var abbastanza = false, calma = 0, battito = setInterval(function () {
-      if (ascoltati() >= 60) abbastanza = true;
-      calma = abbastanza && libero() ? calma + 1 : 0;
-      if (calma < 3) return; // ferma da due secondi: è una pausa vera
-      clearInterval(battito);
-      if (!pronto() && !lavoro && navigator.onLine && !chiestoDaPoco()) apri(true);
-    }, 1000);
-  }
-  async function apri(daSolo) {
+  async function apri() {
     if (domanda || typeof HTMLDialogElement === "undefined") return;
     var dati = await pesi().catch(function () { return null; });
-    if (domanda || (daSolo && (!dati || !libero()))) return;
+    if (domanda) return;
     if (!dati && !pronto()) stato = "errore";
     domanda = document.createElement("dialog");
     domanda.className = "tp-scarica-domanda";
     domanda.setAttribute("aria-labelledby", "tp-scarica-titolo");
-    domanda.innerHTML = '<h2 id="tp-scarica-titolo"></h2><p role="status"></p><progress max="1" value="0" hidden></progress><div><button type="button" class="si"></button><button type="button" class="no"></button></div>';
+    domanda.innerHTML = '<h2 id="tp-scarica-titolo"></h2><p role="status"></p><progress max="1" value="0" hidden></progress><div>'
+      + '<button type="button" class="si"><span translate="no" class="material-symbols-rounded brand-icon" data-icon="download" style="--ic-size:32px" aria-hidden="true"></span></button>'
+      + '<button type="button" class="no"></button><button type="button" class="via"></button></div>';
     domanda.dataset.mb = dati ? Math.max(1, Math.round(peso(elenco(lingua(), dati), dati) / 1e6)) : "";
     domanda.querySelector(".si").addEventListener("click", vai);
     domanda.querySelector(".no").addEventListener("click", function () { domanda.close(); });
+    domanda.querySelector(".via").addEventListener("click", function () { // annulla lo scaricamento, oppure elimina dal telefono
+      if (!chiesta) togli().catch(function () {}); else if (lavoro) lavoro.stop.abort();
+      domanda.close();
+    });
     domanda.addEventListener("click", function (e) { if (e.target === domanda) domanda.close(); }); // tocco fuori
-    domanda.addEventListener("close", function () { domanda.remove(); domanda = null; });
+    domanda.addEventListener("close", function () { domanda.remove(); domanda = null; if (stato === "errore" || stato === "spazio") stato = "invito"; });
     document.body.append(domanda);
-    try { localStorage.setItem(CHIESTO, String(Date.now())); } catch (e) { /* ignora */ }
     domanda.showModal();
     mostra();
   }
@@ -259,17 +209,17 @@
   if (tasto) { // subito, così c'è già quando parte la guida
     tasto.hidden = false;
     disegnaTasto();
-    tasto.addEventListener("click", function () { apri(false); });
+    tasto.addEventListener("click", apri);
+    new MutationObserver(mostra).observe(radice, { attributes: true, attributeFilter: ["lang"] });
   }
 
   async function parti() {
-    crea();
-    proponi();
+    mostra();
     await navigator.serviceWorker.register("sw.js").catch(function () {});
     if (!salvate.length) return;
     /* Il telefono può aver liberato spazio da solo: meglio saperlo prima di partire. */
     var cassa = await caches.open(CASSA);
-    if (!(await cassa.match(new URL("./", document.baseURI).href))) { salvate = []; segna(); mostra(); proponi(); return; }
+    if (!(await cassa.match(new URL("./", document.baseURI).href))) { salvate = []; segna(); mostra(); return; }
     if (!navigator.onLine || (navigator.connection && navigator.connection.saveData)) return;
     /* Sito aggiornato: si scarica solo ciò che è cambiato, senza disturbare. */
     for (var l of salvate.slice()) if (!lavoro) await scarica(l, function () {}).catch(function () {});

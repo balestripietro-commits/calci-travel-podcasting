@@ -1,6 +1,6 @@
 {
  "_nota": "File comuni: la fonte è vicopisano-travel-podcasting. Non modificarli qui: vedi SITO_COMUNE.md in quel repo.",
- "commit": "653e2ea",
+ "commit": "867f8d2",
  "file": {
   ".github/workflows/deploy-pages.yml": "6e80ebb877d429f13713ecac996b517da8c9f86f0130b868205c4a73cd3c5716",
   ".github/workflows/e2e.yml": "710ab75263569fdf53b4e883b019c14d44a35ea15a4c3a628ad5284cf4599a33",
@@ -11,13 +11,13 @@
   "tp-avvio.js": "2ec5a944873fe81a1c27105953d4551ca966c9c88ef24bfe7760b4eb1d1a9fee",
   "tp-controlli.js": "fe00fc46ce4d00214b6e722738c13bc0477d56b6e5a396ba14446dfccf893f33",
   "tp-dominio.js": "01f0053e8879a2ea72f4b2123c966e9dcc40eca1e3ca5750be9e594b5d3fb930",
-  "tp-scarica.js": "b8251ce3744df408f202b9620d5b74e0604a0dcc9146598e163cedb199759091",
+  "tp-scarica.js": "b16e18d2a369858be57138db9cdcd5465e8c91c0f404660ad7779f78af12964d",
   "sw.js": "9a21341c8fac3a7e31e4c49c17a81f9f57dc991394f12e75c1a3b928608ba326",
   "mascotte-3d.js": "5a2c6b9361c233e95f503313353359407d2831c85e6db60763043ed7c2fd5f4e",
   "mascotte-3d-avvio.js": "8cca9d63ccdbec1f40f09b268a2a8f006261448d927b5180871be9688943d6a3",
   "style.css": "1f94695e0113a35be0364f9d25cf62f850e8c3b86214c86c1bcb80c1227a8251",
   "design-system.css": "462fc0e59ede5d0e480cafde87cb901276a613f186b70c9934636103bf3c7ffd",
-  "tp-controlli.css": "0c9d55319ded77de1702cef4364b188b96d60337a3847696ab1e8067cde15aba",
+  "tp-controlli.css": "3e241f76083c2a10f2ad743735da64939b59431bb78ffeca088cd4a8d71cf82b",
   "mascotte-3d.css": "4fa922b706b7373223645c79114ec20688e611e2d940620ca38ceb18a7197541",
   "fonts-google.css": "49048d29c75ad05f45907b55ed817da0e1b0a8713697e49f195122b2975300f3",
   "modello/404.html": "1e5c2402afe7df775c1712364cfecad467634b04bae9eba2744342cbe0f7d9f1",
@@ -32,7 +32,7 @@
   "scripts/genera-riserva-mappa.mjs": "13b9e38f139fca7572abc1b97460fd2405efe71198ab7b970ebb2bbb6ca21b27",
   "build-static.mjs": "f4f92706d3d25b329bba0ce49ae03be337f040588cd1ac55619441bcb76bb255",
   "dev-server.mjs": "2a6cadfd6b72818586053590426ec970272826d87c106a85e28f28014f1afdab",
-  "playwright.config.mjs": "3c89ccb838882ca5040007c263eaedf2fda06274c0bd0063e208202f30d96b64",
+  "playwright.config.mjs": "1690dc982929c2722c4542e09ff137aae5704fc44458f269cd3ed4ac3b56c2ff",
   "package.json": "5b7799e4f3f69cf6c43cf23bbb4c17db78ae720b550ddced5d937e1505895892",
   "package-lock.json": "0e69ea719a1d33094761fc549c66c0326513452dd0d0a4e526d1fbf5764c6140",
   "netlify.toml": "66d1f80fe07441d35fe7467f7e4e0005722da73926a307abf2bc232482b4eff9",
@@ -71,7 +71,7 @@
   "tests/e2e/mobile-layout.spec.mjs": "41757de46d769e0b3082e2089db727015703d0c83fd8656780c365b0cc4ded2d",
   "tests/e2e/player-map.spec.mjs": "a5adf17b9eb8b37e87a2c1841b28ff14e5781d19f936ae8c80ae0abd4035b8a8",
   "tests/e2e/production-smoke.spec.mjs": "fd0ea2ed65a909d89bc8ca028ad87f3749b5d26b49b4ecb33f404afe57f987a3",
-  "tests/e2e/senza-rete.spec.mjs": "e959d04633fbc9bd78a542ab5d2e6961440211d3e4dd875eeb551b8195433ae3",
+  "tests/e2e/senza-rete.spec.mjs": "1fbd33fae48335247f456be4646a2b246a4eb8a9cc8864d38e64bdb632dad9aa",
   "tests/e2e/sito.mjs": "45cf67c1b92ef9dc23ac421a7a55d0b3b5aee0ae0ebeb4ee7732070407536849",
   "tests/e2e/tutorial.spec.mjs": "c361bd049645351ea07b563caa459531a7b91567323733db3ae8897dc263ed09"
  }

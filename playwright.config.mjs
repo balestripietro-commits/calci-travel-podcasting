@@ -14,10 +14,7 @@ const storageState = {
   origins: [
     {
       origin: new URL(baseURL).origin,
-      localStorage: [
-        { name: `${slug}-email-step-done`, value: "true" },
-        { name: `${slug}-scarica-chiesto`, value: String(Date.now()) }, // il pop-up ha una prova sua (senza-rete.spec.mjs)
-      ],
+      localStorage: [{ name: `${slug}-email-step-done`, value: "true" }],
     },
   ],
 };
