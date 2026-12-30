@@ -625,36 +625,6 @@ button:active,
   padding-left: 2.4em;
 }
 
-/* Virgolette caporali, come nel segno e nei materiali stampati (scelte da Pietro il 30/12/2026).
-   Sul computer quella iniziale sporge a sinistra e il testo resta allineato; sul telefono sta in riga. */
-.intro-copy h1::before,
-.intro-quote::after {
-  color: var(--accent-warm);
-  pointer-events: none;
-}
-
-.intro-copy h1 { position: relative; }
-
-.intro-copy h1::before {
-  content: "«";
-  content: "«" / "";
-  position: absolute;
-  inset-inline-end: 100%;
-  margin-inline-end: 0.12em;
-  font-weight: 500;
-}
-
-.intro-quote::after {
-  content: "»";
-  content: "»" / "";
-  margin-inline-start: 0.12em;
-  font-size: 1.35em;
-  font-weight: 600;
-  line-height: 0;
-  position: relative;
-  top: 0.03em;
-}
-
 .intro-quote-block {
   padding-left: 0;
   display: grid;
@@ -10259,7 +10229,7 @@ html[dir="rtl"] .stop-collection-row { direction: rtl; }
 
 .stop-collection-passport, .tp-passport-grid { display: none !important; }
 
-/* Arabo: da destra a sinistra (le caporali si specchiano da sole). */
+/* Arabo: da destra a sinistra. */
 html[dir="rtl"] .intro-copy { padding-left: 0; padding-right: 2.4em; }
 .col-thumb-btn { border: 0; background: none; padding: 0; margin: 0; cursor: pointer; border-radius: 12px; line-height: 0; -webkit-tap-highlight-color: transparent; }
 .col-thumb-btn:focus-visible { outline: 3px solid var(--tp-color-tertiary, #e8c36d); outline-offset: 3px; }

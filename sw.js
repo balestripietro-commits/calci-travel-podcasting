@@ -10,6 +10,9 @@ const ATTESA = 4000;
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 
+/* Cerca senza aprire: aprire una cassa eliminata la ricreerebbe vuota. */
+const trova = (cassa, url, opzioni) => caches.match(url, { ...opzioni, cacheName: cassa }).catch(() => undefined);
+
 /* Safari chiede l'audio a pezzi (Range): dal file intero si ritaglia quello richiesto. */
 async function rispondi(richiesta, risposta) {
   const chiesto = /^bytes=(\d*)-(\d*)$/.exec(richiesta.headers.get("range") || "");
@@ -32,7 +35,7 @@ async function rispondi(richiesta, risposta) {
 async function pagina(richiesta) {
   const url = new URL(richiesta.url);
   const dove = url.pathname.slice(RADICE.length);
-  const casa = await (await caches.open(PERCORSO)).match(RADICE);
+  const casa = await trova(PERCORSO, RADICE);
   if (!casa) return fetch(richiesta);
   /* Con poco campo non si aspetta all'infinito: dopo qualche secondo si apre la copia scaricata. */
   const rete = await Promise.race([fetch(richiesta).catch(() => null), new Promise((ok) => setTimeout(ok, ATTESA, null))]);
@@ -46,9 +49,9 @@ async function pagina(richiesta) {
 
 async function risorsa(evento) {
   const richiesta = evento.request;
-  const percorso = await caches.open(PERCORSO);
-  const modelli = await caches.open(MODELLI);
-  const salvata = (await percorso.match(richiesta.url)) || (await modelli.match(richiesta.url));
+  const indirizzo = new URL(richiesta.url);
+  indirizzo.searchParams.delete("copia"); // traccia riaperta da tp-scarica.js
+  const salvata = (await trova(PERCORSO, indirizzo.href)) || (await trova(MODELLI, indirizzo.href));
   if (salvata) return rispondi(richiesta, salvata);
   try {
     const risposta = await fetch(richiesta);
@@ -57,6 +60,7 @@ async function risorsa(evento) {
       const copia = risposta.clone();
       evento.waitUntil(
         (async () => {
+          const modelli = await caches.open(MODELLI);
           for (const vecchia of await modelli.keys()) if (new URL(vecchia.url).pathname === pathname) await modelli.delete(vecchia);
           await modelli.put(richiesta.url, copia);
         })().catch(() => {}), // telefono pieno: pazienza, la prossima volta si riscarica
@@ -64,7 +68,7 @@ async function risorsa(evento) {
     }
     return risposta;
   } catch (errore) {
-    const simile = await percorso.match(richiesta.url, { ignoreSearch: true });
+    const simile = await trova(PERCORSO, richiesta.url, { ignoreSearch: true });
     if (simile) return rispondi(richiesta, simile);
     throw errore;
   }

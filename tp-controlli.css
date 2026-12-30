@@ -190,53 +190,37 @@ body.player-open .tp-site-footer { display: none; }
 }
 
 /* ---------- scarica il percorso per ascoltarlo senza rete (tp-scarica.js) ---------- */
-/* Il tasto sulla mappa: mentre scarica, un anello dorato segna l'avanzamento */
-#map-download-button[hidden] { display: none; }
-#map-download-button[data-stato="corso"]::before {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  background: conic-gradient(var(--tp-color-tertiary) calc(var(--parte, 0) * 360deg), rgb(255 255 255 / 0.28) 0);
-  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
-  mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
-  pointer-events: none;
+.tp-scarica {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0 0 16px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--tp-color-primary-container);
+  color: var(--tp-color-on-primary-container);
 }
-/* La finestra che apre */
-.tp-scarica-domanda {
-  box-sizing: border-box;
-  width: min(420px, calc(100vw - 32px));
-  margin: auto;
-  padding: 28px 22px 22px;
-  border: 0;
-  border-radius: 28px;
-  background: #fff;
-  color: var(--tp-color-primary);
-  text-align: center;
-  box-shadow: 0 24px 70px rgb(var(--tp-rgb-primary) / 0.28);
-}
-.tp-scarica-domanda[open] { animation: tp-domanda 0.32s cubic-bezier(0.2, 0.9, 0.3, 1); }
-.tp-scarica-domanda::backdrop { background: rgb(var(--tp-rgb-primary) / 0.45); }
-@keyframes tp-domanda { from { opacity: 0; transform: translateY(24px); } }
-.tp-scarica-domanda h2 { margin: 0; font-family: Petrona, Georgia, serif; font-size: 1.6rem; line-height: 1.12; text-wrap: balance; }
-.tp-scarica-domanda p { margin: 12px 0 0; font-size: 1.02rem; line-height: 1.45; text-wrap: pretty; }
-.tp-scarica-domanda progress { display: block; width: 100%; height: 10px; margin-top: 16px; accent-color: var(--tp-color-primary); }
-.tp-scarica-domanda [hidden] { display: none; }
-.tp-scarica-domanda div { display: grid; gap: 10px; margin-top: 22px; }
-.tp-scarica-domanda button {
-  min-height: 52px;
-  padding: 8px 20px;
+.tp-scarica[hidden] { display: none; }
+.tp-scarica > div { flex: 1 1 170px; min-width: 0; }
+.tp-scarica strong { display: block; font-family: Petrona, Georgia, serif; font-size: 1.12rem; line-height: 1.2; }
+.tp-scarica p { margin: 4px 0 0; font-size: 0.94rem; line-height: 1.4; }
+.tp-scarica progress { display: block; width: 100%; height: 8px; margin-top: 10px; accent-color: var(--tp-color-primary); }
+.tp-scarica progress[hidden] { display: none; }
+.tp-scarica button {
+  min-height: 48px;
+  padding: 0 22px;
   border: 0;
   border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  box-shadow: inset 0 0 0 1.5px currentColor;
+  background: var(--tp-color-primary);
+  color: #fff;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
-.tp-scarica-domanda .si { background: var(--tp-color-primary); color: #fff; box-shadow: none; }
-.tp-scarica-domanda .si .brand-icon { vertical-align: middle; }
-.tp-scarica-domanda .via { min-height: 44px; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
-.tp-scarica-domanda button:focus-visible { outline: 3px solid var(--tp-color-tertiary); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .tp-scarica-domanda[open] { animation: none; } }
+.tp-scarica[data-stato="invito"] { flex-wrap: nowrap; }
+.tp-scarica[data-stato="invito"] > div { flex-basis: 0; }
+.tp-scarica .e-simbolo { flex: none; width: 56px; height: 56px; padding: 0; border-radius: 50%; }
+.tp-scarica .e-simbolo .brand-icon { vertical-align: middle; }
+.tp-scarica:is([data-stato="fatto"], [data-stato="corso"]) button { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.tp-scarica button:focus-visible { outline: 3px solid var(--tp-color-tertiary); outline-offset: 3px; }

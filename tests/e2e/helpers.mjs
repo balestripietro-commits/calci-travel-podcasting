@@ -33,7 +33,10 @@ export function collectRuntimeErrors(page, { responseOrigin } = {}) {
 
 export async function enterSite(page, { language = "it", guide = false, stop = 1 } = {}) {
   // L'apertura con il logo ha una prova sua (access-flow): qui si salta.
-  await page.addInitScript((s) => localStorage.setItem(`tp-splash-${s}`, String(Date.now())), slug);
+  await page.addInitScript(() => {
+    // L'apertura parte ogni volta: nelle prove la salta un tocco, come farebbe una persona.
+    document.addEventListener("DOMContentLoaded", () => document.getElementById("tp-splash")?.click());
+  });
   await page.goto(`/?tappa=${stop}&lang=${language}`, { waitUntil: "domcontentloaded" });
   const onboarding = page.locator("#onboarding-overlay");
   // Reopen the first-visit chooser when a test reuses a page that already

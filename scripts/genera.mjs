@@ -113,14 +113,14 @@ export function genera(uscita) {
     return d.stopDescriptions[t.numero].IT;
   };
   const voci = [];
-  const alternative = (coda) => [...d.lingue.map((l) => [l === "zh" ? "zh-Hans" : l, `${sito}guida/${l}/${coda}`]), ["x-default", `${sito}guida/it/${coda}`]];
+  const alternative = (coda) => [...d.lingue.map((l) => [l, `${sito}guida/${l}/${coda}`]), ["x-default", `${sito}guida/it/${coda}`]];
   const cornice = ({ l, coda, titolo, descrizione, immagine, dati, corpo }) => {
     const T = TESTI_GUIDA[l];
     const su = coda ? "../../../" : "../../";
     const indirizzo = `${sito}guida/${l}/${coda}`;
     voci.push([indirizzo, alternative(coda)]);
     scrivi(`guida/${l}/${coda}index.html`, `<!doctype html>
-<html lang="${l}"${l === "ar" ? ' dir="rtl"' : ""} data-tp-theme="${d.slug}">
+<html lang="${l}" data-tp-theme="${d.slug}">
 <head>
 <meta charset="utf-8">
 <script src="${su}${conVersione("tp-dominio.js")}"></script>

@@ -674,7 +674,7 @@ async function avvia() {
      Segni ricostruiti da dizionari e descrizioni: vanno verificati da persone sorde. */
   /* Taglio misurato su tutte le tappe: con la mano a riposo le dita scendono fino a 0,38 e devono restare sopra la sfumatura; la scritta sta sotto la figura. */
   const LIS = { visto: 0.7, taglio: 0.265, largo: 1.62 };
-  const STRANIERE = /_(en|fr|de|es|pt|ru|zh|ar)$/;
+  const STRANIERE = /_(en|fr|de|es|pt|ru)$/;
   const UMORI_LIS = {};
   for (const [quale, parole] of Object.entries({
     P: "PERCHÉ COSA DOMANDARE CERCARE NONSO SCEGLIERE",
@@ -693,8 +693,6 @@ async function avvia() {
     es: ["IS", "Relato en signos internacionales"],
     pt: ["IS", "Narração em gestos internacionais"],
     ru: ["IS", "Рассказ на международных жестах"],
-    zh: ["IS", "国际手语讲解"],
-    ar: ["IS", "السرد بالإشارات الدولية"],
   };
   let lis = null; // attiva: { traccia, dati (null finché si carica), tempo }
   let nomi = null; // etichette dei segni internazionali nelle altre lingue

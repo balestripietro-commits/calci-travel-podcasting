@@ -89,7 +89,9 @@ test("the opening logo plays above the language chooser, then leaves", async ({ 
   await page.locator("#onboarding-language-chips .onboarding-language-option").first().click();
   await expect(page.locator("#onboarding-guide-choice")).toBeVisible();
 
-  // Chi passa da un QR all'altro non la rivede subito.
-  await page.reload({ waitUntil: "domcontentloaded" });
+  // C'è a ogni apertura, anche subito dopo.
+  await page.reload({ waitUntil: "commit" });
+  await expect(splash).toBeVisible();
+  await splash.evaluate((s) => s.click());
   await expect(splash).toHaveCount(0);
 });

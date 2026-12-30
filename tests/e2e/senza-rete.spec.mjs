@@ -30,24 +30,26 @@ test("the downloaded route opens and plays without a connection", async ({ page 
   test.skip(Boolean(process.env.E2E_BASE_URL), "Serve un server da spegnere.");
   await accendi();
   await enterSite(page);
-  // La finestra si apre solo dal tasto sulla mappa.
-  const tasto = page.locator("#map-download-button");
-  const domanda = page.locator(".tp-scarica-domanda");
-  await tasto.click();
-  await expect(domanda).toContainText(/\d+\sMB/);
-  await expect(domanda.locator(".si")).toHaveAccessibleName("Sì, scarica");
+  await stopButton(page, 1).click();
+  await expectAudioPlaying(page);
+  const box = page.locator(".tp-scarica");
+  const tasto = box.locator("button");
+  await expect(box.locator("p")).toContainText(/\d+\sMB/);
+  await expect(tasto).toHaveAccessibleName("Scarica");
   // Lo scaricamento mostra a che punto è.
   await page.evaluate(() => {
     window.__passi = [];
-    const barra = document.querySelector(".tp-scarica-domanda progress");
+    const barra = document.querySelector(".tp-scarica progress");
     new MutationObserver(() => { if (!barra.hidden) window.__passi.push(barra.value); }).observe(barra, { attributes: true });
   });
-  await domanda.locator(".si").click();
-  await expect(tasto).toHaveAttribute("data-stato", "fatto", { timeout: 60_000 });
-  await expect(domanda).toHaveAttribute("data-stato", "fatto");
+  await tasto.click();
+  await expect(box).toHaveAttribute("data-stato", "fatto", { timeout: 60_000 });
   expect(await page.evaluate(() => new Set(window.__passi).size)).toBeGreaterThan(5);
-  await domanda.locator(".no").click();
-  await expect(domanda).toHaveCount(0);
+  // Chi stava ascoltando continua ad ascoltare, anche molto più avanti.
+  // (il Safari per Linux di GitHub non sa saltare in questi MP3: lì si controlla solo che la voce prosegua)
+  const salta = testInfo.project.name === "mobile-chrome";
+  const punto = await page.locator("audio").evaluate((a, s) => { if (s) a.currentTime = 100; return a.currentTime; }, salta);
+  await expect.poll(() => page.locator("audio").evaluate((a) => !a.paused && a.currentTime), { timeout: 15_000 }).toBeGreaterThan(punto + 2);
 
   await spegni();
   await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
@@ -79,11 +81,8 @@ test("the downloaded route opens and plays without a connection", async ({ page 
 
   await accendi();
   await page.goto("/?lang=it", { waitUntil: "domcontentloaded" });
-  await expect(tasto).toHaveAttribute("data-stato", "fatto", { timeout: 15_000 });
-  // Dalla stessa finestra si elimina dal telefono.
-  await page.waitForTimeout(2_500);
+  await expect(box).toHaveAttribute("data-stato", "fatto", { timeout: 15_000 });
   await tasto.click();
-  await domanda.locator(".via").click();
-  await expect(tasto).toHaveAttribute("data-stato", "invito");
+  await expect(box).toHaveAttribute("data-stato", "invito");
   await expect.poll(() => page.evaluate(async () => (await caches.keys()).filter((k) => k.endsWith(":percorso")).length)).toBe(0);
 });

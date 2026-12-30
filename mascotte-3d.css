@@ -25,6 +25,12 @@
   .intro-copy .intro-quote { white-space: normal; font-size: 1.5rem; line-height: 1.6; }
   .intro-copy .intro-quote-title { font-size: 1.6rem; }
 }
+/* Il nome della guida è un sottotitolo: in evidenza e staccato dal testo, come sul telefono. */
+.intro-copy .intro-quote-title { font-weight: 600; }
+@media (min-width: 1181px) {
+  .intro-copy .intro-quote-title { font-size: 2.1rem; }
+  .intro-copy .intro-quote { font-size: 1.8rem; line-height: 1.55; }
+}
 /* Sul telefono il saluto sta accanto alla mascotte, non sotto (idea di Iacopo, scelta il 30/12/2026). */
 @media (max-width: 860px) {
   .intro-panel .intro-hero-row {
@@ -38,7 +44,6 @@
   .intro-hero-row .mascot-motion-shell--hero { flex: none; width: var(--mascotte); margin-inline: calc(var(--mascotte) * -0.28) calc(var(--mascotte) * -0.235); } /* un po' indietro: salutando, la mano non tocca il testo */
   .intro-hero-row .intro-portrait { width: 100%; max-height: var(--mascotte); }
   .intro-hero-row .intro-copy { width: 100%; max-width: none; margin: 0; padding: 0; text-align: start; gap: 0; }
-  .intro-hero-row .intro-copy h1::before { position: static; margin-inline-end: 0.06em; }
   .intro-hero-row .intro-copy h1 { margin: 0 0 6px; font-size: clamp(2rem, 9.6vw, 3.4rem); line-height: 1; }
   .intro-hero-row .intro-quote-block { margin: 0; }
   .intro-hero-row .intro-quote-title { margin: 0 0 8px; font-size: clamp(1rem, 4.3vw, 1.5rem); line-height: 1.25; font-weight: 600; }
