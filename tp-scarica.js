@@ -21,6 +21,18 @@
     zh: { titolo: "没有网络也能听", testo: "出发前先下载路线：{mb} MB。", scarica: "下载", corso: "正在下载… {p}%", ferma: "取消", fatto: "路线已下载，没有网络也能使用。", togli: "从手机中删除", errore: "下载中断。有信号时请重试。", riprova: "重试", spazio: "手机存储空间不足。", senza: "当前没有网络，正在使用已下载的路线。" },
     ar: { titolo: "استمعوا حتى من دون شبكة", testo: "حمّلوا المسار قبل الانطلاق: {mb} ميغابايت.", scarica: "تحميل", corso: "جارٍ التحميل… {p}%", ferma: "إلغاء", fatto: "تم تحميل المسار: يعمل أيضًا من دون شبكة.", togli: "حذف من الهاتف", errore: "انقطع التحميل. أعيدوا المحاولة عند توفر الشبكة.", riprova: "إعادة المحاولة", spazio: "لا توجد مساحة كافية على الهاتف.", senza: "أنتم من دون شبكة: تستخدمون المسار المحمّل." }
   };
+  /* Domanda del pop-up: titolo, testo, sì, no, chiudi mentre scarica, chiudi alla fine. */
+  var P = {
+    it: ["Scarichi il percorso sul telefono?", "Così lo ascolti anche dove non c’è rete. Sono {mb} MB: meglio con il Wi‑Fi.", "Sì, scarica", "No, grazie", "Continua, scarico intanto", "Va bene"],
+    en: ["Download the trail to your phone?", "You can then listen even where there is no signal. It is {mb} MB: Wi‑Fi is best.", "Yes, download", "No, thanks", "Carry on while it downloads", "OK"],
+    de: ["Route auf das Handy laden?", "So hörst du sie auch ohne Netz. Es sind {mb} MB, am besten im WLAN.", "Ja, herunterladen", "Nein, danke", "Weiter, es lädt nebenbei", "In Ordnung"],
+    fr: ["Télécharger le parcours sur le téléphone ?", "Vous pourrez l’écouter même sans réseau. Il pèse {mb} Mo : mieux vaut le Wi‑Fi.", "Oui, télécharger", "Non, merci", "Continuer pendant le téléchargement", "D’accord"],
+    es: ["¿Descargas el recorrido en el teléfono?", "Así lo escuchas también donde no hay cobertura. Son {mb} MB: mejor con wifi.", "Sí, descargar", "No, gracias", "Seguir mientras se descarga", "De acuerdo"],
+    pt: ["Descarregar o percurso para o telemóvel?", "Assim pode ouvi-lo mesmo onde não há rede. São {mb} MB: de preferência com Wi‑Fi.", "Sim, descarregar", "Não, obrigado", "Continuar enquanto descarrega", "Está bem"],
+    ru: ["Скачать маршрут на телефон?", "Его можно будет слушать даже без связи. Размер {mb} МБ, лучше через Wi‑Fi.", "Да, скачать", "Нет, спасибо", "Продолжить, пока скачивается", "Хорошо"],
+    zh: ["要把路线下载到手机吗？", "这样没有信号的地方也能听。大小为 {mb} MB，建议使用 Wi‑Fi。", "好，下载", "不用，谢谢", "继续浏览，后台下载", "好的"],
+    ar: ["هل تريدون تحميل المسار على الهاتف؟", "هكذا يمكنكم الاستماع حتى من دون شبكة. الحجم {mb} ميغابايت، ويُفضَّل استخدام الواي فاي.", "نعم، تحميل", "لا، شكرًا", "المتابعة أثناء التحميل", "حسنًا"],
+  };
   var lingua = function () { return String((typeof currentLanguage !== "undefined" ? currentLanguage : radice.lang) || "it").toLowerCase(); };
   var testi = function () { return T[lingua()] || T.it; };
 
@@ -117,6 +129,7 @@
   var box = null, stato = "invito", parte = 0;
   var pronto = function (l) { return salvate.indexOf(l || lingua()) >= 0; };
   function mostra() {
+    disegnaDomanda();
     if (!box) return;
     var t = testi(), l = lingua();
     if (stato !== "corso" || !lavoro || lavoro.lingua !== l) stato = pronto() ? "fatto" : stato === "errore" || stato === "spazio" ? stato : "invito";
@@ -170,16 +183,67 @@
     new MutationObserver(mostra).observe(radice, { attributes: true, attributeFilter: ["lang"] });
   }
 
+  /* --- pop-up: chi non ha ancora scaricato il percorso se lo sente proporre, dopo le domande iniziali e mai sopra un ascolto.
+     Una volta ogni 12 ore: con i QR ogni tappa apre una pagina nuova, e chiederlo otto volte in una passeggiata sarebbe troppo. --- */
+  var domanda = null, CHIESTO = (SITO.slug || "sito") + "-scarica-chiesto";
+  function chiestoDaPoco() {
+    try { return Date.now() - Number(localStorage.getItem(CHIESTO) || 0) < 12 * 36e5; } catch (e) { return false; }
+  }
+  function libero() {
+    var aperto = function (id) { var e = document.getElementById(id); return e && !e.classList.contains("is-hidden"); };
+    var lettore = document.getElementById("player-overlay"), voce = typeof getActiveAudio === "function" && getActiveAudio();
+    return document.visibilityState === "visible" && !radice.classList.contains("tp-splash-lock") && !radice.classList.contains("lis-in-corso")
+      && !aperto("onboarding-overlay") && !aperto("guide-layer") && !document.querySelector(".language-unavailable-modal:not(.is-hidden), dialog[open]")
+      && !(lettore && lettore.getAttribute("aria-hidden") === "false") && !(voce && !voce.paused);
+  }
+  function disegnaDomanda() {
+    if (!domanda || !domanda.open) return;
+    var p = P[lingua()] || P.it, t = testi(), s = stato === "fatto" && !pronto() ? "invito" : stato, si = domanda.querySelector(".si"), no = domanda.querySelector(".no"), barra = domanda.querySelector("progress");
+    domanda.dataset.stato = s;
+    domanda.querySelector("h2").textContent = s === "invito" ? p[0] : t.titolo;
+    domanda.querySelector("p").textContent = s === "invito" ? p[1].replace("{mb}", domanda.dataset.mb) : s === "corso" ? t.corso.replace("{p}", Math.floor(parte * 100)) : t[s];
+    barra.hidden = s !== "corso";
+    barra.value = parte;
+    si.hidden = s === "corso" || s === "fatto";
+    si.textContent = s === "invito" ? p[2] : t.riprova;
+    no.textContent = s === "corso" ? p[4] : s === "fatto" ? p[5] : p[3];
+  }
+  async function proponi() {
+    if (typeof HTMLDialogElement === "undefined" || pronto() || lavoro || !navigator.onLine || chiestoDaPoco()) return;
+    var calma = 0; // la pagina dev'essere libera per due secondi di fila: prima la mascotte arriva e saluta
+    while (calma < 5) {
+      await new Promise(function (r) { setTimeout(r, 400); });
+      calma = libero() ? calma + 1 : 0;
+    }
+    if (pronto() || lavoro || chiestoDaPoco()) return;
+    var dati = await pesi().catch(function () { return null; });
+    if (!dati || !libero()) return dati && proponi();
+    domanda = document.createElement("dialog");
+    domanda.className = "tp-scarica-domanda";
+    domanda.setAttribute("aria-labelledby", "tp-scarica-titolo");
+    domanda.innerHTML = '<h2 id="tp-scarica-titolo"></h2><p role="status"></p><progress max="1" value="0" hidden></progress><div><button type="button" class="si"></button><button type="button" class="no"></button></div>';
+    domanda.dataset.mb = Math.max(1, Math.round(peso(elenco(lingua(), dati), dati) / 1e6));
+    domanda.querySelector(".si").addEventListener("click", vai);
+    domanda.querySelector(".no").addEventListener("click", function () { domanda.close(); });
+    domanda.addEventListener("click", function (e) { if (e.target === domanda) domanda.close(); }); // tocco fuori
+    domanda.addEventListener("close", function () { domanda.remove(); domanda = null; });
+    document.body.append(domanda);
+    try { localStorage.setItem(CHIESTO, String(Date.now())); } catch (e) { /* ignora */ }
+    domanda.showModal();
+    disegnaDomanda();
+  }
+
   /* app.js chiede che cosa dire quando manca la rete. */
   window.TPSenzaRete = { pronto: pronto, avviso: function () { return testi().senza; } };
 
   async function parti() {
     crea();
+    proponi();
     await navigator.serviceWorker.register("sw.js").catch(function () {});
     if (!salvate.length) return;
     /* Il telefono può aver liberato spazio da solo: meglio saperlo prima di partire. */
     var cassa = await caches.open(CASSA);
-    if (!(await cassa.match(new URL("./", document.baseURI).href))) { salvate = []; segna(); mostra(); return; }
+    if (!(await cassa.match(new URL("./", document.baseURI).href))) { salvate = []; segna(); mostra(); proponi(); return; }
     if (!navigator.onLine || (navigator.connection && navigator.connection.saveData)) return;
     /* Sito aggiornato: si scarica solo ciò che è cambiato, senza disturbare. */
     for (var l of salvate.slice()) if (!lavoro) await scarica(l, function () {}).catch(function () {});

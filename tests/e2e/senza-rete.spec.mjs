@@ -33,8 +33,15 @@ test("the downloaded route opens and plays without a connection", async ({ page 
   const box = page.locator(".tp-scarica");
   await expect(box).toBeVisible({ timeout: 15_000 });
   await expect(box.locator("p")).toContainText(/\d+\sMB/);
-  await box.locator("button").click();
+  // Il pop-up lo propone da solo; alla fine del percorso scaricato non torna.
+  const domanda = page.locator(".tp-scarica-domanda");
+  await expect(domanda).toBeVisible({ timeout: 15_000 });
+  await expect(domanda).toContainText(/\d+\sMB/);
+  await domanda.locator(".si").click();
   await expect(box).toHaveAttribute("data-stato", "fatto", { timeout: 60_000 });
+  await expect(domanda).toHaveAttribute("data-stato", "fatto");
+  await domanda.locator(".no").click();
+  await expect(domanda).toHaveCount(0);
 
   await spegni();
   await page.goto("/?tappa=1&lang=it", { waitUntil: "domcontentloaded" });
