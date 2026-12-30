@@ -1,6 +1,6 @@
 {
  "_nota": "File comuni: la fonte è vicopisano-travel-podcasting. Non modificarli qui: vedi SITO_COMUNE.md in quel repo.",
- "commit": "f0673c3",
+ "commit": "6ab9aaf",
  "file": {
   ".github/workflows/deploy-pages.yml": "6e80ebb877d429f13713ecac996b517da8c9f86f0130b868205c4a73cd3c5716",
   ".github/workflows/e2e.yml": "710ab75263569fdf53b4e883b019c14d44a35ea15a4c3a628ad5284cf4599a33",
@@ -13,12 +13,12 @@
   "tp-dominio.js": "01f0053e8879a2ea72f4b2123c966e9dcc40eca1e3ca5750be9e594b5d3fb930",
   "tp-scarica.js": "fa9dbf5a46194ef5accc7ceb160fac92ec0b6cdf30141e0fd7094d29600432fc",
   "sw.js": "9a21341c8fac3a7e31e4c49c17a81f9f57dc991394f12e75c1a3b928608ba326",
-  "mascotte-3d.js": "b440039454da2cb51b0bc490dbef42296d8c2f33b1d95607213e45a6b6b6fc11",
+  "mascotte-3d.js": "edb634541b6dbb0bce18c9371baabbf2d681eb43e5d02b302a147c788dddb8a1",
   "mascotte-3d-avvio.js": "8cca9d63ccdbec1f40f09b268a2a8f006261448d927b5180871be9688943d6a3",
   "style.css": "3aaba20a9e2b76c46594627ec93bfb72913cc694da0d31e2ac7b15d0bbcf849e",
   "design-system.css": "462fc0e59ede5d0e480cafde87cb901276a613f186b70c9934636103bf3c7ffd",
   "tp-controlli.css": "0d05da748e07101180c35d09a1b7d28bfb2835a59416fa5f1679d871042b3eac",
-  "mascotte-3d.css": "d5352c443aa33921dc6d4df403004cd3eecf7729587fda08ab0d3fd16986aaae",
+  "mascotte-3d.css": "7f9947fd36aaa00435e0e6f239f7f07d5dff9e275ab02fbc804f3ed6fcd0e9c2",
   "fonts-google.css": "49048d29c75ad05f45907b55ed817da0e1b0a8713697e49f195122b2975300f3",
   "modello/404.html": "1e5c2402afe7df775c1712364cfecad467634b04bae9eba2744342cbe0f7d9f1",
   "modello/guida.css": "d83fb9270931da37ff363923219afde549dc6a4ba9a83d5a590aeb1f97e89381",

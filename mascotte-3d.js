@@ -348,8 +348,9 @@ async function avvia() {
     const inLis = Boolean(lis?.dati || (lis?.traccia && p === eroe));
     const taglia = inLis ? LIS : BUSTO;
     const cresce = inLis && p.img.id === "map-explore-mascot-image" && window.innerHeight > 640; // sulla mappa è piccola: un po' più grande, se c'è posto
-    const alto = p.img.offsetTop - (cresce ? h * 0.1 : inLis && p === eroe ? h * 0.09 : 0);
-    if (cresce) h *= 1.16;
+    const posto = inLis && p !== eroe ? (cresce ? 32 : telefono.matches ? 20 : 14) : 0; // sotto la figura ci sta il nome del segno
+    const alto = p.img.offsetTop - (cresce ? h * 0.04 : inLis && p === eroe ? h * 0.04 : 0) - posto;
+    if (cresce) h *= 1.1;
     p.busto ||= inLis;
     p.taglio = taglia.taglio;
     p.tela.classList.toggle("a-busto", p.busto);
@@ -664,7 +665,8 @@ async function avvia() {
      una tabella che porta il tempo dell'audio su quello dei segni. Le animazioni si scaricano quando servono.
      Pausa, salti e velocità restano allineati, perché l'orologio è quello dell'audio.
      Segni ricostruiti da dizionari e descrizioni: vanno verificati da persone sorde. */
-  const LIS = { visto: 0.7, taglio: 0.335, largo: 1.62 };
+  /* Taglio misurato su tutte le tappe: con la mano a riposo le dita scendono fino a 0,38 e devono restare sopra la sfumatura; la scritta sta sotto la figura. */
+  const LIS = { visto: 0.7, taglio: 0.265, largo: 1.62 };
   const STRANIERE = /_(en|fr|de|es|pt|ru|zh|ar)$/;
   const UMORI_LIS = {};
   for (const [quale, parole] of Object.entries({
